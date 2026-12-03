@@ -1423,25 +1423,61 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 .tp-pages button[aria-current="page"] { background: #1786c8; border-color: #1786c8; color: #fff; }
 .tp-pages button:disabled { opacity: .4; cursor: default; }
 .tp-empty { padding: 36px 20px; text-align: center; color: var(--muted); }
-/* Add / edit student panel */
-.tp-dlg { width: min(520px, calc(100% - 24px)); max-height: calc(100dvh - 24px); margin: auto; margin-right: max(12px, env(safe-area-inset-right, 0px)); padding: 0; border: 1px solid var(--border); border-radius: 16px; background: #fff; color: var(--text); box-shadow: 0 20px 60px rgba(9,43,63,.25); font-family: "Manrope", system-ui, sans-serif; }
-.tp-dlg::backdrop { background: rgba(9,30,40,.45); }
+/* Add / edit student window (Dec 3; matches the live + Student window) */
+.tp-dlg { width: min(860px, calc(100% - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 22px; background: #fff; color: var(--text); box-shadow: 0 24px 70px rgba(9,43,63,.3); font-family: "Manrope", system-ui, sans-serif; overflow: auto; }
+.tp-dlg::backdrop { background: rgba(60,80,92,.55); backdrop-filter: blur(2px); }
 .tp-dlg form { display: grid; }
-.tp-dlg header { display: flex; align-items: center; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--border); }
-.tp-dlg header h2 { margin: 0; flex: 1; font-size: 18px; font-weight: 800; color: var(--navy); }
-.tp-dlg-body { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 20px 22px; }
-.tp-dlg-body .full { grid-column: 1 / -1; }
-.tp-dlg-body h3 { grid-column: 1 / -1; margin: 6px 0 -4px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.tp-dlg-body .tp-sw { justify-content: space-between; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-weight: 600; }
-.tp-dlg footer { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 22px; border-top: 1px solid var(--border); background: #fafcfd; border-radius: 0 0 16px 16px; }
-.tp-err { grid-column: 1 / -1; margin: 0; color: #c2412f; font-size: 13px; font-weight: 700; }
+.tp-dlg header { display: flex; align-items: flex-start; gap: 16px; padding: 22px 24px 20px; border-bottom: 1px solid var(--border); }
+.tp-dlg-ic { width: 52px; height: 52px; flex: none; border-radius: 14px; background: var(--cyan-softer); color: #1786c8; display: grid; place-items: center; }
+.tp-dlg-ic svg { width: 26px; height: 26px; }
+.tp-dlg-tt { flex: 1; min-width: 0; }
+.tp-dlg-tt h2 { margin: 2px 0 4px; font-size: 22px; font-weight: 800; color: var(--navy); }
+.tp-dlg-tt p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.tp-x { width: 40px; height: 40px; flex: none; border: 0; border-radius: 10px; background: #f1f4f6; color: var(--navy); display: grid; place-items: center; cursor: pointer; }
+.tp-x:hover { background: #e4eaee; }
+.tp-x svg { width: 20px; height: 20px; }
+.tp-dlg-body { display: grid; gap: 22px; padding: 22px 24px 8px; }
+.tp-row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+.tp-row3 .tp-in { height: 46px; font-size: 15px; }
+.tp-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+.tp-opts { margin: 0; padding: 0; border: 0; display: grid; gap: 10px; min-width: 0; }
+.tp-opts legend { margin-bottom: 12px; padding: 0; font-size: 16px; font-weight: 800; color: var(--navy); }
+.tp-opt { display: grid; gap: 12px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: #fff; cursor: pointer; }
+.tp-opt:hover { border-color: #b9d8e6; }
+.tp-opt:has(input[type=radio]:checked) { border-color: #9fd0e6; background: #eef8fc; }
+.tp-opt-top { display: flex; align-items: center; gap: 10px; }
+.tp-opt-top input { width: 20px; height: 20px; margin: 0; accent-color: #1786c8; flex: none; }
+.tp-opt-top b { font-size: 15px; color: var(--navy); }
+.tp-rec { padding: 3px 9px; border-radius: 8px; background: #e2f5ea; color: #1f6b45; font-size: 12.5px; font-weight: 800; }
+.tp-info { margin-left: auto; width: 20px; height: 20px; flex: none; border-radius: 50%; border: 1.5px solid #9aa9b3; color: #8a9aa5; display: grid; place-items: center; font-size: 11px; font-weight: 800; font-style: normal; cursor: help; }
+.tp-opt-in, .tp-locked, .tp-opt-note { display: none; }
+.tp-opt:has(input[type=radio]:checked) .tp-opt-in, .tp-opt:has(input[type=radio]:checked) .tp-locked, .tp-opt:has(input[type=radio]:checked) .tp-opt-note { display: flex; }
+.tp-opt-in { height: 44px; }
+.tp-locked { align-items: center; justify-content: space-between; height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; background: #f6f9fb; color: var(--muted); font-size: 14px; }
+.tp-locked svg { width: 18px; height: 18px; flex: none; color: #8a9aa5; }
+.tp-opt-note { font-size: 13.5px; color: var(--muted); }
+.tp-opt-note b { color: var(--text); }
+.tp-class h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--navy); }
+.tp-class p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.tp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tp-chips:empty { display: none; }
+.tp-chips label { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; font-size: 13.5px; font-weight: 700; color: var(--navy); cursor: pointer; }
+.tp-chips label:has(input:checked) { border-color: #1786c8; background: #eef8fc; }
+.tp-chips input { margin: 0; accent-color: #1786c8; }
+.tp-err { margin: 0; color: #c2412f; font-size: 13.5px; font-weight: 700; }
 .tp-err:empty { display: none; }
+.tp-dlg footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; padding: 18px 24px; margin-top: 14px; border-top: 1px solid var(--border); background: #fafcfd; }
+.tp-dlg footer .t-btn { height: 48px; padding: 0 22px; border-radius: 12px; font-size: 15px; }
+.t-btn.tp-outline { border-color: #a9cfe0; color: var(--navy); background: #fff; }
+.t-btn.tp-outline:hover { background: #eef8fc; }
+.tp-dlg.tp-editing #tpSaveMore { display: none; }
+@media (max-width: 720px) { .tp-row3, .tp-row2 { grid-template-columns: minmax(0, 1fr); } .tp-dlg footer .t-btn { flex: 1 1 auto; justify-content: center; } }
 .t-sub button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 6px 10px; border: 0; border-radius: 8px; background: none; color: #a9c7d4; font-size: 13.5px; font-weight: 600; text-align: left; cursor: pointer; }
 .t-sub button::before { content: ""; width: 5px; height: 5px; flex: none; border-radius: 50%; background: currentColor; opacity: .8; }
 .t-sub button:hover { background: rgba(255,255,255,.06); color: #fff; }
 .t-sub button[aria-current="page"] { color: #5fd0f3; }
 @media (max-width: 1180px) { .tp-filter { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tp-filter .tp-btns { grid-column: 1 / -1; display: flex; gap: 10px; } }
-@media (max-width: 600px) { .tp { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 96px; } .tp-filter { grid-template-columns: minmax(0, 1fr); } .tp-dlg-body { grid-template-columns: minmax(0, 1fr); } .tp-pages { margin-left: 0; } }
+@media (max-width: 600px) { .tp { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 96px; } .tp-filter { grid-template-columns: minmax(0, 1fr); } .tp-pages { margin-left: 0; } }
 /* Prototype switch: Student / Teacher, on every screen */
 .role-switch { position: fixed; z-index: 80; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #fff8e6; border: 1px solid rgba(245,180,0,.55); box-shadow: 0 6px 20px rgba(13,66,87,.18); font-family: "Manrope", system-ui, sans-serif; }
 .role-switch > span { padding: 0 6px 0 10px; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #8a6a1c; text-transform: uppercase; }
@@ -1655,22 +1691,51 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
       </section>
     </div>
 
-    <dialog class="tp-dlg" id="tpDlg" aria-labelledby="tpDlgTitle">
+    <dialog class="tp-dlg" id="tpDlg" aria-labelledby="tpDlgTitle" aria-describedby="tpDlgSub">
       <form method="dialog" id="tpForm" novalidate>
-        <header><h2 id="tpDlgTitle">Edit student</h2><button class="t-icon-sm" type="button" id="tpClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg></button></header>
+        <header>
+          <span class="tp-dlg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M19 8v6M16 11h6" stroke-linecap="round"/></svg></span>
+          <div class="tp-dlg-tt"><h2 id="tpDlgTitle">Add student</h2><p id="tpDlgSub">Enter their name and grade, then choose how they sign in.</p></div>
+          <button class="tp-x" type="button" id="tpClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+        </header>
         <div class="tp-dlg-body">
-          <div class="tp-field"><label for="tpfFirst">First name</label><input class="tp-in" id="tpfFirst" required></div>
-          <div class="tp-field"><label for="tpfLast">Last name</label><input class="tp-in" id="tpfLast" required></div>
-          <div class="tp-field"><label for="tpfSid">Student ID (username)</label><input class="tp-in" id="tpfSid" required autocomplete="off"></div>
-          <div class="tp-field"><label for="tpfPw">Password</label><input class="tp-in" id="tpfPw" required autocomplete="off"></div>
-          <div class="tp-field"><label for="tpfGrade">Grade</label><select class="tp-in" id="tpfGrade"></select></div>
-          <div class="tp-field"><label for="tpfCls">Class</label><select class="tp-in" id="tpfCls"></select></div>
-          <h3>Supports</h3>
-          <label class="tp-sw full">Read aloud<input type="checkbox" id="tpfRa"></label>
-          <label class="tp-sw full">Speech to text<input type="checkbox" id="tpfStt"></label>
+          <div class="tp-row3">
+            <div class="tp-field"><label for="tpfFirst">First name</label><input class="tp-in" id="tpfFirst" autocomplete="off"></div>
+            <div class="tp-field"><label for="tpfLast">Last name</label><input class="tp-in" id="tpfLast" autocomplete="off"></div>
+            <div class="tp-field"><label for="tpfGrade">Grade</label><select class="tp-in" id="tpfGrade"><option value="">Select grade</option></select></div>
+          </div>
+          <div class="tp-row2">
+            <fieldset class="tp-opts" id="tpUserOpts">
+              <legend>How will they sign in?</legend>
+              <label class="tp-opt" data-opt="sid"><span class="tp-opt-top"><input type="radio" name="tpUser" value="sid" checked><b>Student ID #</b><span class="tp-rec">Recommended</span><span class="tp-info" title="Use the student ID your school already gives them. It's the easiest for students to remember." aria-hidden="true">i</span></span>
+                <input class="tp-in tp-opt-in" id="tpfSid" placeholder="Enter student ID" autocomplete="off" aria-label="Student ID"></label>
+              <label class="tp-opt" data-opt="initial"><span class="tp-opt-top"><input type="radio" name="tpUser" value="initial"><b>First initial + last name</b><span class="tp-info" title="We make the username from their name, like ahayes. If it's taken, we add a number." aria-hidden="true">i</span></span>
+                <span class="tp-opt-note" id="tpInitialPrev"></span></label>
+              <label class="tp-opt" data-opt="custom"><span class="tp-opt-top"><input type="radio" name="tpUser" value="custom"><b>Custom</b><span class="tp-info" title="Type any username you like." aria-hidden="true">i</span></span>
+                <input class="tp-in tp-opt-in" id="tpfUserCustom" placeholder="Type a username" autocomplete="off" aria-label="Custom username"></label>
+            </fieldset>
+            <fieldset class="tp-opts" id="tpPwOpts">
+              <legend>Password</legend>
+              <label class="tp-opt" data-opt="copy"><span class="tp-opt-top"><input type="radio" name="tpPw" value="copy" checked><b>Copy username as password</b><span class="tp-info" title="Their password is the same as their username, so there's only one thing to remember." aria-hidden="true">i</span></span>
+                <span class="tp-locked"><span id="tpCopyPrev"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></label>
+              <label class="tp-opt" data-opt="same"><span class="tp-opt-top"><input type="radio" name="tpPw" value="same"><b>Same password for all students</b><span class="tp-info" title="Everyone you add this way gets this password. Handy for young students." aria-hidden="true">i</span></span>
+                <input class="tp-in tp-opt-in" id="tpfPwSame" autocomplete="off" aria-label="Shared password"></label>
+              <label class="tp-opt" data-opt="custom"><span class="tp-opt-top"><input type="radio" name="tpPw" value="custom"><b>Custom</b><span class="tp-info" title="Type a password just for this student." aria-hidden="true">i</span></span>
+                <input class="tp-in tp-opt-in" id="tpfPwCustom" placeholder="Type a password" autocomplete="off" aria-label="Custom password"></label>
+            </fieldset>
+          </div>
+          <div class="tp-class">
+            <h3>Add to a class</h3>
+            <p id="tpClassHint">Choose a grade to see its classes.</p>
+            <div class="tp-chips" id="tpClassChips" role="radiogroup" aria-label="Class"></div>
+          </div>
           <p class="tp-err" id="tpErr" role="alert"></p>
         </div>
-        <footer><button class="t-btn" type="button" id="tpCancel">Cancel</button><button class="t-btn t-primary" type="submit" id="tpSave">Save</button></footer>
+        <footer>
+          <button class="t-btn tp-soft" type="button" id="tpCancel">Cancel</button>
+          <button class="t-btn tp-outline" type="submit" id="tpSave" value="exit">Save and exit</button>
+          <button class="t-btn t-primary tp-big" type="submit" id="tpSaveMore" value="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Save and add another</button>
+        </footer>
       </form>
     </dialog>
   </div>
@@ -4163,7 +4228,7 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
   const pen = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16Z" stroke-linejoin="round"/></svg>';
   const fill = (sel, opts) => { sel.insertAdjacentHTML('beforeend', opts.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')); };
   fill($('tpGrade'), [2, 3, 4, 5, 6, 7, 8].map((g) => [g, `Grade ${g}`])); fill($('tpCls'), CLASSES);
-  fill($('tpfGrade'), [2, 3, 4, 5, 6, 7, 8].map((g) => [g, `Grade ${g}`])); fill($('tpfCls'), CLASSES);
+  fill($('tpfGrade'), [2, 3, 4, 5, 6, 7, 8].map((g) => [g, `Grade ${g}`]));
   const match = (s) => (!filt.first || s.first.toLowerCase().includes(filt.first)) && (!filt.last || s.last.toLowerCase().includes(filt.last)) && (!filt.sid || s.sid.toLowerCase().includes(filt.sid)) && (!filt.grade || s.grade === +filt.grade) && (!filt.cls || s.cls === filt.cls);
   function render() {
     const list = students.filter(match), pages = Math.max(1, Math.ceil(list.length / per));
@@ -4199,25 +4264,61 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
     const c = e.target.closest('[data-sup]'); if (!c) return;
     const s = students.find((x) => x.key === +c.dataset.k); s[c.dataset.sup] = c.checked; c.parentElement.lastChild.textContent = c.checked ? 'On' : 'Off';
   });
+  // ---- Add / edit student window (matches the live + Student window) ----
+  const CLS_GRADE = { p1: 3, p3: 4, p5: 5 };
+  let sharedPw = 'lonestar1';
+  const radio = (name) => document.querySelector(`input[name="${name}"]:checked`).value;
+  const setRadio = (name, v) => { document.querySelector(`input[name="${name}"][value="${v}"]`).checked = true; };
+  const initialName = (f, l) => {
+    const b = ((f || '')[0] || '').toLowerCase() + (l || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!b) return ''; let n = b, i = 1; while (students.some((x) => x.sid === n && x !== editing)) n = b + (++i); return n;
+  };
+  const username = () => { const o = radio('tpUser'); return (o === 'sid' ? $('tpfSid').value : o === 'initial' ? initialName($('tpfFirst').value.trim(), $('tpfLast').value.trim()) : $('tpfUserCustom').value).trim().toLowerCase(); };
+  const password = () => { const o = radio('tpPw'); return o === 'copy' ? username() : o === 'same' ? $('tpfPwSame').value.trim() : $('tpfPwCustom').value.trim(); };
+  function preview() {
+    const ini = initialName($('tpfFirst').value.trim(), $('tpfLast').value.trim());
+    $('tpInitialPrev').innerHTML = ini ? `Username: <b>${esc(ini)}</b>` : 'Type their first and last name to see it.';
+    const u = username(); $('tpCopyPrev').textContent = u || 'Same as their username';
+  }
+  function classChips(keep) {
+    const g = +$('tpfGrade').value, list = CLASSES.filter(([c]) => CLS_GRADE[c] === g);
+    $('tpClassHint').textContent = !g ? 'Choose a grade to see its classes.' : list.length ? `Grade ${g} classes. You can change this later in Manage Classes.` : `No grade ${g} classes yet. Create one in Manage Classes.`;
+    $('tpClassChips').innerHTML = list.map(([c, n], i) => `<label><input type="radio" name="tpClass" value="${c}" ${(keep ? keep === c : i === 0) ? 'checked' : ''}>${esc(n)}</label>`).join('');
+  }
   function openDlg(s) {
     editing = s || null;
+    $('tpDlg').classList.toggle('tp-editing', !!s);
     $('tpDlgTitle').textContent = s ? `Edit ${s.first} ${s.last}` : 'Add student';
-    $('tpSave').textContent = s ? 'Save changes' : 'Add student';
-    $('tpfFirst').value = s ? s.first : ''; $('tpfLast').value = s ? s.last : ''; $('tpfSid').value = s ? s.sid : ''; $('tpfPw').value = s ? s.pw : WORDS[Math.floor(Math.random() * WORDS.length)] + (10 + Math.floor(Math.random() * 89));
-    $('tpfGrade').value = s ? s.grade : (filt.grade || 3); $('tpfCls').value = s ? s.cls : (filt.cls || 'p1'); $('tpfRa').checked = s ? s.ra : false; $('tpfStt').checked = s ? s.stt : false;
-    $('tpErr').textContent = ''; $('tpDlg').showModal(); $('tpfFirst').focus();
+    $('tpDlgSub').textContent = s ? 'Change their name, grade, sign-in or class.' : 'Enter their name and grade, then choose how they sign in.';
+    $('tpSave').textContent = s ? 'Save changes' : 'Save and exit';
+    $('tpfFirst').value = s ? s.first : ''; $('tpfLast').value = s ? s.last : ''; $('tpfGrade').value = s ? s.grade : '';
+    $('tpfSid').value = ''; $('tpfUserCustom').value = s ? s.sid : ''; $('tpfPwSame').value = sharedPw; $('tpfPwCustom').value = s && s.pw !== s.sid ? s.pw : '';
+    setRadio('tpUser', s ? 'custom' : 'sid'); setRadio('tpPw', s ? (s.pw === s.sid ? 'copy' : 'custom') : 'copy');
+    classChips(s ? s.cls : null); preview(); $('tpErr').textContent = '';
+    $('tpDlg').showModal(); $('tpfFirst').focus();
   }
-  $('tpAdd').addEventListener('click', () => { if (students.length >= LICENSES) { $('tToast').textContent = 'No licenses left. Ask your school admin for more.'; $('tToast').classList.add('t-show'); setTimeout(() => $('tToast').classList.remove('t-show'), 2400); return; } openDlg(null); });
+  ['tpfFirst', 'tpfLast', 'tpfSid', 'tpfUserCustom'].forEach((id) => $(id).addEventListener('input', preview));
+  $('tpForm').addEventListener('change', (e) => { if (e.target.id === 'tpfGrade') classChips(); if (e.target.name === 'tpUser' || e.target.name === 'tpPw') { preview(); const box = e.target.closest('.tp-opt').querySelector('.tp-opt-in'); if (box) box.focus(); } });
+  $('tpAdd').addEventListener('click', () => { if (students.length >= LICENSES) { const t = $('tToast'); t.textContent = 'No licenses left. Ask your school admin for more.'; t.classList.add('t-show'); setTimeout(() => t.classList.remove('t-show'), 2400); return; } openDlg(null); });
   $('tpClose').addEventListener('click', () => $('tpDlg').close());
   $('tpCancel').addEventListener('click', () => $('tpDlg').close());
   $('tpForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    const v = { first: $('tpfFirst').value.trim(), last: $('tpfLast').value.trim(), sid: $('tpfSid').value.trim().toLowerCase(), pw: $('tpfPw').value.trim(), grade: +$('tpfGrade').value, cls: $('tpfCls').value, ra: $('tpfRa').checked, stt: $('tpfStt').checked };
-    if (!v.first || !v.last || !v.sid || !v.pw) { $('tpErr').textContent = 'Fill in first name, last name, student ID and password.'; return; }
-    if (students.some((x) => x.sid === v.sid && x !== editing)) { $('tpErr').textContent = `The student ID "${v.sid}" is already taken. Choose another.`; return; }
-    if (editing) Object.assign(editing, v); else students.unshift({ key: ++seq, show: false, ...v });
-    $('tpDlg').close(); render();
-    const t = $('tToast'); t.textContent = editing ? `Saved ${v.first} ${v.last}. (Prototype: nothing was sent.)` : `Added ${v.first} ${v.last}. (Prototype: nothing was sent.)`; t.classList.add('t-show'); setTimeout(() => t.classList.remove('t-show'), 2600);
+    const more = e.submitter && e.submitter.value === 'more';
+    const first = $('tpfFirst').value.trim(), last = $('tpfLast').value.trim(), grade = +$('tpfGrade').value, sid = username(), pw = password();
+    const clsIn = document.querySelector('input[name="tpClass"]:checked'), cls = clsIn ? clsIn.value : '';
+    const err = !first || !last ? 'Type their first and last name.' : !grade ? 'Choose a grade.' : !sid ? 'Enter how they sign in: a student ID, or choose another option.'
+      : students.some((x) => x.sid === sid && x !== editing) ? `The username "${sid}" is already taken. Choose another.` : !pw ? 'Enter a password.' : '';
+    if (err) { $('tpErr').textContent = err; return; }
+    if (radio('tpPw') === 'same') sharedPw = pw;
+    const v = { first, last, grade, sid, pw, cls };
+    if (editing) Object.assign(editing, v); else students.unshift({ key: ++seq, show: false, ra: false, stt: false, ...v });
+    const t = $('tToast'); t.textContent = `${editing ? 'Saved' : 'Added'} ${first} ${last}. (Prototype: nothing was sent.)`; t.classList.add('t-show'); setTimeout(() => t.classList.remove('t-show'), 2600);
+    render();
+    if (more && !editing && students.length < LICENSES) {   // keep grade, class and sign-in choices; clear the student's own details
+      ['tpfFirst', 'tpfLast', 'tpfSid', 'tpfUserCustom', 'tpfPwCustom'].forEach((id) => { $(id).value = ''; });
+      $('tpErr').textContent = ''; preview(); $('tpfFirst').focus();
+    } else $('tpDlg').close();
   });
   window.renderTpStudents = render;
 })();
