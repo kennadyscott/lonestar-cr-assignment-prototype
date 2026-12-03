@@ -1713,6 +1713,31 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 @media (max-width: 1240px) { .ar-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ar-avg { grid-column: span 3; } .ar-qs { grid-template-columns: 1fr 1fr; } .ar-qs .ar-tough { grid-column: 1 / -1; } }
 @media (max-width: 900px) { .ar-two { grid-template-columns: minmax(0, 1fr); } .ar-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ar-avg { grid-column: span 2; } }
 @media (max-width: 600px) { .ar-stats { grid-template-columns: minmax(0, 1fr); } .ar-avg { grid-column: auto; } .ar-gg { grid-template-columns: minmax(0, 1fr); } .ar-hero { padding: 18px; } .ar-hero h1 { font-size: 21px; } .ar-dr-body, .ar-dr-h, .ar-dr-f { padding-left: 14px; padding-right: 14px; } }
+/* Live-site pieces kept on the teacher side (Dec 3): Google Classroom, account card, ClassCade logo, Student Demo */
+.t-gc { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(13,66,87,.05); }
+.t-gc:hover { border-color: #b9d8e6; }
+.t-gc svg { width: 18px; height: 18px; }
+.t-top { padding-block: 0; min-height: 76px; align-items: flex-start; }
+.t-top > .t-round, .t-top > .t-gc { margin-top: 17px; }
+.t-acct { align-self: flex-start; min-width: 290px; margin-top: 0; padding: 12px 16px 10px; border: 1px solid var(--border); border-top: 0; border-radius: 0 0 16px 16px; background: #fff; box-shadow: 0 8px 24px rgba(13,66,87,.12); }
+.t-acct-top { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.t-acct-top .t-av { width: 44px; height: 44px; border-radius: 50%; background: #fde6f7; color: #6b2257; display: grid; place-items: center; font-weight: 700; font-size: 16px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.t-acct-who { flex: 1; min-width: 0; }
+.t-acct-who b { display: block; font-size: 16px; color: var(--text); line-height: 1.2; }
+.t-acct-who small { color: #33454f; font-size: 13.5px; }
+.t-pwr { color: #33454f; }
+.t-acct-school { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 10px 0 2px; border: 0; background: none; color: var(--text); font: inherit; font-size: 14.5px; cursor: pointer; text-align: left; }
+.t-acct-school svg { width: 22px; height: 22px; flex: none; color: #14232b; }
+.t-acct-school:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.t2-cc-logo { height: 40px; width: auto; display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+.t2-cc-name { align-items: center; }
+.t2-demo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 20px; }
+.t2-demo-ic { width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--cyan-softer); color: #1786c8; display: grid; place-items: center; }
+.t2-demo-ic svg { width: 22px; height: 22px; }
+.t2-demo-tx { flex: 1; min-width: 220px; }
+.t2-demo-tx h2 { margin: 0; font-size: 15px; font-weight: 800; color: var(--navy); }
+.t2-demo-tx p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+@media (max-width: 900px) { .t-gc span, .t-gc { font-size: 0; gap: 0; padding: 0; width: 42px; justify-content: center; } .t-gc svg { width: 20px; height: 20px; } .t-acct { min-width: 0; } .t-acct-who, .t-acct-school span { display: none; } .t-acct-school { justify-content: center; } }
 /* Prototype switch: Student / Teacher, on every screen */
 .role-switch { position: fixed; z-index: 80; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #fff8e6; border: 1px solid rgba(245,180,0,.55); box-shadow: 0 6px 20px rgba(13,66,87,.18); font-family: "Manrope", system-ui, sans-serif; }
 .role-switch > span { padding: 0 6px 0 10px; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #8a6a1c; text-transform: uppercase; }
@@ -1833,13 +1858,16 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
       <button class="t-round" id="tMenu" type="button" aria-label="Collapse menu" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
       
       <div class="t-grow"></div>
+      <button class="t-gc" type="button" data-ttoast="Connect Google Classroom imports your classes and students."><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-2.8-.4-4H24v7.5h11.9c-.5 3-2.3 5.6-5 7.3v6h8c4.7-4.3 7.1-10.7 7.1-16.8Z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.7-5.4l-8-6c-2 1.4-4.5 2.2-6.7 2.2-5.8 0-10.6-3.9-12.4-9.1H3.4v6.2C7 41.2 15 46 24 46Z"/><path fill="#FBBC05" d="M11.6 27.7a13 13 0 0 1 0-7.4v-6.2H3.4a22 22 0 0 0 0 19.8Z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l7-7C35 3.1 29.9 1 24 1 15 1 7 5.8 3.4 14.1l8.2 6.2C13.4 14.7 18.2 10.8 24 10.8Z"/></svg>Connect Google Classroom</button>
       <button class="t-round" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4Z" stroke-linejoin="round"/><path d="M10 21h4" stroke-linecap="round"/></svg><span class="t-dot"></span></button>
-      <div class="t-me">
-        <span class="t-av">S</span>
-        <div><b>Kennady Scott</b><small>Teacher</small></div>
-        <button class="t-school" type="button" title="Switch school"><span>Dallas Mavs Elementary</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h14l-3-3M20 16H6l3 3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="t-icon-sm" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.8-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15.1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9.9 4V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.8 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 20.9 9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 2Z"/></svg></button>
-        <button class="t-icon-sm" type="button" aria-label="Log out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v8M6.6 6.6a8 8 0 1 0 10.8 0" stroke-linecap="round"/></svg></button>
+      <div class="t-acct">
+        <div class="t-acct-top">
+          <span class="t-av">S</span>
+          <div class="t-acct-who"><b>Kennady Scott</b><small>Teacher</small></div>
+          <button class="t-icon-sm" type="button" aria-label="Settings" data-ttoast="Settings open your profile and preferences."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.8-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15.1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9.9 4V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.8 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 20.9 9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 2Z"/></svg></button>
+          <button class="t-icon-sm t-pwr" type="button" aria-label="Log out" data-ttoast="Log out (prototype)."><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6.5v5.5M8.6 8.4a5 5 0 1 0 6.8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+        <button class="t-acct-school" type="button" data-ttoast="Switch school lists the schools you teach at."><span>Dallas Mavs Elementary</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </header>
 
@@ -1857,7 +1885,7 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 
       <section class="t2-cc" aria-labelledby="t2CcHead">
         <div class="t2-cc-top">
-          <div class="t2-cc-name"><span class="t-cc-word">ClassCade</span><h2 id="t2CcHead">Quick Rewards</h2></div>
+          <div class="t2-cc-name"><img class="t2-cc-logo" src="classcade-logo.png" alt="ClassCade"><h2 id="t2CcHead">Quick Rewards</h2></div>
           <div class="t2-sugg" id="t2Sugg" aria-live="polite"></div>
           <div class="t2-cc-acts">
             <button class="t-btn" type="button" id="t2Give" aria-expanded="false" aria-controls="t2RosterWrap">Give coins <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -1870,6 +1898,11 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
         </div>
       </section>
 
+      <section class="t2-card t2-demo" aria-labelledby="t2DemoHead">
+        <span class="t2-demo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.9V17h2V9Z"/><path d="M5 13.2v4.3C6.8 19.2 9.3 20 12 20s5.2-.8 7-2.5v-4.3l-7 3.8Z"/></svg></span>
+        <div class="t2-demo-tx"><h2 id="t2DemoHead">Student Demo</h2><p>See LoneStar CR the way your students do, with a sample SCR and ECR.</p></div>
+        <button class="t-btn t-primary t2-big" type="button" id="t2Demo">Launch Student Demo</button>
+      </section>
       <section class="t2-card" aria-labelledby="t2DoHead">
         <div class="t2-card-h"><svg class="t2-card-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M9 11l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg><div class="t2-card-tt"><h2 id="t2DoHead">Needs you now <span class="t2-chip" id="t2DoCount"></span></h2><p>Quick jobs. Each one opens the right place.</p></div></div>
         <div class="t2-todo" id="t2Todo"></div>
@@ -5072,6 +5105,7 @@ function arSummary(a) {
     if (document.body.dataset.view !== 'teacher') return;
     if (lastStudentHash === '#scr') showScr(); else if (lastStudentHash === '#assignment') showAssignment(); else showHome();
   });
+  $('t2Demo').addEventListener('click', () => showHome());   // the student side of this prototype is the demo
   if (location.hash.startsWith('#teacher')) showTeacher(false);
 })();
 
