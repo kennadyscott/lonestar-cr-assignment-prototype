@@ -1376,6 +1376,72 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
 .t2-card .t2-gap:last-child { border-bottom: 0; }
 @media (max-width: 1180px) { .t2-card .t2-do:nth-child(2) { border-right: 0; } .t2-card .t2-do:nth-child(-n+2) { border-bottom: 1px solid var(--border); } }
 @media (max-width: 600px) { .t2-card .t2-do { border-right: 0; border-bottom: 1px solid var(--border); } .t2-card .t2-do:last-child { border-bottom: 0; } .t2-head-tx h1 { font-size: 23px; } .t2-head-ic { width: 46px; height: 46px; } .t2-card-h, .t2-card .t2-results, .t2-card .t2-do, .t2-card .t2-gap { padding-left: 16px; padding-right: 16px; } }
+/* ---- Teacher: Class Manager → Manage students (Dec 3; matches the live Manage students page) ---- */
+.tp { width: 100%; max-width: 1400px; margin: 0 auto; padding-block: 22px 96px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+.tp[hidden], .t2[hidden] { display: none; }
+.tp-lic { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 7px; background: #e2f5ea; color: #1f6b45; font-size: 12px; font-weight: 800; vertical-align: 5px; margin-left: 4px; letter-spacing: 0; }
+.tp-filter { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) auto auto; gap: 14px; align-items: end; padding: 18px 20px; }
+.tp-field { display: grid; gap: 6px; min-width: 0; }
+.tp-field label { font-size: 12.5px; font-weight: 700; color: var(--text); }
+.tp-in { height: 42px; width: 100%; min-width: 0; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font: inherit; font-size: 14px; color: var(--text); }
+.tp-in:focus { outline: 2px solid var(--cyan); outline-offset: -1px; border-color: transparent; }
+select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231d2b33' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; }
+.t-btn.tp-blue { height: 42px; padding: 0 18px; border-radius: 10px; background: #1786c8; border-color: #1786c8; color: #fff; box-shadow: 0 4px 12px rgba(23,134,200,.25); }
+.t-btn.tp-blue:hover { background: #126fa7; border-color: #126fa7; }
+.t-btn.tp-soft { height: 42px; padding: 0 16px; border-radius: 10px; background: #f3f6f8; }
+.tp-seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 10px; background: #f6f9fb; }
+.tp-seg button { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: 13px; font-weight: 700; }
+.tp-seg button svg { width: 15px; height: 15px; }
+.tp-seg button[aria-pressed="true"] { background: #fff; color: #1786c8; box-shadow: 0 1px 3px rgba(13,66,87,.12); }
+.tp-tbl { overflow-x: auto; }
+.tp-tbl table { width: 100%; min-width: 760px; border-collapse: collapse; }
+.tp-tbl th { padding: 12px 20px; border-bottom: 1px solid var(--border); background: #fafcfd; text-align: left; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.tp-tbl td { padding: 12px 20px; border-bottom: 1px solid #edf2f5; font-size: 14px; color: var(--text); vertical-align: middle; }
+.tp-tbl tbody tr:hover { background: #fafcfd; }
+.tp-tbl tbody tr:last-child td { border-bottom: 0; }
+.tp-who { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.tp-av { width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; }
+.tp-id { color: var(--muted); font-variant-numeric: tabular-nums; }
+.tp-pw { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tp-pw b { letter-spacing: .18em; font-weight: 800; }
+.tp-pw button, .tp-eye { width: 30px; height: 30px; border: 0; border-radius: 8px; background: none; color: #8a9aa5; display: grid; place-items: center; }
+.tp-pw button:hover { background: var(--cyan-softer); color: var(--navy); }
+.tp-pw button svg { width: 16px; height: 16px; }
+.tp-edit { margin-left: auto; }
+.tp-act { text-align: right; }
+.tp-sw { position: relative; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; }
+.tp-sw input { appearance: none; width: 40px; height: 22px; margin: 0; border-radius: 999px; background: #cfd8de; cursor: pointer; transition: background .15s; }
+.tp-sw input::before { content: ""; display: block; width: 18px; height: 18px; margin: 2px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .15s; }
+.tp-sw input:checked { background: #2f9e63; }
+.tp-sw input:checked::before { transform: translateX(18px); }
+.tp-sw input:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.tp-foot { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; padding: 14px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.tp-foot b { color: var(--text); font-variant-numeric: tabular-nums; }
+.tp-foot select { height: 34px; padding: 0 28px 0 10px; }
+.tp-pages { margin-left: auto; display: flex; gap: 6px; }
+.tp-pages button { min-width: 34px; height: 34px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
+.tp-pages button[aria-current="page"] { background: #1786c8; border-color: #1786c8; color: #fff; }
+.tp-pages button:disabled { opacity: .4; cursor: default; }
+.tp-empty { padding: 36px 20px; text-align: center; color: var(--muted); }
+/* Add / edit student panel */
+.tp-dlg { width: min(520px, calc(100% - 24px)); max-height: calc(100dvh - 24px); margin: auto; margin-right: max(12px, env(safe-area-inset-right, 0px)); padding: 0; border: 1px solid var(--border); border-radius: 16px; background: #fff; color: var(--text); box-shadow: 0 20px 60px rgba(9,43,63,.25); font-family: "Manrope", system-ui, sans-serif; }
+.tp-dlg::backdrop { background: rgba(9,30,40,.45); }
+.tp-dlg form { display: grid; }
+.tp-dlg header { display: flex; align-items: center; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--border); }
+.tp-dlg header h2 { margin: 0; flex: 1; font-size: 18px; font-weight: 800; color: var(--navy); }
+.tp-dlg-body { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 20px 22px; }
+.tp-dlg-body .full { grid-column: 1 / -1; }
+.tp-dlg-body h3 { grid-column: 1 / -1; margin: 6px 0 -4px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tp-dlg-body .tp-sw { justify-content: space-between; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-weight: 600; }
+.tp-dlg footer { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 22px; border-top: 1px solid var(--border); background: #fafcfd; border-radius: 0 0 16px 16px; }
+.tp-err { grid-column: 1 / -1; margin: 0; color: #c2412f; font-size: 13px; font-weight: 700; }
+.tp-err:empty { display: none; }
+.t-sub button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 6px 10px; border: 0; border-radius: 8px; background: none; color: #a9c7d4; font-size: 13.5px; font-weight: 600; text-align: left; cursor: pointer; }
+.t-sub button::before { content: ""; width: 5px; height: 5px; flex: none; border-radius: 50%; background: currentColor; opacity: .8; }
+.t-sub button:hover { background: rgba(255,255,255,.06); color: #fff; }
+.t-sub button[aria-current="page"] { color: #5fd0f3; }
+@media (max-width: 1180px) { .tp-filter { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tp-filter .tp-btns { grid-column: 1 / -1; display: flex; gap: 10px; } }
+@media (max-width: 600px) { .tp { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 96px; } .tp-filter { grid-template-columns: minmax(0, 1fr); } .tp-dlg-body { grid-template-columns: minmax(0, 1fr); } .tp-pages { margin-left: 0; } }
 /* Prototype switch: Student / Teacher, on every screen */
 .role-switch { position: fixed; z-index: 80; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #fff8e6; border: 1px solid rgba(245,180,0,.55); box-shadow: 0 6px 20px rgba(13,66,87,.18); font-family: "Manrope", system-ui, sans-serif; }
 .role-switch > span { padding: 0 6px 0 10px; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #8a6a1c; text-transform: uppercase; }
@@ -1478,15 +1544,15 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
   <nav class="t-rail" aria-label="Teacher menu">
     <div class="t-brand"><img src="lonestar-logo.png" alt="LoneStar CR"></div>
     <div class="t-nav">
-      <button type="button" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" stroke-linejoin="round"/></svg><span class="t-label">Home</span></button>
+      <button type="button" data-tpage="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" stroke-linejoin="round"/></svg><span class="t-label">Home</span></button>
       <button type="button" aria-expanded="false" data-tsub="tSubClass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2" stroke-linecap="round"/></svg><span class="t-label">Class Manager</span><svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="t-sub" id="tSubClass" hidden><a href="#teacher">My classes</a><a href="#teacher">Students</a></div>
+      <div class="t-sub" id="tSubClass" hidden><button type="button" data-tpage="students">Manage Students</button><button type="button" data-tpage="classes">Manage Classes</button><button type="button" data-tpage="proficiency">Proficiency Level</button><button type="button" data-tpage="groups">Manage Small Groups</button></div>
       <button type="button" aria-expanded="false" data-tsub="tSubLang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h9M8.5 3v2M6 5c.5 4 3 7 6 8.5M11 5c-.6 4-3.3 7.5-7 9M13 21l4-9 4 9M14.5 18h5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t-label">Language Bridge</span><svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="t-sub" id="tSubLang" hidden><a href="#teacher">Translations</a></div>
+      <div class="t-sub" id="tSubLang" hidden><button type="button" data-tpage="translations">Translations</button></div>
       <button type="button" aria-expanded="false" data-tsub="tSubStudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16Z" stroke-linejoin="round"/><path d="m13 7 4 4"/></svg><span class="t-label">CR Studio</span><svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="t-sub" id="tSubStudio" hidden><a href="#teacher">Assign a passage</a><a href="#teacher">Quick Write</a></div>
-      <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3" stroke-linecap="round"/></svg><span class="t-label">My Assignments</span></button>
-      <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" stroke-linecap="round"/></svg><span class="t-label">Crystal Reports</span></button>
+      <div class="t-sub" id="tSubStudio" hidden><button type="button" data-tpage="assign">Assign a passage</button><button type="button" data-tpage="quickwrite">Quick Write</button></div>
+      <button type="button" data-tpage="assignments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3" stroke-linecap="round"/></svg><span class="t-label">My Assignments</span></button>
+      <button type="button" data-tpage="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" stroke-linecap="round"/></svg><span class="t-label">Crystal Reports</span></button>
     </div>
     <div class="t-luna"><span><img src="luna.png" alt="Luna"></span></div>
   </nav>
@@ -1506,7 +1572,7 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
       </div>
     </header>
 
-    <div class="t2">
+    <div class="t2" id="tpHome">
       <div class="t2-proto"><b>Prototype</b>Teacher home, version 2: built around what to do next. Names, scores and assignments are sample data.</div>
       <header class="t2-head">
         <span class="t2-head-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" stroke-linejoin="round"/></svg></span>
@@ -1552,6 +1618,61 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
 
       <div class="t2-foot"><button class="t2-link" type="button" data-ttoast="The Quick Start video plays here in the live site.">▶ Getting started video (2:21)</button><button class="t2-link" type="button" data-ttoast="Send feedback opens a short form.">Send us feedback</button><span id="t2Totals"></span></div>
     </div>
+    <div class="tp" id="tpStudents" hidden>
+      <header class="t2-head">
+        <span class="t2-head-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2" stroke-linecap="round"/></svg></span>
+        <div class="t2-head-tx"><h1>Manage students <span class="tp-lic" id="tpLic"></span></h1><p>Add students, manage their usernames and passwords, and turn on read aloud and speech to text.</p></div>
+        <div class="t2-head-acts"><button class="t-btn t-primary t2-big" type="button" id="tpAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Add student</button></div>
+      </header>
+
+      <form class="t2-card tp-filter" id="tpFilter" role="search" aria-label="Find students">
+        <div class="tp-field"><label for="tpFirst">First name</label><input class="tp-in" id="tpFirst" autocomplete="off"></div>
+        <div class="tp-field"><label for="tpLast">Last name</label><input class="tp-in" id="tpLast" autocomplete="off"></div>
+        <div class="tp-field"><label for="tpSid">Student ID</label><input class="tp-in" id="tpSid" autocomplete="off"></div>
+        <div class="tp-field"><label for="tpGrade">Grade</label><select class="tp-in" id="tpGrade"><option value="">All grades</option></select></div>
+        <div class="tp-field"><label for="tpCls">Class</label><select class="tp-in" id="tpCls"><option value="">All classes</option></select></div>
+        <div class="tp-btns" style="display:contents">
+          <button class="t-btn tp-blue" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4" stroke-linecap="round"/></svg>Search</button>
+          <button class="t-btn tp-soft" type="button" id="tpReset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" stroke-linecap="round" stroke-linejoin="round"/></svg>Reset</button>
+        </div>
+      </form>
+
+      <section class="t2-card" aria-labelledby="tpListHead">
+        <div class="t2-card-h">
+          <svg class="t2-card-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.2-2.2 3-3.2 5.5-3.2s4.3 1 5.5 3.2" stroke-linecap="round"/></svg>
+          <div class="t2-card-tt"><h2 id="tpListHead">Student list <span class="t2-chip" id="tpCount"></span></h2></div>
+          <div class="tp-seg" role="group" aria-label="Columns to show">
+            <button type="button" data-tpview="signin" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3" stroke-linecap="round"/></svg>Sign-in</button>
+            <button type="button" data-tpview="supports" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7" stroke-linecap="round"/></svg>Supports</button>
+          </div>
+        </div>
+        <div class="tp-tbl"><table><thead id="tpHead"></thead><tbody id="tpRows"></tbody></table></div>
+        <div class="tp-foot">
+          <span id="tpShowing"></span>
+          <label for="tpPer">Rows per page</label><select class="tp-in" id="tpPer"><option>10</option><option>25</option></select>
+          <nav class="tp-pages" id="tpPages" aria-label="Pages"></nav>
+        </div>
+      </section>
+    </div>
+
+    <dialog class="tp-dlg" id="tpDlg" aria-labelledby="tpDlgTitle">
+      <form method="dialog" id="tpForm" novalidate>
+        <header><h2 id="tpDlgTitle">Edit student</h2><button class="t-icon-sm" type="button" id="tpClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg></button></header>
+        <div class="tp-dlg-body">
+          <div class="tp-field"><label for="tpfFirst">First name</label><input class="tp-in" id="tpfFirst" required></div>
+          <div class="tp-field"><label for="tpfLast">Last name</label><input class="tp-in" id="tpfLast" required></div>
+          <div class="tp-field"><label for="tpfSid">Student ID (username)</label><input class="tp-in" id="tpfSid" required autocomplete="off"></div>
+          <div class="tp-field"><label for="tpfPw">Password</label><input class="tp-in" id="tpfPw" required autocomplete="off"></div>
+          <div class="tp-field"><label for="tpfGrade">Grade</label><select class="tp-in" id="tpfGrade"></select></div>
+          <div class="tp-field"><label for="tpfCls">Class</label><select class="tp-in" id="tpfCls"></select></div>
+          <h3>Supports</h3>
+          <label class="tp-sw full">Read aloud<input type="checkbox" id="tpfRa"></label>
+          <label class="tp-sw full">Speech to text<input type="checkbox" id="tpfStt"></label>
+          <p class="tp-err" id="tpErr" role="alert"></p>
+        </div>
+        <footer><button class="t-btn" type="button" id="tpCancel">Cancel</button><button class="t-btn t-primary" type="submit" id="tpSave">Save</button></footer>
+      </form>
+    </dialog>
   </div>
   <div class="t-toast" id="tToast" role="status"></div>
 </div>
@@ -4013,7 +4134,7 @@ addEventListener('popstate', () => {
   if (!saveCurrentView()) { history.replaceState(null, '', document.body.dataset.view === 'scr' ? '#scr' : '#assignment'); return; }
   if (location.hash === '#home') showHome(false);
   else if (location.hash === '#scr') showScr(false);
-  else if (location.hash === '#teacher') showTeacher(false);
+  else if (location.hash.startsWith('#teacher')) showTeacher(false);
   else showAssignment(false);
 });
 // Run after demo initialization, so saved student writing takes precedence over sample writing.
@@ -4022,6 +4143,84 @@ ecrBand = document.body.dataset.band; restoreScrDraft();
 if (location.hash === '#home') showHome(false);
 else if (location.hash === '#scr') showScr(false);
 else { setPageView('assignment'); syncTaskControls('assignment'); }
+
+// ================= Teacher: Manage students (Dec 3; sample data, nothing is saved anywhere) =================
+(() => {
+  const CLASSES = [['p1', '3rd Grade ELA · Period 1'], ['p3', '4th Grade ELA · Period 3'], ['p5', '5th Grade ELA · Period 5']];
+  const NAMES = [['Ava','Hayes',3,'p1'],['Eli','Benton',3,'p1'],['Emma','Montagne',3,'p1'],['Henry','Scott',3,'p1'],['Harper','Scott',3,'p1'],['Kai','Scott',3,'p1'],['Kendall','McKnight',3,'p1'],['Noah','Patel',3,'p1'],['Olivia','Chen',3,'p1'],
+    ['Liam','Houser',4,'p3'],['Mia','Wood',4,'p3'],['Ryan','Gardner',4,'p3'],['Sofia','Caffey',4,'p3'],['Victor','Hinton',4,'p3'],['Lucas','Rivera',4,'p3'],['Amelia','Brooks',4,'p3'],['Mateo','Garcia',4,'p3'],
+    ['Isla','Nguyen',5,'p5'],['Jack','Turner',5,'p5'],['Zoe','Martin',5,'p5'],['Leo','Ramirez',5,'p5'],['Chloe','Adams',5,'p5'],['Ethan','Kim',5,'p5'],['Grace','Lopez',5,'p5'],['Owen','Reed',5,'p5']];
+  const WORDS = ['sun', 'star', 'moon', 'tree', 'bird', 'leaf', 'rain', 'snow'];
+  const AV = [['#e1f4fb', '#0a6a8a'], ['#f1e8fd', '#6a2fc0'], ['#e2f5ea', '#1f6b45'], ['#fff1d6', '#8a5600'], ['#fde6f0', '#a3245e'], ['#e5edfb', '#2350a8']];
+  let seq = 0;
+  const used = {}, uid = (f, l) => { const b = (f[0] + l).toLowerCase(); used[b] = (used[b] || 0) + 1; return used[b] > 1 ? b + used[b] : b; };   // hscott, hscott2
+  const students = NAMES.map(([f, l, g, c], i) => ({ key: ++seq, first: f, last: l, sid: uid(f, l), pw: WORDS[i % WORDS.length] + (12 + i * 7) % 90, grade: g, cls: c, ra: i % 3 === 0, stt: i % 4 === 1, show: false }));
+  const LICENSES = 30;
+  let view = 'signin', page = 1, per = 10, filt = { first: '', last: '', sid: '', grade: '', cls: '' }, editing = null;
+  const clsName = (c) => (CLASSES.find((x) => x[0] === c) || ['', ''])[1];
+  const eyeOn = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const eyeOff = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.3 3.9M6.2 6.9C3.6 8.6 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 4.3-1" stroke-linecap="round"/></svg>';
+  const pen = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16Z" stroke-linejoin="round"/></svg>';
+  const fill = (sel, opts) => { sel.insertAdjacentHTML('beforeend', opts.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')); };
+  fill($('tpGrade'), [2, 3, 4, 5, 6, 7, 8].map((g) => [g, `Grade ${g}`])); fill($('tpCls'), CLASSES);
+  fill($('tpfGrade'), [2, 3, 4, 5, 6, 7, 8].map((g) => [g, `Grade ${g}`])); fill($('tpfCls'), CLASSES);
+  const match = (s) => (!filt.first || s.first.toLowerCase().includes(filt.first)) && (!filt.last || s.last.toLowerCase().includes(filt.last)) && (!filt.sid || s.sid.toLowerCase().includes(filt.sid)) && (!filt.grade || s.grade === +filt.grade) && (!filt.cls || s.cls === filt.cls);
+  function render() {
+    const list = students.filter(match), pages = Math.max(1, Math.ceil(list.length / per));
+    page = Math.min(page, pages);
+    const rows = list.slice((page - 1) * per, page * per);
+    $('tpLic').textContent = `${Math.max(0, LICENSES - students.length)} licenses left`;
+    $('tpCount').textContent = list.length;
+    $('tpHead').innerHTML = view === 'signin'
+      ? '<tr><th scope="col">Student</th><th scope="col">Student ID</th><th scope="col">Password</th><th scope="col">Grade</th><th scope="col">Class</th><th scope="col"><span hidden>Edit</span></th></tr>'
+      : '<tr><th scope="col">Student</th><th scope="col">Read aloud</th><th scope="col">Speech to text</th><th scope="col">Grade</th><th scope="col">Class</th><th scope="col"><span hidden>Edit</span></th></tr>';
+    $('tpRows').innerHTML = rows.map((s) => {
+      const [bg, fg] = AV[s.key % AV.length], name = `${s.first} ${s.last}`;
+      const who = `<td><span class="tp-who"><span class="tp-av" style="background:${bg};color:${fg}" aria-hidden="true">${esc(s.first[0] + s.last[0])}</span>${esc(name)}</span></td>`;
+      const mid = view === 'signin'
+        ? `<td class="tp-id">${esc(s.sid)}</td><td><span class="tp-pw">${s.show ? `<span>${esc(s.pw)}</span>` : '<b aria-label="Hidden password">•••••</b>'}<button type="button" data-pw="${s.key}" aria-label="${s.show ? 'Hide' : 'Show'} password for ${esc(name)}">${s.show ? eyeOff : eyeOn}</button></span></td>`
+        : `<td><label class="tp-sw"><input type="checkbox" data-sup="ra" data-k="${s.key}" ${s.ra ? 'checked' : ''} aria-label="Read aloud for ${esc(name)}">${s.ra ? 'On' : 'Off'}</label></td><td><label class="tp-sw"><input type="checkbox" data-sup="stt" data-k="${s.key}" ${s.stt ? 'checked' : ''} aria-label="Speech to text for ${esc(name)}">${s.stt ? 'On' : 'Off'}</label></td>`;
+      return `<tr>${who}${mid}<td class="num">${s.grade}</td><td class="tp-id">${esc(clsName(s.cls))}</td><td class="tp-act"><button class="t-btn" type="button" data-edit="${s.key}">${pen}Edit</button></td></tr>`;
+    }).join('') || '<tr><td colspan="6"><div class="tp-empty">No students match. Try fewer filters, or Reset.</div></td></tr>';
+    const a = list.length ? (page - 1) * per + 1 : 0, b = Math.min(page * per, list.length);
+    $('tpShowing').innerHTML = `Showing <b>${a}–${b}</b> of <b>${list.length}</b> students`;
+    $('tpPages').innerHTML = `<button type="button" data-pg="${page - 1}" ${page === 1 ? 'disabled' : ''} aria-label="Previous page">‹</button>` + Array.from({ length: pages }, (_, i) => `<button type="button" data-pg="${i + 1}" ${i + 1 === page ? 'aria-current="page"' : ''}>${i + 1}</button>`).join('') + `<button type="button" data-pg="${page + 1}" ${page === pages ? 'disabled' : ''} aria-label="Next page">›</button>`;
+  }
+  $('tpFilter').addEventListener('submit', (e) => { e.preventDefault(); filt = { first: $('tpFirst').value.trim().toLowerCase(), last: $('tpLast').value.trim().toLowerCase(), sid: $('tpSid').value.trim().toLowerCase(), grade: $('tpGrade').value, cls: $('tpCls').value }; page = 1; render(); });
+  $('tpReset').addEventListener('click', () => { ['tpFirst', 'tpLast', 'tpSid'].forEach((id) => { $(id).value = ''; }); $('tpGrade').value = ''; $('tpCls').value = ''; filt = { first: '', last: '', sid: '', grade: '', cls: '' }; page = 1; render(); });
+  document.querySelectorAll('[data-tpview]').forEach((b) => b.addEventListener('click', () => { view = b.dataset.tpview; document.querySelectorAll('[data-tpview]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); render(); }));
+  $('tpPer').addEventListener('change', (e) => { per = +e.target.value; page = 1; render(); });
+  $('tpPages').addEventListener('click', (e) => { const b = e.target.closest('[data-pg]'); if (!b || b.disabled) return; page = +b.dataset.pg; render(); });
+  $('tpRows').addEventListener('click', (e) => {
+    const pw = e.target.closest('[data-pw]'); if (pw) { const s = students.find((x) => x.key === +pw.dataset.pw); s.show = !s.show; render(); return; }
+    const ed = e.target.closest('[data-edit]'); if (ed) openDlg(students.find((x) => x.key === +ed.dataset.edit));
+  });
+  $('tpRows').addEventListener('change', (e) => {
+    const c = e.target.closest('[data-sup]'); if (!c) return;
+    const s = students.find((x) => x.key === +c.dataset.k); s[c.dataset.sup] = c.checked; c.parentElement.lastChild.textContent = c.checked ? 'On' : 'Off';
+  });
+  function openDlg(s) {
+    editing = s || null;
+    $('tpDlgTitle').textContent = s ? `Edit ${s.first} ${s.last}` : 'Add student';
+    $('tpSave').textContent = s ? 'Save changes' : 'Add student';
+    $('tpfFirst').value = s ? s.first : ''; $('tpfLast').value = s ? s.last : ''; $('tpfSid').value = s ? s.sid : ''; $('tpfPw').value = s ? s.pw : WORDS[Math.floor(Math.random() * WORDS.length)] + (10 + Math.floor(Math.random() * 89));
+    $('tpfGrade').value = s ? s.grade : (filt.grade || 3); $('tpfCls').value = s ? s.cls : (filt.cls || 'p1'); $('tpfRa').checked = s ? s.ra : false; $('tpfStt').checked = s ? s.stt : false;
+    $('tpErr').textContent = ''; $('tpDlg').showModal(); $('tpfFirst').focus();
+  }
+  $('tpAdd').addEventListener('click', () => { if (students.length >= LICENSES) { $('tToast').textContent = 'No licenses left. Ask your school admin for more.'; $('tToast').classList.add('t-show'); setTimeout(() => $('tToast').classList.remove('t-show'), 2400); return; } openDlg(null); });
+  $('tpClose').addEventListener('click', () => $('tpDlg').close());
+  $('tpCancel').addEventListener('click', () => $('tpDlg').close());
+  $('tpForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = { first: $('tpfFirst').value.trim(), last: $('tpfLast').value.trim(), sid: $('tpfSid').value.trim().toLowerCase(), pw: $('tpfPw').value.trim(), grade: +$('tpfGrade').value, cls: $('tpfCls').value, ra: $('tpfRa').checked, stt: $('tpfStt').checked };
+    if (!v.first || !v.last || !v.sid || !v.pw) { $('tpErr').textContent = 'Fill in first name, last name, student ID and password.'; return; }
+    if (students.some((x) => x.sid === v.sid && x !== editing)) { $('tpErr').textContent = `The student ID "${v.sid}" is already taken. Choose another.`; return; }
+    if (editing) Object.assign(editing, v); else students.unshift({ key: ++seq, show: false, ...v });
+    $('tpDlg').close(); render();
+    const t = $('tToast'); t.textContent = editing ? `Saved ${v.first} ${v.last}. (Prototype: nothing was sent.)` : `Added ${v.first} ${v.last}. (Prototype: nothing was sent.)`; t.classList.add('t-show'); setTimeout(() => t.classList.remove('t-show'), 2600);
+  });
+  window.renderTpStudents = render;
+})();
 
 // ================= Teacher home v2 (Dec 3): built around what the teacher should do; sample data only =================
 (() => {
@@ -4156,10 +4355,25 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
 
   // ---- Prototype switch: Student / Teacher ----
   let lastStudentHash = '#home';
-  window.showTeacher = (navigate = true) => {
-    hidePop(); closeFeedback(); renderTeacher(); setPageView('teacher');
-    if (navigate && location.hash !== '#teacher') history.pushState(null, '', '#teacher');
+  // Teacher pages built so far. Others in the menu say they're not built yet.
+  const TPAGES = { home: 'tpHome', students: 'tpStudents' };
+  const TPARENT = { students: 'tSubClass' };
+  window.showTeacher = (navigate = true, pg) => {
+    pg = pg || (location.hash.startsWith('#teacher-') ? location.hash.slice(9) : 'home');
+    if (!TPAGES[pg]) pg = 'home';
+    hidePop(); closeFeedback();
+    if (pg === 'home') renderTeacher(); else if (pg === 'students') renderTpStudents();
+    Object.entries(TPAGES).forEach(([k, id]) => { $(id).hidden = k !== pg; });
+    document.querySelectorAll('#teacherView [data-tpage]').forEach((b) => { if (b.dataset.tpage === pg) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    if (TPARENT[pg]) { $(TPARENT[pg]).hidden = false; document.querySelector(`[data-tsub="${TPARENT[pg]}"]`).setAttribute('aria-expanded', 'true'); }
+    setPageView('teacher'); $('teacherView').classList.remove('t-open');
+    document.title = pg === 'students' ? 'LoneStar CR · Manage students' : 'LoneStar CR · Teacher Home';
+    const h = pg === 'home' ? '#teacher' : '#teacher-' + pg;
+    if (navigate && location.hash !== h) history.pushState(null, '', h);
   };
+  document.querySelectorAll('#teacherView [data-tpage]').forEach((b) => b.addEventListener('click', () => {
+    if (TPAGES[b.dataset.tpage]) showTeacher(true, b.dataset.tpage); else tToast(`${b.textContent.trim()} isn't built in the prototype yet.`);
+  }));
   $('roleTeacher').addEventListener('click', () => {
     if (document.body.dataset.view === 'teacher') return;
     if (!saveCurrentView()) return;
@@ -4170,7 +4384,7 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
     if (document.body.dataset.view !== 'teacher') return;
     if (lastStudentHash === '#scr') showScr(); else if (lastStudentHash === '#assignment') showAssignment(); else showHome();
   });
-  if (location.hash === '#teacher') showTeacher(false);
+  if (location.hash.startsWith('#teacher')) showTeacher(false);
 })();
 
 // ---- Read aloud (Kennady, Nov 19): a speaker button wherever a student reads instructions or help. Prototype control: READ ALOUD On/Off.
