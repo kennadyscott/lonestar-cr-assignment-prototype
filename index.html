@@ -1478,6 +1478,61 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 .t-sub button[aria-current="page"] { color: #5fd0f3; }
 @media (max-width: 1180px) { .tp-filter { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tp-filter .tp-btns { grid-column: 1 / -1; display: flex; gap: 10px; } }
 @media (max-width: 600px) { .tp { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 96px; } .tp-filter { grid-template-columns: minmax(0, 1fr); } .tp-pages { margin-left: 0; } }
+/* Home: Recent Quick Writes + Luna's Writing Nook (Dec 3) */
+.t2-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.t2-qw { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid #edf2f5; }
+.t2-qw:last-child { border-bottom: 0; }
+.t2-stu { display: flex; align-items: center; gap: 10px; padding: 4px 8px 4px 4px; margin: -4px 0 -4px -4px; border: 0; border-radius: 10px; background: none; font: inherit; text-align: left; cursor: pointer; min-width: 0; }
+.t2-stu:hover { background: var(--cyan-softer); }
+.t2-stu .tp-av { width: 34px; height: 34px; }
+.t2-stu b { display: block; font-size: 14px; color: var(--navy); text-decoration: underline; text-decoration-color: #b9d8e6; text-underline-offset: 3px; white-space: nowrap; }
+.t2-qw-p { min-width: 0; font-size: 13.5px; color: var(--text); }
+.t2-qw-p small { display: block; color: var(--muted); font-size: 12px; }
+.t2-qw-w { text-align: right; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.t2-qw-w b { display: block; font-size: 15px; color: var(--text); font-variant-numeric: tabular-nums; }
+.t2-mod { border-bottom: 1px solid #edf2f5; }
+.t2-mod:last-child { border-bottom: 0; }
+.t2-mod > summary { list-style: none; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 20px; cursor: pointer; }
+.t2-mod > summary::-webkit-details-marker { display: none; }
+.t2-mod > summary:hover { background: #fafcfd; }
+.t2-mod > summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
+.t2-badge { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #7a5600; background: #fff1d6; }
+.t2-badge.none { color: #8a9aa5; background: #eef2f5; }
+.t2-mod-t b { display: block; font-size: 14px; color: var(--text); }
+.t2-mod-t small { color: var(--muted); font-size: 12px; }
+.t2-mod-t i { display: block; height: 6px; margin-top: 6px; border-radius: 999px; background: #e8eef2; overflow: hidden; }
+.t2-mod-t i em { display: block; height: 100%; border-radius: inherit; background: #2f9e63; }
+.t2-mod-n { text-align: right; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.t2-mod-n b { display: block; font-size: 15px; color: var(--text); font-variant-numeric: tabular-nums; }
+.t2-mod-who { padding: 0 20px 14px 72px; font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+.t2-mod-who div { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.t2-mod-who span.tag { padding: 3px 9px; border-radius: 999px; background: #f3f6f8; color: var(--text); font-weight: 600; font-size: 12.5px; }
+.t2-mod-who span.tag.ok { background: #e2f5ea; color: #1f6b45; }
+/* Student Quick Write journal */
+.tq-dlg { width: min(760px, calc(100% - 24px)); }
+.tq-wrap { display: grid; }
+.tq-av { width: 52px; height: 52px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 16px; font-weight: 800; }
+.tq-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-bottom: 1px solid var(--border); }
+.tq-stats div { padding: 14px 20px; border-right: 1px solid var(--border); }
+.tq-stats div:last-child { border-right: 0; }
+.tq-stats b { display: block; font-size: 22px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+.tq-stats small { color: var(--muted); font-size: 12px; }
+.tq-chart { display: flex; align-items: flex-end; gap: 6px; height: 90px; padding: 16px 24px 0; border-bottom: 1px solid var(--border); }
+.tq-chart span { flex: 1; display: grid; justify-items: center; gap: 4px; font-size: 10.5px; color: var(--muted); }
+.tq-chart span i { width: 100%; max-width: 34px; border-radius: 6px 6px 0 0; background: #8fd0e8; }
+.tq-chart span.last i { background: #1786c8; }
+.tq-chart span.miss i { background: repeating-linear-gradient(45deg, #eef2f5 0 4px, #e0e7eb 4px 8px); }
+.tq-list { display: grid; padding: 8px 0 12px; }
+.tq-e { padding: 14px 24px; border-bottom: 1px solid #edf2f5; }
+.tq-e:last-child { border-bottom: 0; }
+.tq-e-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.tq-e-h b { font-size: 15px; color: var(--navy); }
+.tq-e-h small { color: var(--muted); font-size: 12.5px; }
+.tq-e-h .wc { margin-left: auto; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tq-e p { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--text); max-width: 68ch; }
+.tq-e.miss p { color: var(--muted); font-style: italic; }
+@media (max-width: 980px) { .t2-pair { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .tq-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tq-stats div:nth-child(2) { border-right: 0; } .tq-stats div:nth-child(-n+2) { border-bottom: 1px solid var(--border); } .t2-qw { grid-template-columns: minmax(0, 1fr) auto; } .t2-qw-p { grid-column: 1 / -1; grid-row: 2; } }
 /* Prototype switch: Student / Teacher, on every screen */
 .role-switch { position: fixed; z-index: 80; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #fff8e6; border: 1px solid rgba(245,180,0,.55); box-shadow: 0 6px 20px rgba(13,66,87,.18); font-family: "Manrope", system-ui, sans-serif; }
 .role-switch > span { padding: 0 6px 0 10px; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #8a6a1c; text-transform: uppercase; }
@@ -1645,6 +1700,17 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
         <div class="t2-results" id="t2Results"></div>
       </section>
 
+      <div class="t2-pair">
+        <section class="t2-card" aria-labelledby="t2QwHead">
+          <div class="t2-card-h"><svg class="t2-card-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6" stroke-linecap="round"/></svg><div class="t2-card-tt"><h2 id="t2QwHead">Recent Quick Writes <span class="t2-chip" id="t2QwCount"></span></h2><p>Not scored. Click a student to see every Quick Write they've written this year.</p></div></div>
+          <div id="t2QwList"></div>
+        </section>
+        <section class="t2-card" aria-labelledby="t2NookHead">
+          <div class="t2-card-h"><svg class="t2-card-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9Z" stroke-linejoin="round"/></svg><div class="t2-card-tt"><h2 id="t2NookHead">Luna's Writing Nook <span class="t2-chip" id="t2NookCount"></span></h2><p>How far your class has gotten in each module, and the badges they've earned.</p></div></div>
+          <div id="t2Nook"></div>
+        </section>
+      </div>
+
       <div class="t2-two">
         <section class="t2-card" aria-labelledby="t2GapHead">
           <div class="t2-card-h"><svg class="t2-card-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 18 9 12l4 3 7-8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h5v5" stroke-linecap="round"/></svg><div class="t2-card-tt"><h2 id="t2GapHead">What your class needs <span class="t2-chip" id="t2GapCount"></span></h2><p>Skills from the last 3 weeks of scored writing, weakest first.</p></div><button class="t2-link" type="button" data-ttoast="Crystal Reports opens the full skill breakdown.">Crystal Reports →</button></div>
@@ -1737,6 +1803,18 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
           <button class="t-btn t-primary tp-big" type="submit" id="tpSaveMore" value="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Save and add another</button>
         </footer>
       </form>
+    </dialog>
+    <dialog class="tp-dlg tq-dlg" id="tqDlg" aria-labelledby="tqName">
+      <div class="tq-wrap">
+        <header>
+          <span class="tq-av" id="tqAv" aria-hidden="true"></span>
+          <div class="tp-dlg-tt"><h2 id="tqName"></h2><p id="tqSub"></p></div>
+          <button class="tp-x" type="button" id="tqClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+        </header>
+        <div class="tq-stats" id="tqStats"></div>
+        <div class="tq-chart" id="tqChart" aria-hidden="true"></div>
+        <div class="tq-list" id="tqList"></div>
+      </div>
     </dialog>
   </div>
   <div class="t-toast" id="tToast" role="status"></div>
@@ -4414,12 +4492,75 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
       ${sugg.length > 1 ? `<span class="nav"><button type="button" data-step="-1" aria-label="Previous suggestion">‹</button>${suggAt + 1} of ${sugg.length}<button type="button" data-step="1" aria-label="Next suggestion">›</button></span>` : ''}` : '<span class="tx"><span>No suggested rewards right now.</span></span>';
     $('t2Roster').innerHTML = list.map((s) => `<button class="t2-kid" type="button" data-name="${esc(s.name)}" aria-label="Give ${esc(s.name)} one coin, has ${s.coins}"><span class="av" aria-hidden="true">${ini(s.name)}</span>${esc(s.name)}<span class="c"><i></i>${s.coins}</span></button>`).join('');
   }
+  // ---- Recent Quick Writes + student Quick Write journal; Luna's Writing Nook progress (sample data) ----
+  const QW_PROMPTS = [
+    ['2026-08-20', 'My Summer in Three Words', ['Hot, loud and fun. We went to the lake and my cousin taught me to swim without floaties. At night we caught fireflies in a jar and let them go.', 'Sunny, busy and long. I helped my grandma plant tomatoes and we ate them with salt. I also read four chapter books by myself.']],
+    ['2026-09-03', 'A Time I Was Brave', ['I was brave when I got a shot at the doctor. I held my mom\'s hand and counted to ten. It only pinched a little and I got a sticker.', 'When I started a new school I did not know anyone. I said hi to a girl at lunch and now she is my best friend.']],
+    ['2026-09-17', 'If I Could Fly', ['If I could fly I would go over the ocean to see whales. I would wave at airplanes and land on a cloud to rest. Then I would fly home for dinner.', 'I would fly to my grandpa\'s house in Mexico so I could see him every weekend. I would carry my dog in a backpack.']],
+    ['2026-10-01', 'My Favorite Place', ['My favorite place is the library because it is quiet and smells like books. I like the bean bags in the corner. I can read about sharks for hours.', 'My favorite place is my backyard. There is a big tree that I climb and a swing my dad made. In the fall the leaves turn orange and crunch.']],
+    ['2026-10-15', 'The Best Day Ever', ['The best day ever was my birthday. We had pizza and a chocolate cake shaped like a soccer ball. My friends slept over and we told jokes until midnight.', 'The best day was when my baby sister was born. She was so small and she held my finger. I felt like a real big brother.']],
+    ['2026-10-29', 'A Rule I Would Change', ['I would change the rule about no talking at lunch. Lunch is the only time we can see friends from other classes. We could use quiet voices so it is not too loud.', 'I would let kids have recess for longer. Running around helps us focus when we come back. Ten more minutes would make a big difference.']],
+    ['2026-11-12', 'What Makes a Good Friend', ['A good friend listens to you and shares. When I was sad my friend gave me half her cookie. Good friends also tell the truth even when it is hard.', 'A good friend plays fair and does not leave you out. My friend Leo always picks me for his team. He cheers for me when I miss.']],
+    ['2026-12-02', 'A Gift I Would Give', ['I would give my mom a day off. I would make breakfast, clean my room and do the dishes. She works hard and deserves a nap.', 'I would give my teacher a class pet, like a hamster. We would take turns feeding it and it would make everyone happy.']]
+  ];
+  const QW_MISS = { 'A Hayes': [3, 7], 'E Benton': [5], 'K McKnight': [2, 6], 'M Wood': [4], 'V Hinton': [1, 5, 7] };
+  const AVC = [['#e1f4fb', '#0a6a8a'], ['#f1e8fd', '#6a2fc0'], ['#e2f5ea', '#1f6b45'], ['#fff1d6', '#8a5600'], ['#fde6f0', '#a3245e'], ['#e5edfb', '#2350a8']];
+  const avc = (n) => AVC[[...n].reduce((t, c) => t + c.charCodeAt(0), 0) % AVC.length];
+  const words = (t) => t.trim().split(/\s+/).length;
+  const qwFor = (name) => { const idx = T_STUDENTS.findIndex((x) => x.name === name); const miss = QW_MISS[name] || [];
+    return QW_PROMPTS.map(([d, title, texts], i) => ({ d, title, text: miss.includes(i) ? null : texts[(idx + i) % 2] })); };
+  const fmtDate = (iso) => new Date(iso + 'T12:00').toLocaleDateString([], { month: 'short', day: 'numeric' });
+  function renderQw() {
+    const recent = [];
+    T_STUDENTS.filter(inCls).forEach((s) => { const all = qwFor(s.name).filter((q) => q.text); const last = all[all.length - 1]; if (last) recent.push({ s, q: last, n: all.length }); });
+    recent.sort((a, b) => b.q.d.localeCompare(a.q.d) || a.s.name.localeCompare(b.s.name));
+    const show = recent.slice(0, 6);
+    $('t2QwCount').textContent = recent.length;
+    $('t2QwList').innerHTML = show.map(({ s, q, n }) => { const [bg, fg] = avc(s.name); return `<div class="t2-qw">
+      <button class="t2-stu" type="button" data-qw="${esc(s.name)}" aria-label="See all of ${esc(s.name)}'s Quick Writes"><span class="tp-av" style="background:${bg};color:${fg}" aria-hidden="true">${ini(s.name)}</span><b>${esc(s.name)}</b></button>
+      <div class="t2-qw-p">${esc(q.title)}<small>${fmtDate(q.d)} · ${n} Quick Writes this year</small></div>
+      <div class="t2-qw-w"><b>${words(q.text)}</b>words</div></div>`; }).join('') + (recent.length > show.length ? `<div class="t2-qw" style="grid-template-columns:1fr"><button class="t2-link" type="button" data-ttoast="Opens Quick Write Results for every student.">See all ${recent.length} students' Quick Writes →</button></div>` : '');
+  }
+  function openQw(name) {
+    const list = qwFor(name), done = list.filter((q) => q.text), [bg, fg] = avc(name), s = T_STUDENTS.find((x) => x.name === name);
+    const total = done.reduce((t, q) => t + words(q.text), 0), max = Math.max(...done.map((q) => words(q.text)), 1);
+    $('tqAv').textContent = ini(name); $('tqAv').style.background = bg; $('tqAv').style.color = fg;
+    $('tqName').textContent = `${name}: Quick Writes`;
+    $('tqSub').textContent = `${s.cls === 'p1' ? '3rd Grade ELA · Period 1' : '4th Grade ELA · Period 3'} · This school year · Not scored`;
+    $('tqStats').innerHTML = [[`${done.length} of ${list.length}`, 'Quick Writes written'], [total, 'Total words'], [done.length ? Math.round(total / done.length) : 0, 'Average words'], [list.length - done.length, 'Missed']].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join('');
+    $('tqChart').innerHTML = list.map((q, i) => `<span class="${q.text ? (i === list.length - 1 ? 'last' : '') : 'miss'}" title="${esc(q.title)}: ${q.text ? words(q.text) + ' words' : 'missed'}"><i style="height:${q.text ? Math.round(words(q.text) / max * 46) + 6 : 10}px"></i>${fmtDate(q.d).split(' ')[0]}</span>`).join('');
+    $('tqList').innerHTML = [...list].reverse().map((q) => `<article class="tq-e${q.text ? '' : ' miss'}"><div class="tq-e-h"><b>${esc(q.title)}</b><small>${fmtDate(q.d)}</small><span class="wc">${q.text ? words(q.text) + ' words' : 'Not written'}</span></div><p>${q.text ? esc(q.text) : 'This Quick Write was not turned in.'}</p></article>`).join('');
+    $('tqDlg').showModal(); $('tqDlg').scrollTop = 0; $('tqClose').focus();
+  }
+  $('t2QwList').addEventListener('click', (e) => { const b = e.target.closest('[data-qw]'); if (b) openQw(b.dataset.qw); });
+  $('tqClose').addEventListener('click', () => $('tqDlg').close());
+  $('tqDlg').addEventListener('click', (e) => { if (e.target === $('tqDlg')) $('tqDlg').close(); });
+
+  // Luna's Writing Nook: the six modules students work through (same names as the student homepage).
+  const NOOK = [['Short Constructed Response (RACE)', 'SCR'], ['Extended Constructed Response', 'ECR'], ['Stellar Writers', '★'], ['The Writing Process', 'WP'], ['Revision', 'Rev'], ['Editing', 'Ed']];
+  const NOOK_DONE = [1, 0.92, 0.75, 0.58, 0.33, 0];   // share of the class finished, in order
+  const NOOK_IN = [0, 0.08, 0.17, 0.25, 0.33, 0.25];   // share still working on it
+  function renderNook() {
+    const kids = T_STUDENTS.filter(inCls), n = kids.length;
+    let badges = 0;
+    $('t2Nook').innerHTML = NOOK.map(([title, short], i) => {
+      const done = Math.round(NOOK_DONE[i] * n), inProg = Math.min(n - done, Math.round(NOOK_IN[i] * n)), notYet = n - done - inProg;
+      badges += done; const pct = Math.round(done / n * 100);
+      const doneKids = kids.slice(0, done).map((k) => k.name), progKids = kids.slice(done, done + inProg).map((k) => k.name), notKids = kids.slice(done + inProg).map((k) => k.name);
+      const tags = (arr, ok) => arr.map((x) => `<span class="tag${ok ? ' ok' : ''}">${esc(x)}</span>`).join('') || '<span>None</span>';
+      return `<details class="t2-mod"><summary><span class="t2-badge${done ? '' : ' none'}" aria-hidden="true">${short}</span>
+        <span class="t2-mod-t"><b>Module ${i + 1}: ${esc(title)}</b><small>${inProg} working on it · ${notYet} not started</small><i><em style="width:${pct}%"></em></i></span>
+        <span class="t2-mod-n"><b>${done}/${n}</b>badges</span></summary>
+        <div class="t2-mod-who"><div><b>Earned the badge:</b> ${tags(doneKids, true)}</div><div><b>Working on it:</b> ${tags(progKids)}</div><div><b>Not started:</b> ${tags(notKids)}</div></div></details>`;
+    }).join('');
+    $('t2NookCount').textContent = `${badges} badges`;
+  }
   function renderTeacher() {
     const h = new Date().getHours();
     $('tHello').textContent = `Good ${h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'}, Kennady`;
     $('tDate').textContent = new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
     $('t2Totals').textContent = TOTALS[tCls];
-    renderTodo(); renderResults(); renderGaps(); renderRewards();
+    renderTodo(); renderResults(); renderQw(); renderNook(); renderGaps(); renderRewards();
     const r = RES.filter(inCls);
     $('t2DoCount').textContent = document.querySelectorAll('#t2Todo .t2-do:not(.done)').length;   // jobs waiting, not students
     $('t2ResCount').textContent = r.length; $('t2GapCount').textContent = GAPS[tCls].length;
