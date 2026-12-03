@@ -1240,6 +1240,78 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
 .t-toast { position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 90; max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 10px; background: #082d3d; color: #fff; font-size: 14px; font-weight: 600; transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none; transition: .2s; }
 .t-toast.t-show { opacity: 1; transform: translateX(-50%); }
 
+/* ---- Teacher home v2 (Dec 3): built around what the teacher should DO ---- */
+.t2 { width: 100%; max-width: 1400px; margin: 0 auto; padding-block: 22px 96px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+.t2-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.t2-bar h1 { margin: 0; font-size: 15px; font-weight: 700; color: var(--muted); flex: 1; min-width: 200px; }
+.t2-select { height: 40px; padding: 0 34px 0 12px; border: 1px solid var(--border); border-radius: 10px; font: inherit; font-size: 14px; font-weight: 700; color: var(--navy); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230d4257' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center; appearance: none; }
+.t2-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+.t2-h h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--navy); letter-spacing: -.01em; }
+.t2-h p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.t2-link { border: 0; background: none; padding: 0; color: var(--navy-2); font: inherit; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.t2-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Needs you now */
+.t2-todo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.t2-do { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 14px; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow); border-top: 4px solid var(--c); }
+.t2-do-top { display: flex; align-items: center; gap: 10px; }
+.t2-do-top .n { font-size: 28px; font-weight: 800; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+.t2-do-top .tag { margin-left: auto; padding: 3px 8px; border-radius: 999px; background: var(--cs); color: var(--c); font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.t2-do p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--text); flex: 1; }
+.t2-do p small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.t2-do .t-btn { align-self: flex-start; }
+.t2-do.done { border-top-color: #2f9e63; }
+.t2-do.done .n { color: #2f9e63; }
+.c-check { --c: #c2412f; --cs: #fdecea; } .c-rev { --c: #7a3bd0; --cs: #f1e8fd; } .c-due { --c: #c47a00; --cs: #fff1d6; } .c-ready { --c: #0a7ea4; --cs: #e1f4fb; }
+
+/* Recent assignment results */
+.t2-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.t2-res { display: grid; gap: 14px; padding: 18px; border-radius: 14px; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow); min-width: 0; }
+.t2-res-head { display: flex; gap: 12px; align-items: flex-start; }
+.t2-res-head h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+.t2-res-head small { display: block; margin-top: 3px; color: var(--muted); font-size: 12.5px; }
+.t2-kind { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 800; }
+.t2-state { margin-left: auto; flex: none; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.st-open { background: #e1f4fb; color: #0a6a8a; } .st-closed { background: #eef2f5; color: #4b5d68; }
+.t2-res-mid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
+.t2-ring { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--rc) calc(var(--p) * 1%), #e8eef2 0); position: relative; }
+.t2-ring::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: #fff; }
+.t2-ring span { position: relative; text-align: center; line-height: 1.1; font-weight: 800; font-size: 16px; color: var(--text); font-variant-numeric: tabular-nums; }
+.t2-ring span small { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.t2-traits { display: grid; gap: 7px; min-width: 0; }
+.t2-trait { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 4px 10px; align-items: center; font-size: 12.5px; }
+.t2-trait span { color: var(--text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t2-trait b { text-align: right; font-variant-numeric: tabular-nums; }
+.t2-trait i { grid-column: 1 / -1; height: 6px; border-radius: 999px; background: #e8eef2; overflow: hidden; }
+.t2-trait i em { display: block; height: 100%; border-radius: inherit; }
+.t2-trait.low span { color: #a8352a; } .t2-trait.low b { color: #a8352a; }
+.t2-res-foot { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid #edf2f5; font-size: 12.5px; color: var(--muted); }
+.t2-res-foot b { color: var(--text); font-variant-numeric: tabular-nums; }
+.t2-res-foot .t-btn { margin-left: auto; }
+.t2-pill { display: inline-flex; align-items: center; gap: 5px; }
+.t2-pill i { width: 8px; height: 8px; border-radius: 50%; }
+
+/* What your class needs */
+.t2-two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 22px; align-items: start; }
+.t2-gaps { display: grid; gap: 12px; }
+.t2-gap { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 14px; padding: 16px 18px; border-radius: 14px; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow); }
+.t2-gap .pct { width: 54px; height: 54px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; }
+.t2-gap.need .pct { background: #fdecea; color: #a8352a; } .t2-gap.watch .pct { background: #fff1d6; color: #8a5600; } .t2-gap.good .pct { background: #e2f5ea; color: #1f6b45; }
+.t2-gap h3 { margin: 0; font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.35; }
+.t2-gap h3 small { font-weight: 600; color: var(--muted); font-size: 12.5px; margin-left: 6px; }
+.t2-gap p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.t2-gap p b { color: var(--text); }
+.t2-who { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.t2-who span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--cyan-softer); border: 1px solid var(--border); color: var(--navy); font-size: 11px; font-weight: 800; }
+.t2-who .t2-link { margin-left: 6px; }
+.t2-tip { margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: #f6fbfd; border: 1px solid #d9ecf3; font-size: 13px; color: #33454f; }
+.t2-tip b { color: var(--navy); }
+.t2-foot { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; padding-top: 8px; color: var(--muted); font-size: 13px; }
+.t2-proto { padding: 8px 14px; border-radius: 10px; background: #fff8e6; border: 1px solid #f0dcb8; color: #76551c; font-size: 12.5px; }
+.t2-proto b { letter-spacing: .08em; text-transform: uppercase; font-size: 11px; margin-right: 6px; }
+@media (max-width: 1180px) { .t2-todo { grid-template-columns: repeat(2, minmax(0, 1fr)); } .t2-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .t2-results { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .t2 { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 96px; gap: 18px; } .t2-todo { grid-template-columns: minmax(0, 1fr); } .t2-res-mid { grid-template-columns: minmax(0, 1fr); } }
 /* Prototype switch: Student / Teacher, on every screen */
 .role-switch { position: fixed; z-index: 80; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #fff8e6; border: 1px solid rgba(245,180,0,.55); box-shadow: 0 6px 20px rgba(13,66,87,.18); font-family: "Manrope", system-ui, sans-serif; }
 .role-switch > span { padding: 0 6px 0 10px; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #8a6a1c; text-transform: uppercase; }
@@ -1370,61 +1442,40 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
       </div>
     </header>
 
-    <div class="t-page">
-      <div class="t-col">
-        <section class="t-stats" aria-label="Class totals">
-          <div class="t-stat"><span class="t-stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18h7M4 14l3-8 3 8M5 11.5h4" stroke-linecap="round" stroke-linejoin="round"/><path d="m13 19 1-4 6-6 3 3-6 6Z" stroke-linejoin="round"/></svg></span><div><small>Words written</small><b id="tWords">19.0k</b></div></div>
-          <div class="t-stat t-alt"><span class="t-stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke-linejoin="round"/><path d="M6 9h7M6 12h4" stroke-linecap="round"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2l-3-2" stroke-linejoin="round"/></svg></span><div><small>Prompts answered</small><b id="tPrompts">293</b></div></div>
-        </section>
-
-        <section class="t-card" aria-labelledby="tReelHead">
-          <div class="t-card-head">
-            <span class="t-head-ic" style="background:#fff1e6;color:#d9481f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5l2 4M12 5l2 4M17 5l2 4" stroke-linejoin="round"/></svg></span>
-            <div class="t-grow"><h2 id="tReelHead">Writer's Reel</h2><p>Recent activity</p></div>
-          </div>
-          <div class="t-filters" role="group" aria-label="Show activity" id="tChips">
-            <button class="t-chip t-all" type="button" data-tf="all" aria-pressed="true">All</button>
-            <button class="t-chip" type="button" data-tf="scr" aria-pressed="false"><i class="t-k-scr">S</i>SCR Assignment Completed</button>
-            <button class="t-chip" type="button" data-tf="ecr" aria-pressed="false"><i class="t-k-ecr">E</i>ECR Assignment Completed</button>
-            <button class="t-chip" type="button" data-tf="qw" aria-pressed="false"><i class="t-k-qw">Q</i>Quick Write Completed</button>
-            <button class="t-chip" type="button" data-tf="badge" aria-pressed="false"><i class="t-k-badge">★</i>Luna Badge Earned</button>
-          </div>
-          <div id="tReel" aria-live="polite"></div>
-        </section>
+    <div class="t2">
+      <div class="t2-proto"><b>Prototype</b>Teacher home, version 2: built around what to do next. Names, scores and assignments are sample data.</div>
+      <div class="t2-bar">
+        <h1 id="t2Sub">Here's what needs you, and what your students' writing is telling you.</h1>
+        <label for="tClass" hidden>Class</label>
+        <select class="t2-select" id="tClass"><option value="all">All classes</option><option value="p1">3rd Grade ELA · Period 1</option><option value="p3">4th Grade ELA · Period 3</option></select>
+        <button class="t-btn t-primary" type="button" data-ttoast="New assignment opens CR Studio in the live site."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>New assignment</button>
       </div>
 
-      <aside class="t-col t-side">
-        <section class="t-card t-rewards" aria-labelledby="tRwHead">
+      <section aria-labelledby="t2DoHead">
+        <div class="t2-h"><div><h2 id="t2DoHead">Needs you now</h2><p>Quick jobs. Each one opens the right place.</p></div></div>
+        <div class="t2-todo" id="t2Todo"></div>
+      </section>
+
+      <section aria-labelledby="t2ResHead">
+        <div class="t2-h"><div><h2 id="t2ResHead">Recent assignment results</h2><p>The last few assignments, newest first. Open one to score, comment or send it back for revision.</p></div><button class="t2-link" type="button" data-ttoast="All assignments opens My Assignments.">All assignments →</button></div>
+        <div class="t2-results" id="t2Results"></div>
+      </section>
+
+      <div class="t2-two">
+        <section aria-labelledby="t2GapHead">
+          <div class="t2-h"><div><h2 id="t2GapHead">What your class needs</h2><p>Skills from the last 3 weeks of scored writing, weakest first.</p></div><button class="t2-link" type="button" data-ttoast="Crystal Reports opens the full skill breakdown.">Crystal Reports →</button></div>
+          <div class="t2-gaps" id="t2Gaps"></div>
+        </section>
+        <aside class="t-card t-rewards" aria-labelledby="tRwHead">
           <div class="t-cc">
             <div><div class="t-cc-word">ClassCade</div><h2 id="tRwHead">Quick Rewards</h2></div>
-            <label for="tClass" hidden>Class</label>
-            <select id="tClass"><option value="all">All Classes</option><option value="p1">Period 1</option><option value="p3">Period 3</option></select>
           </div>
           <div class="t-rw-tools"><span id="tRwCount"></span><button class="t-btn" type="button" id="tRewardAll">+1 to everyone</button></div>
           <ul class="t-rw-list" id="tRwList"></ul>
-        </section>
+        </aside>
+      </div>
 
-        <section class="t-card" aria-labelledby="tStartHead">
-          <div class="t-card-head"><div class="t-grow"><h2 id="tStartHead">Getting Started for Teachers</h2></div></div>
-          <div class="t-start">
-            <button class="t-video" type="button" data-ttoast="The Quick Start video plays here in the live site."><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.7c0-1.2 1.3-2 2.4-1.3l11 7.3a1.5 1.5 0 0 1 0 2.6l-11 7.3C8.3 21.3 7 20.5 7 19.3Z"/></svg></span></button>
-            <div class="t-start-meta"><b>Quick Start for Teachers</b><small>2 min 21 sec</small></div>
-          </div>
-        </section>
-
-        <section class="t-card" aria-labelledby="tFbHead">
-          <div class="t-card-head">
-            <span class="t-head-ic" style="background:var(--cyan-soft);color:var(--navy)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4Z" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke-linecap="round"/></svg></span>
-            <div class="t-grow"><h2 id="tFbHead">Help Perfect Your Experience</h2></div>
-          </div>
-          <div class="t-fb">
-            <p><b>Got a sec? Drop us your feedback.</b> We personally read every submission.</p>
-            <label for="tFbText" hidden>Your feedback</label>
-            <textarea id="tFbText" placeholder="Type your feedback here…"></textarea>
-            <div class="t-fb-row"><span id="tFbDone" role="status"></span><button class="t-btn t-primary" type="button" id="tFbSend"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20 21 12 3 4l2 8Zm2-8h8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Send</button></div>
-          </div>
-        </section>
-      </aside>
+      <div class="t2-foot"><button class="t2-link" type="button" data-ttoast="The Quick Start video plays here in the live site.">▶ Getting started video (2:21)</button><button class="t2-link" type="button" data-ttoast="Send feedback opens a short form.">Send us feedback</button><span id="t2Totals"></span></div>
     </div>
   </div>
   <div class="t-toast" id="tToast" role="status"></div>
@@ -3897,38 +3948,77 @@ if (location.hash === '#home') showHome(false);
 else if (location.hash === '#scr') showScr(false);
 else { setPageView('assignment'); syncTaskControls('assignment'); }
 
-// ================= Teacher home (prototype makeover of the current teacher dashboard; sample data only) =================
+// ================= Teacher home v2 (Dec 3): built around what the teacher should do; sample data only =================
 (() => {
   const T_STUDENTS = [['A Hayes','p1'],['E Benton','p1'],['E Montagne','p1'],['H Scott','p1'],['H Scott2','p1'],['K Scott','p1'],['K McKnight','p1'],['L Houser','p3'],['M Wood','p3'],['R Gardner','p3'],['S Caffey','p3'],['V Hinton','p3']].map(([name, cls]) => ({ name, cls, coins: 0 }));
-  // Writer's Reel: one row per assignment per day, like the current page ("Assignment Name", "# of Students Completed", View More).
-  const T_REEL = [
-    { day: 'December 2, 2026', k: 'scr', title: 'The Amazing Journey of a Monarch Butterfly', sub: 'Short constructed response', n: 6, cls: 'p1' },
-    { day: 'December 2, 2026', k: 'badge', title: 'Revision badge', sub: 'Luna badge', n: 3, cls: 'p3' },
-    { day: 'December 1, 2026', k: 'ecr', title: 'The Sounds of a Busy Day', sub: 'Extended constructed response · Argumentative', n: 5, cls: 'p1' },
-    { day: 'December 1, 2026', k: 'qw', title: 'My Favorite Place', sub: 'Quick Write', n: 5, cls: 'p3' },
-    { day: 'November 24, 2026', k: 'ecr', title: 'The Brave Little Lantern', sub: 'Extended constructed response · Narrative', n: 4, cls: 'p3' },
-    { day: 'November 24, 2026', k: 'badge', title: 'Stellar Writers badge', sub: 'Luna badge', n: 2, cls: 'p1' }
+  const COL = { scr: '#0a7ea4', ecr: '#7a3bd0', qw: '#2f5fbf' };
+  // Recent assignments (newest first). SCR = RACE strategy checks; ECR = Texas ECR rubric (Development & Organization 0–3, Conventions 0–2).
+  const RES = [
+    { cls: 'p1', k: 'scr', title: 'The Amazing Journey of a Monarch Butterfly', meta: 'SCR · Period 1 · due Dec 4', open: true, done: 3, of: 7, avg: 1.3, max: 2,
+      traits: [['Restate', 100], ['Answer', 86], ['Cite evidence', 29], ['Explain', 43]], fb: 1, out: 1, back: 0, check: 1 },
+    { cls: 'p1', k: 'ecr', title: 'The Sounds of a Busy Day', meta: 'ECR · Argumentative · Period 1 · closed Dec 2', open: false, done: 7, of: 7, avg: 2.9, max: 5,
+      traits: [['Development & Organization', 53], ['Conventions', 65]], fb: 4, out: 2, back: 1, check: 2 },
+    { cls: 'p3', k: 'scr', title: 'The Amazing Power of Magnets', meta: 'SCR · Period 3 · due Dec 5', open: true, done: 2, of: 5, avg: 1.5, max: 2,
+      traits: [['Restate', 100], ['Answer', 100], ['Cite evidence', 50], ['Explain', 50]], fb: 0, out: 0, back: 0, check: 0 },
+    { cls: 'p3', k: 'ecr', title: 'The Brave Little Lantern', meta: 'ECR · Narrative · Period 3 · closed Nov 25', open: false, done: 5, of: 5, avg: 3.6, max: 5,
+      traits: [['Development & Organization', 73], ['Conventions', 70]], fb: 5, out: 1, back: 1, check: 0 }
   ];
-  const KIND = { scr: ['t-k-scr', 'S'], ecr: ['t-k-ecr', 'E'], qw: ['t-k-qw', 'Q'], badge: ['t-k-badge', '★'] };
-  const TOTALS = { all: ['19.0k', '293'], p1: ['11.2k', '171'], p3: ['7.8k', '122'] };
-  let tCls = 'all', tFilter = 'all', toastTimer;
+  const GAPS = {
+    all: [
+      { lvl: 'need', pct: 33, skill: 'Cite evidence from the text', where: 'SCR · RACE', text: 'Only <b>1 in 3</b> short answers quote or point to the passage. Students answer the question but don\'t prove it.', who: ['A Hayes', 'E Benton', 'K McKnight', 'H Scott2', 'M Wood'], tip: 'Model a sentence frame like <b>"The passage says…"</b> or <b>"In paragraph 3,…"</b>, then have students find one quote together.' },
+      { lvl: 'watch', pct: 58, skill: 'Development & Organization of Ideas', where: 'ECR', text: 'Average <b>1.7 of 3</b>. Most essays have a claim but list reasons without explaining how the evidence supports them.', who: ['A Hayes', 'E Montagne', 'L Houser'], tip: 'Pull these students for a short lesson on <b>explaining evidence</b> ("This shows… because…").' },
+      { lvl: 'good', pct: 81, skill: 'Restate and answer the question', where: 'SCR · RACE', text: 'A strength: <b>most answers</b> restate the question and answer it directly.', who: [], tip: '' }
+    ],
+    p1: [
+      { lvl: 'need', pct: 29, skill: 'Cite evidence from the text', where: 'SCR · RACE', text: 'Only <b>2 of 7</b> Monarch answers point to the passage.', who: ['A Hayes', 'E Benton', 'K McKnight', 'H Scott2'], tip: 'Model a sentence frame like <b>"The passage says…"</b>, then find one quote together.' },
+      { lvl: 'watch', pct: 53, skill: 'Development & Organization of Ideas', where: 'ECR', text: 'Average <b>1.6 of 3</b> on The Sounds of a Busy Day.', who: ['A Hayes', 'E Montagne'], tip: 'A short small-group lesson on <b>explaining evidence</b>.' }
+    ],
+    p3: [
+      { lvl: 'watch', pct: 50, skill: 'Cite evidence and explain', where: 'SCR · RACE', text: 'Half of the Magnets answers so far include evidence. Only 2 of 5 have turned it in, so check back.', who: ['M Wood'], tip: '' },
+      { lvl: 'good', pct: 73, skill: 'Development & Organization of Ideas', where: 'ECR', text: 'Up from <b>58%</b> on the last essay.', who: [], tip: '' }
+    ]
+  };
+  const TOTALS = { all: '19.0k words · 293 prompts this school year', p1: '11.2k words · 171 prompts this school year', p3: '7.8k words · 122 prompts this school year' };
+  let tCls = 'all', toastTimer;
   const inCls = (x) => tCls === 'all' || x.cls === tCls;
   const ini = (n) => n.replace(/\d/g, '').split(' ').map((p) => p[0]).join('').slice(0, 2);
   const tToast = (m) => { const t = $('tToast'); t.textContent = m; t.classList.add('t-show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('t-show'), 2400); };
-  const calIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 14l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const eyeIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
-  function renderReel() {
-    const rows = T_REEL.filter(inCls).filter((r) => tFilter === 'all' || r.k === tFilter);
-    if (!rows.length) { $('tReel').innerHTML = '<div class="t-empty">No activity of this kind yet.</div>'; return; }
-    let html = '', day = '';
-    rows.forEach((r) => {
-      if (r.day !== day) { day = r.day; html += `<div class="t-day">${calIc}${esc(day)}</div>`; }
-      const [cls, letter] = KIND[r.k];
-      html += `<div class="t-act"><span class="t-dotk ${cls}" aria-hidden="true">${letter}</span><h3>${esc(r.title)}<small>${esc(r.sub)}</small></h3>
-        <div class="t-count"><b>${r.n}</b>${r.k === 'badge' ? 'students earned' : 'students completed'}</div>
-        <button class="t-btn" type="button" data-ttoast="View More opens the assignment's results in the live site.">${eyeIc}View More</button></div>`;
-    });
-    $('tReel').innerHTML = html;
+  const barColor = (p) => (p >= 70 ? '#2f9e63' : p >= 50 ? '#e0a100' : '#c2412f');
+
+  function renderTodo() {
+    const r = RES.filter(inCls);
+    const check = r.reduce((t, x) => t + x.check, 0), back = r.reduce((t, x) => t + x.back, 0);
+    const dueSoon = r.filter((x) => x.open), missing = dueSoon.reduce((t, x) => t + (x.of - x.done), 0);
+    const ready = r.filter((x) => !x.open);
+    const cards = [
+      ['c-check', check, 'Check', `${check === 1 ? 'response needs' : 'responses need'} your eyes`, 'Scored 0, or much shorter than the class. Confirm the score or add a comment.', 'Review', 'Opens the responses to check, one after another.'],
+      ['c-rev', back, 'Revisions', `${back === 1 ? 'revision came' : 'revisions came'} back`, 'Students you sent back for revision have turned in new work.', 'Review revisions', 'Opens the returned revisions.'],
+      ['c-due', missing, 'Due soon', `${missing === 1 ? 'student hasn\'t' : 'students haven\'t'} turned in`, dueSoon.map((x) => x.title).join(' · ') || 'Nothing due this week.', 'See who', 'Opens the list of students who haven\'t turned it in.'],
+      ['c-ready', ready.length, 'Results', `${ready.length === 1 ? 'assignment is' : 'assignments are'} closed and scored`, ready.map((x) => x.title).join(' · ') || 'No closed assignments yet.', 'Open results', 'Opens Assignment Results.']
+    ];
+    $('t2Todo').innerHTML = cards.map(([c, n, tag, line, sub, cta, msg]) => `<article class="t2-do ${c}${n ? '' : ' done'}">
+      <div class="t2-do-top"><span class="n">${n}</span><span class="tag">${tag}</span></div>
+      <p>${n ? esc(line) : 'All caught up'}<small>${n ? esc(sub) : 'Nothing here right now.'}</small></p>
+      ${n ? `<button class="t-btn" type="button" data-ttoast="${esc(msg)}">${esc(cta)} →</button>` : ''}</article>`).join('');
+  }
+  function renderResults() {
+    const r = RES.filter(inCls);
+    $('t2Results').innerHTML = r.map((x) => {
+      const pct = Math.round(x.avg / x.max * 100), low = Math.min(...x.traits.map((t) => t[1]));
+      return `<article class="t2-res">
+        <div class="t2-res-head"><span class="t2-kind" style="background:${COL[x.k]}">${x.k.toUpperCase()}</span><div><h3>${esc(x.title)}</h3><small>${esc(x.meta)}</small></div><span class="t2-state ${x.open ? 'st-open' : 'st-closed'}">${x.open ? 'Open' : 'Closed'}</span></div>
+        <div class="t2-res-mid"><div class="t2-ring" style="--p:${pct};--rc:${barColor(pct)}"><span>${x.avg.toFixed(1)}<small>of ${x.max}</small></span></div>
+          <div class="t2-traits">${x.traits.map(([name, p]) => `<div class="t2-trait${p === low && p < 60 ? ' low' : ''}"><span>${esc(name)}</span><b>${p}%</b><i><em style="width:${p}%;background:${barColor(p)}"></em></i></div>`).join('')}</div></div>
+        <div class="t2-res-foot"><span><b>${x.done}/${x.of}</b> turned in</span><span class="t2-pill"><i style="background:#0a7ea4"></i><b>${x.fb}</b> feedback sent</span><span class="t2-pill"><i style="background:#c47a00"></i><b>${x.out}</b> out for revision</span>${x.back ? `<span class="t2-pill"><i style="background:#7a3bd0"></i><b>${x.back}</b> returned</span>` : ''}
+          <button class="t-btn t-primary" type="button" data-ttoast="Opens Assignment Results for ${esc(x.title)}.">Open results</button></div>
+      </article>`;
+    }).join('') || '<div class="t-empty">No recent assignments for this class.</div>';
+  }
+  function renderGaps() {
+    $('t2Gaps').innerHTML = GAPS[tCls].map((g) => `<article class="t2-gap ${g.lvl}"><span class="pct">${g.pct}%</span><div>
+      <h3>${esc(g.skill)}<small>${esc(g.where)}</small></h3><p>${g.text}</p>
+      ${g.who.length ? `<div class="t2-who" aria-label="Students who need this">${g.who.map((n) => `<span title="${esc(n)}">${ini(n)}</span>`).join('')}<button class="t2-link" type="button" data-ttoast="Opens these students' responses side by side.">See their writing →</button></div>` : ''}
+      ${g.tip ? `<div class="t2-tip"><b>Try:</b> ${g.tip}</div>` : ''}</div></article>`).join('');
   }
   function renderRewards() {
     const list = T_STUDENTS.filter(inCls);
@@ -3936,13 +4026,12 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
     $('tRwCount').textContent = `${list.length} students`;
   }
   function renderTeacher() {
-    const [w, p] = TOTALS[tCls]; $('tWords').textContent = w; $('tPrompts').textContent = p;
     const h = new Date().getHours();
     $('tHello').textContent = `Good ${h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'}, Kennady`;
     $('tDate').textContent = new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
-    renderReel(); renderRewards();
+    $('t2Totals').textContent = TOTALS[tCls];
+    renderTodo(); renderResults(); renderGaps(); renderRewards();
   }
-  $('tChips').addEventListener('click', (e) => { const b = e.target.closest('[data-tf]'); if (!b) return; tFilter = b.dataset.tf; $('tChips').querySelectorAll('[data-tf]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); renderReel(); });
   $('tClass').addEventListener('change', (e) => { tCls = e.target.value; renderTeacher(); });
   $('tRwList').addEventListener('click', (e) => {
     const b = e.target.closest('.t-give'); if (!b) return;
@@ -3951,11 +4040,6 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
     li.classList.remove('t-bump'); void li.offsetWidth; li.classList.add('t-bump');
   });
   $('tRewardAll').addEventListener('click', () => { const l = T_STUDENTS.filter(inCls); l.forEach((s) => s.coins++); renderRewards(); tToast(`Gave 1 coin to ${l.length} students.`); });
-  $('tFbSend').addEventListener('click', () => {
-    const done = $('tFbDone');
-    if (!$('tFbText').value.trim()) { done.className = 't-err'; done.textContent = 'Type your feedback first.'; return; }
-    $('tFbText').value = ''; done.className = ''; done.textContent = 'Thanks! (Prototype: nothing was sent.)';
-  });
   document.querySelectorAll('[data-tsub]').forEach((b) => b.addEventListener('click', () => {
     const tv = $('teacherView'); if (tv.classList.contains('t-collapsed') && innerWidth > 900) { tv.classList.remove('t-collapsed'); $('tMenu').setAttribute('aria-expanded', 'true'); }
     const open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(open)); $(b.dataset.tsub).hidden = !open;
