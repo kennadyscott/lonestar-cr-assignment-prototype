@@ -1111,6 +1111,167 @@ body.ra-on .ra-pass { display: inline-flex; }
 #scrView .scr-support-item > summary .chev { margin-left: auto; }
 #scrView .scr-support-item[open] > summary .chev { transform: rotate(180deg); }
 body[data-band="9-12"] #scrView .scr-intro { display: none; }
+
+/* ================= Teacher home (makeover of the current teacher dashboard; same pieces, new style) ================= */
+.topbar[hidden], #teacherView[hidden] { display: none !important; }
+#teacherView { --t-rail: 244px; display: grid; grid-template-columns: var(--t-rail) minmax(0, 1fr); min-height: 100vh; background: var(--bg); font-family: "Manrope", system-ui, sans-serif; color: var(--text); line-height: 1.5; transition: grid-template-columns .2s; }
+#teacherView.t-collapsed { --t-rail: 76px; }
+#teacherView button { font-family: inherit; cursor: pointer; }
+#teacherView button:focus-visible, #teacherView select:focus-visible, #teacherView textarea:focus-visible, #teacherView a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.t-rail { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 6px; padding: 20px 12px 16px; background: linear-gradient(180deg, #0d4257 0%, #082d3d 100%); color: #cfe3ec; overflow: hidden; }
+.t-brand { display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 0 6px 16px; }
+.t-brand img { height: 52px; max-width: 100%; object-fit: contain; }
+.t-nav { display: grid; gap: 2px; }
+.t-nav button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: inherit; font-size: 14.5px; font-weight: 600; text-align: left; white-space: nowrap; }
+.t-nav button svg { width: 20px; height: 20px; flex: none; }
+.t-nav button:hover { background: rgba(255,255,255,.07); color: #fff; }
+.t-nav button[aria-current="page"] { background: rgba(31,179,222,.2); color: #fff; box-shadow: inset 3px 0 0 var(--cyan); }
+.t-nav .t-chev { margin-left: auto; width: 15px; height: 15px; transition: transform .2s; }
+.t-nav button[aria-expanded="true"] .t-chev { transform: rotate(180deg); }
+.t-sub { display: grid; margin: 0 0 6px 44px; }
+.t-sub[hidden] { display: none; }
+.t-sub a { padding: 6px 10px; border-radius: 8px; color: #a9c7d4; font-size: 13.5px; text-decoration: none; }
+.t-sub a:hover { background: rgba(255,255,255,.06); color: #fff; }
+.t-luna { margin-top: auto; display: flex; justify-content: center; }
+.t-luna span { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.08); display: grid; place-items: center; }
+.t-luna img { width: 46px; height: 46px; object-fit: contain; }
+#teacherView.t-collapsed .t-label, #teacherView.t-collapsed .t-chev, #teacherView.t-collapsed .t-sub { display: none !important; }
+#teacherView.t-collapsed .t-nav button { justify-content: center; padding: 0; }
+#teacherView.t-collapsed .t-brand img { height: 34px; }
+
+.t-main { min-width: 0; display: flex; flex-direction: column; }
+.t-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; align-items: center; gap: 12px; min-height: 68px; padding-block: 10px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.t-round { width: 42px; height: 42px; flex: none; border-radius: 50%; border: 1px solid var(--border); background: #fff; color: var(--navy); display: grid; place-items: center; position: relative; }
+.t-round svg { width: 20px; height: 20px; }
+.t-round:hover { border-color: var(--navy); }
+.t-round .t-dot { position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: #c2412f; border: 2px solid #fff; }
+.t-hello { min-width: 0; }
+.t-hello b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -.01em; color: var(--navy); line-height: 1.25; }
+.t-hello span { color: var(--muted); font-size: 13px; }
+.t-grow { flex: 1; }
+.t-me { display: flex; align-items: center; gap: 10px; padding: 4px 6px 4px 4px; border: 1px solid var(--border); border-radius: 999px; background: #fff; }
+.t-me .t-av { width: 34px; height: 34px; border-radius: 50%; background: #fde6f7; color: #8a2a6e; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.t-me b { display: block; font-size: 13.5px; line-height: 1.2; color: var(--navy); }
+.t-me small { display: block; color: var(--muted); font-size: 11.5px; }
+.t-school { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; margin-left: 4px; border: 0; border-radius: 999px; background: var(--cyan-softer); color: var(--navy); font-size: 12.5px; font-weight: 700; }
+.t-school svg { width: 15px; height: 15px; }
+.t-icon-sm { width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: var(--muted); display: grid; place-items: center; }
+.t-icon-sm:hover { background: var(--cyan-softer); color: var(--navy); }
+.t-icon-sm svg { width: 18px; height: 18px; }
+
+.t-page { width: 100%; max-width: 1400px; margin: 0 auto; padding-block: 22px 96px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 22px; align-items: start; }
+.t-col { display: grid; gap: 22px; min-width: 0; }
+.t-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); min-width: 0; }
+.t-card-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.t-card-head h2 { margin: 0; font-size: 17px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+.t-card-head p { margin: 0; color: var(--muted); font-size: 13px; }
+.t-card-head .t-grow { min-width: 0; }
+.t-head-ic { width: 40px; height: 40px; flex: none; border-radius: 10px; display: grid; place-items: center; }
+.t-head-ic svg { width: 21px; height: 21px; }
+
+.t-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.t-stat { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 14px; color: #fff; background: linear-gradient(115deg, #0d4257 0%, #0b6a88 100%); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.t-stat::after { content: ""; position: absolute; right: -40px; top: -60px; width: 170px; height: 170px; border-radius: 50%; border: 26px solid rgba(255,255,255,.05); }
+.t-stat .t-stat-ic { width: 52px; height: 52px; flex: none; border-radius: 14px; background: rgba(255,255,255,.12); display: grid; place-items: center; }
+.t-stat .t-stat-ic svg { width: 28px; height: 28px; }
+.t-stat small { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #a8e2f3; }
+.t-stat b { display: block; font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.t-stat.t-alt { background: linear-gradient(115deg, #2a2f6e 0%, #4b3ea6 100%); }
+.t-stat.t-alt small { color: #cfc6ff; }
+
+.t-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 20px 6px; }
+.t-chip { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 6px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--navy); font-size: 13px; font-weight: 700; }
+.t-chip i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; color: #fff; }
+.t-chip[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: #fff; }
+.t-chip.t-all { padding: 0 14px; }
+.t-k-scr { background: #0a7ea4; } .t-k-ecr { background: #7a3bd0; } .t-k-qw { background: #2f5fbf; } .t-k-badge { background: #d9481f; }
+.t-day { display: flex; align-items: center; gap: 8px; margin: 10px 20px 0; padding: 10px 0 6px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 800; color: var(--navy-2); }
+.t-day svg { width: 16px; height: 16px; }
+.t-act { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 12px 20px; border-bottom: 1px solid #f0f4f6; }
+.t-act:last-child { border-bottom: 0; }
+.t-act .t-dotk { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 800; }
+.t-act h3 { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--text); line-height: 1.35; }
+.t-act h3 small { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; }
+.t-act .t-count { text-align: right; font-size: 12px; color: var(--muted); line-height: 1.3; white-space: nowrap; }
+.t-act .t-count b { display: block; font-size: 17px; color: var(--navy); font-variant-numeric: tabular-nums; }
+.t-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--border); background: #fff; color: var(--navy); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.t-btn:hover { border-color: var(--navy); background: var(--cyan-softer); }
+.t-btn svg { width: 16px; height: 16px; }
+.t-btn.t-primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+.t-btn.t-primary:hover { background: var(--navy-2); }
+.t-empty { padding: 28px 20px; text-align: center; color: var(--muted); }
+
+.t-cc { background: linear-gradient(115deg, #1f3aa8 0%, #2d55d6 100%); color: #fff; border-radius: 14px 14px 0 0; padding: 16px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.t-cc-word { font-size: 22px; font-weight: 800; color: #ffd23f; letter-spacing: -.01em; text-shadow: 0 2px 0 #b8860b; line-height: 1; }
+.t-cc h2 { margin: 2px 0 0; font-size: 17px; font-weight: 800; color: #fff; }
+.t-cc select { margin-left: auto; height: 36px; padding: 0 32px 0 12px; border: 0; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 700; color: var(--navy); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230d4257' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center; appearance: none; }
+.t-rw-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px 6px; color: var(--muted); font-size: 12.5px; }
+.t-rw-list { list-style: none; margin: 0; padding: 4px 10px 10px; display: grid; gap: 2px; max-height: 520px; overflow-y: auto; }
+.t-rw { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; }
+.t-rw:hover { background: #f6fafc; }
+.t-rw .t-ccav { width: 36px; height: 36px; border-radius: 10px; background: #ffd23f; display: grid; place-items: center; color: #1f3aa8; font-weight: 800; font-size: 12px; box-shadow: inset 0 0 0 2px #e6b400; }
+.t-rw b { display: block; font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-rw small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.t-give { height: 32px; min-width: 48px; padding: 0 10px; border-radius: 8px; border: 1px solid #f0d58a; background: #fff6dc; color: #7a5600; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
+.t-give:hover { background: #ffe9a8; }
+.t-give i { width: 11px; height: 11px; border-radius: 50%; background: #f5b400; box-shadow: inset 0 0 0 2px #d89c00; }
+.t-rw.t-bump { animation: tBump .45s ease; }
+@keyframes tBump { 40% { background: #fff6dc; } }
+
+.t-start { display: grid; gap: 12px; padding: 16px; }
+.t-video { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; max-width: 100%; border: 0; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, #0d4257 0%, #0b6a88 60%, #1fb3de 100%); color: #fff; }
+.t-video::before { content: "Getting Started"; position: absolute; left: 16px; bottom: 12px; font-size: 13px; font-weight: 800; letter-spacing: .02em; opacity: .9; }
+.t-video::after { content: "2:21"; position: absolute; right: 12px; bottom: 12px; padding: 2px 8px; border-radius: 6px; background: rgba(0,0,0,.35); font-size: 12px; font-weight: 700; }
+.t-video span { width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,.95); color: var(--navy); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.2); transition: transform .15s; }
+.t-video:hover span { transform: scale(1.06); }
+.t-video span svg { width: 22px; height: 22px; margin-left: 4px; }
+.t-start-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.t-start-meta b { font-size: 14px; color: var(--navy); }
+.t-start-meta small { color: var(--muted); font-size: 12.5px; }
+
+.t-fb { display: grid; gap: 10px; padding: 16px 18px 18px; }
+.t-fb p { margin: 0; color: var(--muted); font-size: 13.5px; }
+.t-fb p b { color: var(--text); }
+.t-fb textarea { width: 100%; min-height: 84px; resize: vertical; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font: inherit; font-size: 14px; color: var(--text); background: #fff; }
+.t-fb-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.t-fb-row span { font-size: 13px; font-weight: 700; color: #2f9e63; }
+.t-fb-row span.t-err { color: #c2412f; }
+
+.t-toast { position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 90; max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 10px; background: #082d3d; color: #fff; font-size: 14px; font-weight: 600; transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none; transition: .2s; }
+.t-toast.t-show { opacity: 1; transform: translateX(-50%); }
+
+/* Prototype switch: Student / Teacher, on every screen */
+.role-switch { position: fixed; z-index: 80; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #fff8e6; border: 1px solid rgba(245,180,0,.55); box-shadow: 0 6px 20px rgba(13,66,87,.18); font-family: "Manrope", system-ui, sans-serif; }
+.role-switch > span { padding: 0 6px 0 10px; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #8a6a1c; text-transform: uppercase; }
+.role-switch button { height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: #14344a; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.role-switch button:hover { background: #fff; }
+.role-switch button[aria-pressed="true"] { background: #02384d; color: #fff; }
+.role-switch button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+
+@media (max-width: 1180px) {
+  .t-page { grid-template-columns: minmax(0, 1fr); }
+  .t-side { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .t-side .t-rewards { grid-row: span 2; }
+}
+@media (max-width: 900px) {
+  #teacherView, #teacherView.t-collapsed { grid-template-columns: minmax(0, 1fr); }
+  .t-rail { position: fixed; inset: 0 auto 0 0; z-index: 60; width: 260px; height: 100%; transform: translateX(-100%); transition: transform .2s; padding-top: calc(20px + env(safe-area-inset-top, 0px)); padding-left: max(12px, env(safe-area-inset-left, 0px)); }
+  #teacherView.t-open .t-rail { transform: none; box-shadow: 0 0 0 100vmax rgba(1,23,45,.4); }
+  #teacherView.t-collapsed .t-label, #teacherView.t-collapsed .t-chev { display: inline !important; }
+  .t-side { grid-template-columns: minmax(0, 1fr); }
+  .t-side .t-rewards { grid-row: auto; }
+  .t-me div, .t-school span { display: none; }
+}
+@media (max-width: 600px) {
+  .t-top { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); gap: 8px; }
+  .t-hello b { font-size: 17px; } .t-hello span { display: none; }
+  .t-page { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 96px; gap: 16px; }
+  .t-stats { grid-template-columns: minmax(0, 1fr); }
+  .t-act { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .t-act .t-btn { grid-column: 2 / -1; justify-self: start; }
+  .t-school { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { #teacherView, #teacherView * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -1174,6 +1335,105 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
     <select id="scrStrategyResult"><option value="below">Below CMS minimum</option><option value="within">Within CMS limits</option></select>
   </label>
   <span id="scrDraftNote" hidden>SCR Question 2 and supports: draft copy for review</span>
+</div>
+
+<!-- ================= Teacher home (prototype makeover; sample data) ================= -->
+<div id="teacherView" hidden>
+  <nav class="t-rail" aria-label="Teacher menu">
+    <div class="t-brand"><img src="lonestar-logo.png" alt="LoneStar CR"></div>
+    <div class="t-nav">
+      <button type="button" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" stroke-linejoin="round"/></svg><span class="t-label">Home</span></button>
+      <button type="button" aria-expanded="false" data-tsub="tSubClass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2" stroke-linecap="round"/></svg><span class="t-label">Class Manager</span><svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="t-sub" id="tSubClass" hidden><a href="#teacher">My classes</a><a href="#teacher">Students</a></div>
+      <button type="button" aria-expanded="false" data-tsub="tSubLang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h9M8.5 3v2M6 5c.5 4 3 7 6 8.5M11 5c-.6 4-3.3 7.5-7 9M13 21l4-9 4 9M14.5 18h5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t-label">Language Bridge</span><svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="t-sub" id="tSubLang" hidden><a href="#teacher">Translations</a></div>
+      <button type="button" aria-expanded="false" data-tsub="tSubStudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16Z" stroke-linejoin="round"/><path d="m13 7 4 4"/></svg><span class="t-label">CR Studio</span><svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="t-sub" id="tSubStudio" hidden><a href="#teacher">Assign a passage</a><a href="#teacher">Quick Write</a></div>
+      <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3" stroke-linecap="round"/></svg><span class="t-label">My Assignments</span></button>
+      <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" stroke-linecap="round"/></svg><span class="t-label">Crystal Reports</span></button>
+    </div>
+    <div class="t-luna"><span><img src="luna.png" alt="Luna"></span></div>
+  </nav>
+
+  <div class="t-main">
+    <header class="t-top">
+      <button class="t-round" id="tMenu" type="button" aria-label="Collapse menu" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+      <div class="t-hello"><b id="tHello">Good morning, Kennady</b><span id="tDate"></span></div>
+      <div class="t-grow"></div>
+      <button class="t-round" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4Z" stroke-linejoin="round"/><path d="M10 21h4" stroke-linecap="round"/></svg><span class="t-dot"></span></button>
+      <div class="t-me">
+        <span class="t-av">S</span>
+        <div><b>Kennady Scott</b><small>Teacher</small></div>
+        <button class="t-school" type="button" title="Switch school"><span>Dallas Mavs Elementary</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h14l-3-3M20 16H6l3 3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="t-icon-sm" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.8-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15.1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9.9 4V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.8 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 20.9 9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 2Z"/></svg></button>
+        <button class="t-icon-sm" type="button" aria-label="Log out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v8M6.6 6.6a8 8 0 1 0 10.8 0" stroke-linecap="round"/></svg></button>
+      </div>
+    </header>
+
+    <div class="t-page">
+      <div class="t-col">
+        <section class="t-stats" aria-label="Class totals">
+          <div class="t-stat"><span class="t-stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18h7M4 14l3-8 3 8M5 11.5h4" stroke-linecap="round" stroke-linejoin="round"/><path d="m13 19 1-4 6-6 3 3-6 6Z" stroke-linejoin="round"/></svg></span><div><small>Words written</small><b id="tWords">19.0k</b></div></div>
+          <div class="t-stat t-alt"><span class="t-stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke-linejoin="round"/><path d="M6 9h7M6 12h4" stroke-linecap="round"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2l-3-2" stroke-linejoin="round"/></svg></span><div><small>Prompts answered</small><b id="tPrompts">293</b></div></div>
+        </section>
+
+        <section class="t-card" aria-labelledby="tReelHead">
+          <div class="t-card-head">
+            <span class="t-head-ic" style="background:#fff1e6;color:#d9481f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5l2 4M12 5l2 4M17 5l2 4" stroke-linejoin="round"/></svg></span>
+            <div class="t-grow"><h2 id="tReelHead">Writer's Reel</h2><p>Recent activity</p></div>
+          </div>
+          <div class="t-filters" role="group" aria-label="Show activity" id="tChips">
+            <button class="t-chip t-all" type="button" data-tf="all" aria-pressed="true">All</button>
+            <button class="t-chip" type="button" data-tf="scr" aria-pressed="false"><i class="t-k-scr">S</i>SCR Assignment Completed</button>
+            <button class="t-chip" type="button" data-tf="ecr" aria-pressed="false"><i class="t-k-ecr">E</i>ECR Assignment Completed</button>
+            <button class="t-chip" type="button" data-tf="qw" aria-pressed="false"><i class="t-k-qw">Q</i>Quick Write Completed</button>
+            <button class="t-chip" type="button" data-tf="badge" aria-pressed="false"><i class="t-k-badge">★</i>Luna Badge Earned</button>
+          </div>
+          <div id="tReel" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <aside class="t-col t-side">
+        <section class="t-card t-rewards" aria-labelledby="tRwHead">
+          <div class="t-cc">
+            <div><div class="t-cc-word">ClassCade</div><h2 id="tRwHead">Quick Rewards</h2></div>
+            <label for="tClass" hidden>Class</label>
+            <select id="tClass"><option value="all">All Classes</option><option value="p1">Period 1</option><option value="p3">Period 3</option></select>
+          </div>
+          <div class="t-rw-tools"><span id="tRwCount"></span><button class="t-btn" type="button" id="tRewardAll">+1 to everyone</button></div>
+          <ul class="t-rw-list" id="tRwList"></ul>
+        </section>
+
+        <section class="t-card" aria-labelledby="tStartHead">
+          <div class="t-card-head"><div class="t-grow"><h2 id="tStartHead">Getting Started for Teachers</h2></div></div>
+          <div class="t-start">
+            <button class="t-video" type="button" data-ttoast="The Quick Start video plays here in the live site."><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.7c0-1.2 1.3-2 2.4-1.3l11 7.3a1.5 1.5 0 0 1 0 2.6l-11 7.3C8.3 21.3 7 20.5 7 19.3Z"/></svg></span></button>
+            <div class="t-start-meta"><b>Quick Start for Teachers</b><small>2 min 21 sec</small></div>
+          </div>
+        </section>
+
+        <section class="t-card" aria-labelledby="tFbHead">
+          <div class="t-card-head">
+            <span class="t-head-ic" style="background:var(--cyan-soft);color:var(--navy)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4Z" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke-linecap="round"/></svg></span>
+            <div class="t-grow"><h2 id="tFbHead">Help Perfect Your Experience</h2></div>
+          </div>
+          <div class="t-fb">
+            <p><b>Got a sec? Drop us your feedback.</b> We personally read every submission.</p>
+            <label for="tFbText" hidden>Your feedback</label>
+            <textarea id="tFbText" placeholder="Type your feedback here…"></textarea>
+            <div class="t-fb-row"><span id="tFbDone" role="status"></span><button class="t-btn t-primary" type="button" id="tFbSend"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20 21 12 3 4l2 8Zm2-8h8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Send</button></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <div class="t-toast" id="tToast" role="status"></div>
+</div>
+
+<div class="role-switch" role="group" aria-label="Prototype: choose who is using the site">
+  <span>View as</span>
+  <button type="button" id="roleStudent" aria-pressed="true">Student</button>
+  <button type="button" id="roleTeacher" aria-pressed="false">Teacher</button>
 </div>
 
 <main id="homeView" class="home-view" hidden aria-label="Student homepage">
@@ -3288,7 +3548,7 @@ function showScr(navigate = true) {
   $('scrQuestions').querySelector('[aria-current="step"]').focus({ preventScroll: true });
 }
 function saveCurrentView() {
-  if (document.body.dataset.view === 'home') return true;
+  if (document.body.dataset.view === 'home' || document.body.dataset.view === 'teacher') return true;
   if (document.body.dataset.view === 'scr') return saveScrDraft();
   ecrBand = document.body.dataset.band; return saveDraft();
 }
@@ -3590,11 +3850,13 @@ function renderHome() {
 function setPageView(view) {
   closeScrWarning(false);
   closeScrChecklist(false);
-  const home = view === 'home';
+  const home = view === 'home', teacher = view === 'teacher';
   $('homeView').hidden = !home; $('assignmentView').hidden = view !== 'assignment'; $('scrView').hidden = view !== 'scr';
-  document.querySelector('.assign-bar').hidden = home; document.querySelector('.proto-bar').hidden = home;
+  $('teacherView').hidden = !teacher; document.querySelector('.topbar').hidden = teacher;   // teacher home has its own menu and header
+  document.querySelector('.assign-bar').hidden = home || teacher; document.querySelector('.proto-bar').hidden = home || teacher;
+  $('roleStudent').setAttribute('aria-pressed', String(!teacher)); $('roleTeacher').setAttribute('aria-pressed', String(teacher));
   document.body.dataset.view = view;
-  document.title = home ? 'LoneStar CR · Home' : view === 'scr' ? 'LoneStar CR · SCR Assignment' : 'LoneStar CR Assignment';
+  document.title = teacher ? 'LoneStar CR · Teacher Home' : home ? 'LoneStar CR · Home' : view === 'scr' ? 'LoneStar CR · SCR Assignment' : 'LoneStar CR Assignment';
   window.scrollTo(0, 0);
 }
 function showHome(navigate = true) {
@@ -3625,6 +3887,7 @@ addEventListener('popstate', () => {
   if (!saveCurrentView()) { history.replaceState(null, '', document.body.dataset.view === 'scr' ? '#scr' : '#assignment'); return; }
   if (location.hash === '#home') showHome(false);
   else if (location.hash === '#scr') showScr(false);
+  else if (location.hash === '#teacher') showTeacher(false);
   else showAssignment(false);
 });
 // Run after demo initialization, so saved student writing takes precedence over sample writing.
@@ -3633,6 +3896,98 @@ ecrBand = document.body.dataset.band; restoreScrDraft();
 if (location.hash === '#home') showHome(false);
 else if (location.hash === '#scr') showScr(false);
 else { setPageView('assignment'); syncTaskControls('assignment'); }
+
+// ================= Teacher home (prototype makeover of the current teacher dashboard; sample data only) =================
+(() => {
+  const T_STUDENTS = [['A Hayes','p1'],['E Benton','p1'],['E Montagne','p1'],['H Scott','p1'],['H Scott2','p1'],['K Scott','p1'],['K McKnight','p1'],['L Houser','p3'],['M Wood','p3'],['R Gardner','p3'],['S Caffey','p3'],['V Hinton','p3']].map(([name, cls]) => ({ name, cls, coins: 0 }));
+  // Writer's Reel: one row per assignment per day, like the current page ("Assignment Name", "# of Students Completed", View More).
+  const T_REEL = [
+    { day: 'December 2, 2026', k: 'scr', title: 'The Amazing Journey of a Monarch Butterfly', sub: 'Short constructed response', n: 6, cls: 'p1' },
+    { day: 'December 2, 2026', k: 'badge', title: 'Revision badge', sub: 'Luna badge', n: 3, cls: 'p3' },
+    { day: 'December 1, 2026', k: 'ecr', title: 'The Sounds of a Busy Day', sub: 'Extended constructed response · Argumentative', n: 5, cls: 'p1' },
+    { day: 'December 1, 2026', k: 'qw', title: 'My Favorite Place', sub: 'Quick Write', n: 5, cls: 'p3' },
+    { day: 'November 24, 2026', k: 'ecr', title: 'The Brave Little Lantern', sub: 'Extended constructed response · Narrative', n: 4, cls: 'p3' },
+    { day: 'November 24, 2026', k: 'badge', title: 'Stellar Writers badge', sub: 'Luna badge', n: 2, cls: 'p1' }
+  ];
+  const KIND = { scr: ['t-k-scr', 'S'], ecr: ['t-k-ecr', 'E'], qw: ['t-k-qw', 'Q'], badge: ['t-k-badge', '★'] };
+  const TOTALS = { all: ['19.0k', '293'], p1: ['11.2k', '171'], p3: ['7.8k', '122'] };
+  let tCls = 'all', tFilter = 'all', toastTimer;
+  const inCls = (x) => tCls === 'all' || x.cls === tCls;
+  const ini = (n) => n.replace(/\d/g, '').split(' ').map((p) => p[0]).join('').slice(0, 2);
+  const tToast = (m) => { const t = $('tToast'); t.textContent = m; t.classList.add('t-show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('t-show'), 2400); };
+  const calIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 14l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const eyeIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  function renderReel() {
+    const rows = T_REEL.filter(inCls).filter((r) => tFilter === 'all' || r.k === tFilter);
+    if (!rows.length) { $('tReel').innerHTML = '<div class="t-empty">No activity of this kind yet.</div>'; return; }
+    let html = '', day = '';
+    rows.forEach((r) => {
+      if (r.day !== day) { day = r.day; html += `<div class="t-day">${calIc}${esc(day)}</div>`; }
+      const [cls, letter] = KIND[r.k];
+      html += `<div class="t-act"><span class="t-dotk ${cls}" aria-hidden="true">${letter}</span><h3>${esc(r.title)}<small>${esc(r.sub)}</small></h3>
+        <div class="t-count"><b>${r.n}</b>${r.k === 'badge' ? 'students earned' : 'students completed'}</div>
+        <button class="t-btn" type="button" data-ttoast="View More opens the assignment's results in the live site.">${eyeIc}View More</button></div>`;
+    });
+    $('tReel').innerHTML = html;
+  }
+  function renderRewards() {
+    const list = T_STUDENTS.filter(inCls);
+    $('tRwList').innerHTML = list.map((s) => `<li class="t-rw" data-name="${esc(s.name)}"><span class="t-ccav" aria-hidden="true">${ini(s.name)}</span><div><b>${esc(s.name)}</b><small>Gifted Coins: ${s.coins}</small></div><button class="t-give" type="button" aria-label="Give ${esc(s.name)} one coin"><i></i>+1</button></li>`).join('');
+    $('tRwCount').textContent = `${list.length} students`;
+  }
+  function renderTeacher() {
+    const [w, p] = TOTALS[tCls]; $('tWords').textContent = w; $('tPrompts').textContent = p;
+    const h = new Date().getHours();
+    $('tHello').textContent = `Good ${h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'}, Kennady`;
+    $('tDate').textContent = new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+    renderReel(); renderRewards();
+  }
+  $('tChips').addEventListener('click', (e) => { const b = e.target.closest('[data-tf]'); if (!b) return; tFilter = b.dataset.tf; $('tChips').querySelectorAll('[data-tf]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); renderReel(); });
+  $('tClass').addEventListener('change', (e) => { tCls = e.target.value; renderTeacher(); });
+  $('tRwList').addEventListener('click', (e) => {
+    const b = e.target.closest('.t-give'); if (!b) return;
+    const li = b.closest('.t-rw'), s = T_STUDENTS.find((x) => x.name === li.dataset.name); s.coins++;
+    li.querySelector('small').textContent = `Gifted Coins: ${s.coins}`;
+    li.classList.remove('t-bump'); void li.offsetWidth; li.classList.add('t-bump');
+  });
+  $('tRewardAll').addEventListener('click', () => { const l = T_STUDENTS.filter(inCls); l.forEach((s) => s.coins++); renderRewards(); tToast(`Gave 1 coin to ${l.length} students.`); });
+  $('tFbSend').addEventListener('click', () => {
+    const done = $('tFbDone');
+    if (!$('tFbText').value.trim()) { done.className = 't-err'; done.textContent = 'Type your feedback first.'; return; }
+    $('tFbText').value = ''; done.className = ''; done.textContent = 'Thanks! (Prototype: nothing was sent.)';
+  });
+  document.querySelectorAll('[data-tsub]').forEach((b) => b.addEventListener('click', () => {
+    const tv = $('teacherView'); if (tv.classList.contains('t-collapsed') && innerWidth > 900) { tv.classList.remove('t-collapsed'); $('tMenu').setAttribute('aria-expanded', 'true'); }
+    const open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(open)); $(b.dataset.tsub).hidden = !open;
+  }));
+  $('tMenu').addEventListener('click', () => {
+    const tv = $('teacherView');
+    if (innerWidth <= 900) { const open = tv.classList.toggle('t-open'); $('tMenu').setAttribute('aria-expanded', String(open)); return; }
+    const collapsed = tv.classList.toggle('t-collapsed'); $('tMenu').setAttribute('aria-expanded', String(!collapsed)); $('tMenu').setAttribute('aria-label', collapsed ? 'Expand menu' : 'Collapse menu');
+  });
+  $('teacherView').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-ttoast]'); if (t) tToast(t.dataset.ttoast);
+    const tv = $('teacherView'); if (tv.classList.contains('t-open') && !e.target.closest('.t-rail') && !e.target.closest('#tMenu')) tv.classList.remove('t-open');
+  });
+
+  // ---- Prototype switch: Student / Teacher ----
+  let lastStudentHash = '#home';
+  window.showTeacher = (navigate = true) => {
+    hidePop(); closeFeedback(); renderTeacher(); setPageView('teacher');
+    if (navigate && location.hash !== '#teacher') history.pushState(null, '', '#teacher');
+  };
+  $('roleTeacher').addEventListener('click', () => {
+    if (document.body.dataset.view === 'teacher') return;
+    if (!saveCurrentView()) return;
+    lastStudentHash = document.body.dataset.view === 'scr' ? '#scr' : document.body.dataset.view === 'assignment' ? '#assignment' : '#home';
+    showTeacher();
+  });
+  $('roleStudent').addEventListener('click', () => {
+    if (document.body.dataset.view !== 'teacher') return;
+    if (lastStudentHash === '#scr') showScr(); else if (lastStudentHash === '#assignment') showAssignment(); else showHome();
+  });
+  if (location.hash === '#teacher') showTeacher(false);
+})();
 
 // ---- Read aloud (Kennady, Nov 19): a speaker button wherever a student reads instructions or help. Prototype control: READ ALOUD On/Off.
 // Uses the browser's built-in voice (speechSynthesis): it only reads our text and the passage aloud; nothing is analyzed.
