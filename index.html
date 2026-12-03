@@ -1533,6 +1533,186 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 .tq-e.miss p { color: var(--muted); font-style: italic; }
 @media (max-width: 980px) { .t2-pair { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .tq-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tq-stats div:nth-child(2) { border-right: 0; } .tq-stats div:nth-child(-n+2) { border-bottom: 1px solid var(--border); } .t2-qw { grid-template-columns: minmax(0, 1fr) auto; } .t2-qw-p { grid-column: 1 / -1; grid-row: 2; } }
+/* ---- Teacher: Assignment Results (Dec 3; matches the live Assignment Results page) ---- */
+.ar-crumb { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.ar-hero { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 22px 26px; border-radius: 16px; background: linear-gradient(110deg, #0d4257 0%, #0b5a75 55%, #0a7ea4 100%); color: #fff; box-shadow: var(--shadow); }
+.ar-hero-tx { flex: 1; min-width: 260px; }
+.ar-hero h1 { margin: 0 0 6px; font-size: 26px; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+.ar-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; color: #cfe9f3; font-size: 13.5px; }
+.ar-prompt { margin-top: 8px; color: #cfe9f3; font-size: 13.5px; }
+.ar-prompt summary { cursor: pointer; font-weight: 700; }
+.ar-prompt p { margin: 8px 0 0; max-width: 80ch; color: #fff; line-height: 1.55; }
+.ar-hero-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.ar-hbtn { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+.ar-hbtn:hover { background: rgba(255,255,255,.18); }
+.ar-hbtn svg { width: 17px; height: 17px; }
+.ar-hbtn-on { background: #35c3ea; border-color: #35c3ea; color: #08344a; }
+.ar-hbtn-on:hover { background: #5fd0f3; }
+.ar-stats { display: grid; grid-template-columns: 1.35fr repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ar-stat, .ar-avg { padding: 16px 18px; border-radius: 14px; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow); min-width: 0; }
+.ar-stat h3 { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.ar-avg { background: linear-gradient(140deg, #0d4257 0%, #0b6a88 100%); color: #fff; border: 0; }
+.ar-avg small { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #a8e2f3; }
+.ar-avg-row { display: flex; align-items: center; gap: 16px; margin: 10px 0 12px; }
+.ar-ring { width: 104px; height: 104px; flex: none; border-radius: 50%; display: grid; place-items: center; position: relative; }
+.ar-ring::before { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: #0c5068; }
+.ar-ring span { position: relative; text-align: center; font-size: 26px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.ar-ring span small { display: block; margin-top: 3px; font-size: 11px; letter-spacing: 0; text-transform: none; color: #cfe9f3; font-weight: 600; }
+.ar-avg-n b { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ar-avg-n b small { font-size: 14px; color: #cfe9f3; letter-spacing: 0; text-transform: none; }
+.ar-avg-n p { margin: 2px 0 0; font-size: 13px; color: #cfe9f3; }
+.ar-traits-mini { display: flex; flex-wrap: wrap; gap: 8px; }
+.ar-tm { min-width: 0; flex: 1 1 110px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.1); font-size: 11.5px; color: #cfe9f3; }
+.ar-tm b { display: block; color: #fff; font-size: 15px; font-variant-numeric: tabular-nums; }
+.ar-tm i { display: block; height: 4px; margin-top: 5px; border-radius: 999px; background: rgba(255,255,255,.2); overflow: hidden; }
+.ar-tm i em { display: block; height: 100%; background: #5fd0f3; }
+.ar-big { font-size: 30px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.ar-big small { font-size: 15px; color: var(--muted); font-weight: 600; }
+.ar-bar { height: 10px; margin: 10px 0 6px; border-radius: 999px; background: #e8eef2; overflow: hidden; }
+.ar-bar em { display: block; height: 100%; border-radius: inherit; background: #2f9e63; }
+.ar-cap { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+.ar-li { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding: 9px 10px; border-radius: 10px; background: #f6f9fb; font-size: 13px; }
+.ar-li b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.ar-li small { display: block; color: var(--muted); font-size: 11px; }
+.ar-hist { display: flex; align-items: flex-end; gap: 6px; height: 110px; padding-top: 8px; }
+.ar-hist span { flex: 1; display: grid; justify-items: center; align-content: end; gap: 3px; height: 100%; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ar-hist span i { width: 100%; min-height: 3px; border-radius: 4px 4px 0 0; }
+.ar-hist-cap { margin-top: 8px; font-size: 12px; color: var(--muted); }
+.ar-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.ar-pad { padding: 18px 20px; }
+.ar-h { margin: 0 0 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 17px; font-weight: 800; color: var(--navy); }
+.ar-h small { font-size: 13px; font-weight: 500; color: var(--muted); }
+.ar-luna { padding: 3px 9px; border-radius: 999px; background: #f1e8fd; color: #6a2fc0; font-size: 12px; font-weight: 700; }
+.ar-el { margin-top: 14px; }
+.ar-el-h { display: flex; justify-content: space-between; gap: 8px; font-size: 14.5px; font-weight: 700; color: var(--text); }
+.ar-el-h b { font-variant-numeric: tabular-nums; }
+.ar-stack { display: flex; height: 30px; margin-top: 6px; border-radius: 8px; overflow: hidden; background: #eef2f5; }
+.ar-stack span { display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 800; }
+.ar-stack .met { background: #2f9e63; } .ar-stack .part { background: #e0a100; } .ar-stack .not { background: #d4534a; }
+.ar-legend { display: flex; gap: 14px; margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+.ar-legend i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; }
+.ar-legend .met { background: #2f9e63; } .ar-legend .part { background: #e0a100; } .ar-legend .not { background: #d4534a; }
+.ar-ins { display: grid; gap: 10px; }
+.ar-in { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; }
+.ar-in .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 15px; }
+.ar-in.need .ic { background: #fdecea; color: #a8352a; } .ar-in.good .ic { background: #e2f5ea; color: #1f6b45; } .ar-in.info .ic { background: #e1f4fb; color: #0a6a8a; }
+.ar-in b { display: block; font-size: 14px; color: var(--text); }
+.ar-in p { margin: 3px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.ar-in .t2-who { margin-top: 8px; }
+.ar-wait { display: grid; justify-items: center; gap: 8px; padding: 30px 10px; text-align: center; }
+.ar-wait img { width: 72px; height: 72px; border-radius: 50%; background: #e8eef2; padding: 8px; }
+.ar-wait b { font-size: 16px; color: var(--text); }
+.ar-wait p { margin: 0; max-width: 40ch; color: var(--muted); font-size: 13.5px; }
+.ar-qs { display: grid; grid-template-columns: minmax(180px, 1.3fr) minmax(120px, 1fr) repeat(var(--qn), minmax(0, .8fr)) minmax(160px, 1fr); gap: 10px; align-items: center; padding: 12px 14px; border-left: 4px solid #2a66c9; border-radius: 0 12px 12px 0; background: #f6f9fb; }
+.ar-qs b { font-size: 14px; color: var(--text); }
+.ar-qs small { display: block; color: var(--muted); font-size: 12px; }
+.ar-q { padding: 8px 10px; border-radius: 10px; background: #fff; border: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+.ar-q.low { background: #fdf3f2; border-color: #f3c6c1; }
+.ar-q b { display: block; font-size: 14px; color: #1f6b45; }
+.ar-q.low b { color: #a8352a; }
+.ar-q i { display: block; height: 4px; margin: 4px 0; border-radius: 999px; background: #e8eef2; overflow: hidden; }
+.ar-q i em { display: block; height: 100%; background: #2f9e63; }
+.ar-q.low i em { background: #d4534a; }
+.ar-tough { font-size: 13px; color: var(--text); }
+.ar-tabs-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ar-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: #e8eff3; }
+.ar-tabs button { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: 0; border-radius: 9px; background: none; color: var(--navy); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.ar-tabs button[aria-selected="true"] { background: #fff; box-shadow: 0 1px 3px rgba(13,66,87,.12); }
+.ar-key { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+.ar-st { display: inline-block; padding: 2px 8px; border-radius: 7px; font-size: 12px; font-weight: 800; }
+.st-scored { background: #eef2f5; color: #4b5d68; } .st-feedback { background: #e1f0fd; color: #1f6fbf; } .st-revising { background: #fff1d6; color: #9a5b00; } .st-revised { background: #f1e8fd; color: #6a2fc0; } .st-missing { background: #fdecea; color: #a8352a; }
+.ar-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+.ar-search { display: flex; align-items: center; gap: 8px; height: 40px; width: min(340px, 100%); padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.ar-search svg { width: 17px; height: 17px; flex: none; }
+.ar-search input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 14px; color: var(--text); outline: none; }
+.ar-bulk { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.ar-bulk[hidden] { display: none; }
+.ar-tbl { overflow-x: auto; }
+.ar-tbl table { width: 100%; min-width: 860px; border-collapse: collapse; }
+.ar-tbl th { padding: 12px 16px; border-bottom: 1px solid var(--border); background: #fafcfd; text-align: left; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.ar-tbl td { padding: 12px 16px; border-bottom: 1px solid #edf2f5; vertical-align: middle; font-size: 14px; }
+.ar-tbl tbody tr:last-child td { border-bottom: 0; }
+.ar-tbl tbody tr:hover { background: #fafcfd; }
+.ar-tbl input[type=checkbox] { width: 18px; height: 18px; accent-color: #1786c8; }
+.ar-who { display: flex; align-items: center; gap: 10px; }
+.ar-who b { display: block; font-size: 14.5px; color: var(--text); }
+.ar-who small { color: var(--muted); font-size: 12px; }
+.ar-tr { display: flex; align-items: center; gap: 10px; min-width: 180px; }
+.ar-tr i { flex: 1; height: 8px; border-radius: 999px; background: #e8eef2; overflow: hidden; }
+.ar-tr i em { display: block; height: 100%; border-radius: inherit; }
+.ar-tr b { font-size: 13px; font-variant-numeric: tabular-nums; min-width: 30px; }
+.ar-ov { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 4px solid; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ar-rc { display: inline-block; padding: 3px 8px; border-radius: 7px; background: #e2f5ea; color: #1f6b45; font-size: 12.5px; font-weight: 800; }
+.ar-rc.low { background: #fdecea; color: #a8352a; }
+.ar-heat { display: grid; gap: 0; overflow-x: auto; }
+.ar-heat table { border-collapse: collapse; min-width: 560px; width: 100%; }
+.ar-heat th, .ar-heat td { padding: 10px 14px; border-bottom: 1px solid #edf2f5; font-size: 13.5px; text-align: left; }
+.ar-heat th { font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: #fafcfd; }
+.ar-cell { display: inline-grid; place-items: center; min-width: 54px; height: 32px; padding: 0 8px; border-radius: 8px; font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ar-cell.met { background: #d6f0e0; color: #1f6b45; } .ar-cell.part { background: #fdeccb; color: #8a5600; } .ar-cell.not { background: #f9d8d4; color: #a8352a; } .ar-cell.none { background: #f1f4f6; color: #8a9aa5; }
+.ar-resp { display: grid; }
+.ar-resp article { padding: 16px 20px; border-bottom: 1px solid #edf2f5; }
+.ar-resp article:last-child { border-bottom: 0; }
+.ar-resp h3 { margin: 0 0 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 15px; color: var(--navy); }
+.ar-resp p { margin: 0; max-width: 90ch; font-size: 14px; line-height: 1.6; color: var(--text); }
+/* Review drawer */
+.ar-drawer { position: fixed; inset: 0; z-index: 85; }   /* above the prototype View as switch */
+.ar-drawer[hidden] { display: none; }
+.ar-dr-back { position: absolute; inset: 0; background: rgba(60,80,92,.45); }
+.ar-dr { position: absolute; top: 0; right: 0; bottom: 0; width: min(760px, 100%); display: flex; flex-direction: column; background: #f6f9fb; box-shadow: -20px 0 60px rgba(9,43,63,.25); padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.ar-dr-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 20px; background: #fff; border-bottom: 1px solid var(--border); }
+.ar-dr-h .tp-av { width: 44px; height: 44px; font-size: 14px; }
+.ar-dr-tt { flex: 1; min-width: 160px; }
+.ar-dr-tt h2 { margin: 0; font-size: 19px; font-weight: 800; color: var(--navy); }
+.ar-dr-tt p { margin: 0; font-size: 12.5px; color: var(--muted); }
+.ar-dr-body { flex: 1; overflow-y: auto; padding: 16px 20px; display: grid; gap: 14px; align-content: start; }
+.ar-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+.ar-box h3 { margin: 0 0 10px; display: flex; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 800; color: var(--navy); }
+.ar-box h3 small { font-size: 12px; font-weight: 500; color: var(--muted); }
+.ar-pr { padding: 12px 14px; border-radius: 10px; background: #f6f9fb; font-size: 13.5px; line-height: 1.55; }
+.ar-att { display: flex; gap: 0; margin: 14px 0; }
+.ar-att span { flex: 1; position: relative; padding-top: 26px; font-size: 12px; color: var(--muted); }
+.ar-att span::before { content: attr(data-n); position: absolute; top: 0; left: 0; width: 22px; height: 22px; border-radius: 50%; background: #0d4257; color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 800; z-index: 1; }
+.ar-att span.cur::before { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #35c3ea; }
+.ar-att span::after { content: ""; position: absolute; top: 10px; left: 22px; right: 0; height: 2px; background: #d7e3ea; }
+.ar-att span:last-child::after { display: none; }
+.ar-att b { display: block; color: var(--text); font-size: 12.5px; }
+.ar-essay { padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; font-size: 14.5px; line-height: 1.7; color: var(--text); }
+.ar-essay p { margin: 0 0 10px; } .ar-essay p:last-child { margin: 0; }
+.ar-wc { margin-top: 8px; font-size: 12px; color: var(--muted); }
+.ar-qchips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.ar-qchips span { padding: 4px 9px; border-radius: 8px; font-size: 12.5px; font-weight: 800; }
+.ar-qchips .ok { background: #e2f5ea; color: #1f6b45; } .ar-qchips .no { background: #fdecea; color: #a8352a; }
+.ar-score { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid #edf2f5; }
+.ar-score b { display: block; font-size: 14px; color: var(--text); }
+.ar-score small { color: var(--muted); font-size: 12px; }
+.ar-pick { display: flex; gap: 6px; }
+.ar-pick button { width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--muted); font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }
+.ar-pick button[aria-pressed="true"] { background: #0d4257; border-color: #0d4257; color: #fff; }
+.ar-total { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding: 12px 16px; border-radius: 12px; background: #e6f6fc; font-weight: 800; color: var(--navy); }
+.ar-total b { font-size: 24px; font-variant-numeric: tabular-nums; }
+.ar-ef { display: grid; gap: 4px; padding: 10px 0; border-bottom: 1px solid #edf2f5; }
+.ar-ef:last-child { border-bottom: 0; }
+.ar-ef b { font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: #0a6a8a; }
+.ar-ef p { margin: 0; font-size: 13.5px; color: var(--text); }
+.ar-gg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ar-gg label { display: grid; gap: 6px; font-size: 13px; font-weight: 800; }
+.ar-gg label.glow { color: #1f6b45; } .ar-gg label.grow { color: #8a5600; }
+.ar-gg textarea { min-height: 84px; resize: vertical; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font: inherit; font-size: 13.5px; font-weight: 400; color: var(--text); }
+.ar-sent { padding: 10px 12px; border-radius: 10px; background: #e1f0fd; color: #1f4f80; font-size: 13px; }
+.ar-dr-f { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 20px; background: #fff; border-top: 1px solid var(--border); }
+.ar-dr-f span { flex: 1; min-width: 180px; font-size: 13px; color: #9a5b00; font-weight: 600; }
+.ar-doc { width: min(720px, calc(100% - 24px)); }
+.ar-doc-h { display: flex; align-items: center; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--border); }
+.ar-doc-h h2 { flex: 1; margin: 0; font-size: 19px; font-weight: 800; color: var(--navy); }
+.ar-doc-b { padding: 18px 22px 24px; font-size: 14.5px; line-height: 1.7; }
+.ar-doc-b h3 { margin: 14px 0 6px; color: var(--navy); font-size: 16px; }
+.ar-doc-b table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.5; }
+.ar-doc-b th, .ar-doc-b td { padding: 8px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+.ar-doc-b th { background: #f6f9fb; }
+@media (max-width: 1240px) { .ar-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ar-avg { grid-column: span 3; } .ar-qs { grid-template-columns: 1fr 1fr; } .ar-qs .ar-tough { grid-column: 1 / -1; } }
+@media (max-width: 900px) { .ar-two { grid-template-columns: minmax(0, 1fr); } .ar-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ar-avg { grid-column: span 2; } }
+@media (max-width: 600px) { .ar-stats { grid-template-columns: minmax(0, 1fr); } .ar-avg { grid-column: auto; } .ar-gg { grid-template-columns: minmax(0, 1fr); } .ar-hero { padding: 18px; } .ar-hero h1 { font-size: 21px; } .ar-dr-body, .ar-dr-h, .ar-dr-f { padding-left: 14px; padding-right: 14px; } }
 /* Prototype switch: Student / Teacher, on every screen */
 .role-switch { position: fixed; z-index: 80; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #fff8e6; border: 1px solid rgba(245,180,0,.55); box-shadow: 0 6px 20px rgba(13,66,87,.18); font-family: "Manrope", system-ui, sans-serif; }
 .role-switch > span { padding: 0 6px 0 10px; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #8a6a1c; text-transform: uppercase; }
@@ -1757,6 +1937,71 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
       </section>
     </div>
 
+    <div class="tp" id="tpResults" hidden>
+      <div class="ar-crumb"><button class="t2-link" type="button" data-tpage="home">← Home</button><span>/</span><span>Assignment Results</span></div>
+      <section class="ar-hero" aria-labelledby="arTitle">
+        <div class="ar-hero-tx">
+          <h1 id="arTitle"></h1>
+          <p class="ar-meta" id="arMeta"></p>
+          <details class="ar-prompt"><summary>View student prompt</summary><p id="arPrompt"></p></details>
+        </div>
+        <div class="ar-hero-acts">
+          <button class="ar-hbtn" type="button" id="arPassage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11" /></svg>Passage</button>
+          <button class="ar-hbtn" type="button" id="arRubric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4" stroke-linecap="round"/></svg>Rubric</button>
+          <button class="ar-hbtn" type="button" data-ttoast="Parent Letter makes a printable letter for each family with their child's score and feedback."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4" stroke-linecap="round"/></svg>Parent Letter</button>
+          <button class="ar-hbtn ar-hbtn-on" type="button" data-artab="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5Z" stroke-linejoin="round"/><path d="m3 13 9 5 9-5" stroke-linejoin="round"/></svg>All Responses</button>
+        </div>
+      </section>
+
+      <div class="ar-stats">
+        <div class="ar-avg"><small>Class average</small><div class="ar-avg-row"><div class="ar-ring" id="arRing"></div><div class="ar-avg-n" id="arAvgN"></div></div><div class="ar-traits-mini" id="arTraitMini"></div></div>
+        <div class="ar-stat"><h3>Submitted</h3><div id="arSub"></div></div>
+        <div class="ar-stat"><h3>Score distribution</h3><div id="arDist"></div></div>
+        <div class="ar-stat"><h3>Feedback &amp; revisions</h3><div id="arFb"></div></div>
+        <div class="ar-stat"><h3 id="arLenH">Essay length</h3><div id="arLen"></div></div>
+      </div>
+
+      <div class="ar-two">
+        <section class="t2-card ar-pad" aria-labelledby="arElH"><h2 class="ar-h" id="arElH">Core Writing Elements</h2><div id="arElements"></div>
+          <div class="ar-legend"><span><i class="met"></i>Met</span><span><i class="part"></i>Partially met</span><span><i class="not"></i>Not yet</span></div></section>
+        <section class="t2-card ar-pad" aria-labelledby="arNextH"><h2 class="ar-h" id="arNextH">What to do next <span class="ar-luna">✦ Luna Insights</span></h2><div id="arNext"></div></section>
+      </div>
+
+      <section class="t2-card ar-pad" id="arQsCard" aria-labelledby="arQsH"><h2 class="ar-h" id="arQsH">Question Set <small>Completed before the essay · same passage</small></h2><div id="arQs"></div></section>
+
+      <div class="ar-tabs-row">
+        <div class="ar-tabs" role="tablist" aria-label="Results view">
+          <button type="button" role="tab" data-artab="students" aria-selected="true">Students <span class="t2-chip" id="arTabN1"></span></button>
+          <button type="button" role="tab" data-artab="heat" aria-selected="false">Element Heatmap</button>
+          <button type="button" role="tab" data-artab="all" aria-selected="false">All Responses <span class="t2-chip" id="arTabN2"></span></button>
+        </div>
+        <div class="ar-key"><span class="ar-st st-feedback">Feedback</span> sent <span class="ar-st st-revising">Revising</span> sent back <span class="ar-st st-revised">Revised</span> revision returned</div>
+      </div>
+      <div class="ar-tools"><label class="ar-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4" stroke-linecap="round"/></svg><input id="arSearch" type="search" placeholder="Search students…" aria-label="Search students"></label><span id="arSearchN"></span>
+        <div class="ar-bulk" id="arBulk" hidden><span id="arBulkN"></span><button class="t-btn" type="button" id="arBulkBack">Send back for revision</button><button class="t-btn" type="button" id="arBulkClear">Clear</button></div></div>
+      <section class="t2-card" id="arPanel"></section>
+    </div>
+
+    <div class="ar-drawer" id="arDrawer" hidden role="dialog" aria-modal="true" aria-labelledby="ardName">
+      <div class="ar-dr-back" id="ardBack"></div>
+      <aside class="ar-dr">
+        <header class="ar-dr-h">
+          <span class="tp-av" id="ardAv" aria-hidden="true"></span>
+          <div class="ar-dr-tt"><h2 id="ardName"></h2><p id="ardSub"></p></div>
+          <button class="t-btn" type="button" data-ttoast="Parent letter for this student opens as a printable page.">Parent letter</button>
+          <button class="t-btn" type="button" id="ardPrev">‹ Prev</button><button class="t-btn" type="button" id="ardNext">Next ›</button>
+          <button class="tp-x" type="button" id="ardClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+        </header>
+        <div class="ar-dr-body" id="ardBody"></div>
+        <footer class="ar-dr-f">
+          <span id="ardHint">Add a Glow or a Grow message to send.</span>
+          <button class="t-btn" type="button" id="ardBackRev">Send back for revision</button>
+          <button class="t-btn t-primary" type="button" id="ardSend">Send feedback</button>
+        </footer>
+      </aside>
+    </div>
+
+    <dialog class="tp-dlg ar-doc" id="arDoc" aria-labelledby="arDocT"><div class="ar-doc-h"><h2 id="arDocT"></h2><button class="tp-x" type="button" id="arDocClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg></button></div><div class="ar-doc-b" id="arDocB"></div></dialog>
     <dialog class="tp-dlg" id="tpDlg" aria-labelledby="tpDlgTitle" aria-describedby="tpDlgSub">
       <form method="dialog" id="tpForm" novalidate>
         <header>
@@ -4401,21 +4646,215 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
   window.renderTpStudents = render;
 })();
 
+// ================= Teacher: Assignment Results (Dec 3; sample data, nothing is sent) =================
+const AR = (() => {
+  const SOUNDS = [
+    'Loud sounds are more important than soft sounds in our daily lives. First, loud sounds keep us safe. In "The Sounds of a Busy Day," a fire alarm "tells us to leave the building quickly and safely." Without that loud sound, people might not know there is danger.\nAlso, loud sounds help groups of people at the same time. The passage says a referee\'s whistle "makes a sharp sound that tells players to stop." A soft sound could never reach a whole field of players.\nSome people think quiet is more important because it helps us focus. "The Power of Quiet" says quiet helps us sleep. That is true, but safety comes first. That is why loud sounds are more important.',
+    'I think soft sounds are more important. Soft sounds help us calm down. In the passage it says whispering keeps the class calm and focused. Quiet also helps us sleep at night.\nLoud sounds can be scary and hurt your ears. Soft sounds like birds and leaves are nice to hear. That is why soft sounds are more important to me.',
+    'Loud sounds are important because fire alarms. They tell you to get out. Soft sounds are ok to.'
+  ];
+  const LANTERN = [
+    'Lumi was the smallest lantern on the shelf in Grandpa\'s shop. The big lanterns laughed at her tiny flame. "You could never light a whole road," they said.\nOne stormy night the power went out in the whole town. Wind howled and rain hit the windows. Grandpa grabbed the big lanterns, but the wind blew their flames out one by one. Lumi\'s flame was small, so it hid behind her glass and kept glowing.\nGrandpa carried Lumi down the dark road to find the lost puppy that had run from the storm. Her light was just enough to see two shiny eyes under a bench. Grandpa scooped up the puppy, and Lumi glowed brighter than ever.\nFrom then on, the big lanterns never laughed at her again.',
+    'There was a little lantern named Sparky. He was scared of the dark. One night a girl got lost in the woods. Sparky was brave and went to find her. He lit up the path and the girl got home. Everyone said Sparky was a hero and he was not scared anymore.'
+  ];
+  const MONARCH = ['If monarch butterflies could not find enough nectar, they would not have enough energy to finish their long trip. The passage explains that nectar "gives the butterflies energy for their long flight." This means some butterflies might get too tired and not make it to Mexico.',
+    'They would get tired and maybe die because they need food. The trip is very long.',
+    'They would be hungry.'];
+  const MAGNETS = ['Magnets help people every day by holding things in place. The passage says magnets keep refrigerator doors closed so food stays cold. This shows magnets make simple jobs easier.',
+    'Magnets help people because they stick to things like the fridge.'];
+  const DEV = ['Ideas are not developed yet. Add reasons and explain how your evidence supports your claim.', 'Some reasons are listed, but they need more explanation and evidence from the text.', 'Clear claim with reasons and some evidence. Explain how each detail supports your idea.', 'Well organized, with a clear claim, strong reasons and well-chosen evidence that is explained.'];
+  const CONV = ['Many errors make the writing hard to read. Reread for capitals, end marks and spelling.', 'Some errors, but the writing can be understood. Check sentence endings.', 'Few errors. Grade-level conventions are used well.'];
+  const RACE = ['Restate the question', 'Answer the question', 'Cite evidence from the text', 'Explain'];
+  const RACE_FB = [['The answer does not restate the question.', 'Restates the question in the first sentence.'], ['The question is not answered directly.', 'Answers the question clearly.'], ['No evidence from the passage yet. Quote or point to a paragraph.', 'Uses evidence from the passage.'], ['The evidence is not explained yet. Add "This shows…"', 'Explains how the evidence supports the answer.']];
+  const P1 = ['A Hayes', 'E Benton', 'E Montagne', 'H Scott', 'H Scott2', 'K Scott', 'K McKnight'], P3 = ['L Houser', 'M Wood', 'R Gardner', 'S Caffey', 'V Hinton'];
+  const ecrTraits = [['Development & Organization of Ideas', 3, DEV], ['Conventions', 2, CONV]];
+  const raceTraits = RACE.map((t, i) => [t, 1, RACE_FB[i]]);
+  const row = (name, status, scores, essay, extra = {}) => ({ name, status, scores, essay, ...extra });
+  return {
+    sounds: { id: 'sounds', k: 'ecr', title: 'The Sounds of a Busy Day', type: 'Argumentative Prompt', cls: 'p1', clsName: '3rd Grade ELA · Period 1', dates: 'Nov 18 – Dec 2, 2026', open: false, rubric: 'STAAR ECR rubric · 2 traits', unit: 'words',
+      prompt: () => typePrompts.arg.question, passage: () => assignment.passages, traits: ecrTraits, qn: 4,
+      rows: [row('A Hayes', 'revising', [1, 1], 2, { sub: 'Nov 30', q: [1, 0, 1, 0], att: 1 }), row('E Benton', 'revised', [1, 1], 1, { sub: 'Dec 1', q: [1, 0, 1, 1], att: 2 }), row('E Montagne', 'revising', [1, 1], 1, { sub: 'Dec 1', q: [1, 1, 0, 1], att: 1 }),
+        row('H Scott', 'feedback', [3, 2], 0, { sub: 'Nov 29', q: [1, 1, 1, 1], att: 1 }), row('H Scott2', 'scored', [2, 1], 1, { sub: 'Dec 2', q: [1, 0, 1, 1], att: 1 }), row('K Scott', 'feedback', [2, 2], 0, { sub: 'Nov 30', q: [1, 1, 1, 1], att: 1 }), row('K McKnight', 'scored', [2, 1], 1, { sub: 'Dec 2', q: [0, 0, 1, 1], att: 1 })],
+      essays: SOUNDS },
+    lantern: { id: 'lantern', k: 'ecr', title: 'The Brave Little Lantern', type: 'Narrative Prompt', cls: 'p3', clsName: '4th Grade ELA · Period 3', dates: 'Nov 18 – Nov 25, 2026', open: false, rubric: 'STAAR ECR rubric · 2 traits', unit: 'words',
+      prompt: () => 'Write a story about a little lantern that has to be brave. Describe what happens, and what the characters do, think and feel.', passage: null, traits: ecrTraits, qn: 0,
+      rows: [row('L Houser', 'revised', [2, 2], 0, { sub: 'Nov 24', att: 2 }), row('M Wood', 'feedback', [3, 2], 0, { sub: 'Nov 23' }), row('R Gardner', 'feedback', [2, 1], 1, { sub: 'Nov 25' }), row('S Caffey', 'scored', [2, 2], 0, { sub: 'Nov 24' }), row('V Hinton', 'revising', [1, 1], 1, { sub: 'Nov 25' })],
+      essays: LANTERN },
+    monarch: { id: 'monarch', k: 'scr', title: 'The Amazing Journey of a Monarch Butterfly', type: 'Short Constructed Response · RACE', cls: 'p1', clsName: '3rd Grade ELA · Period 1', dates: 'Dec 1 – Dec 4, 2026', open: true, rubric: 'SCR rubric · 2 points', unit: 'characters',
+      prompt: () => SCR.questions[0].question, passage: () => [{ title: SCR.title, paragraphs: SCR.paragraphs }], traits: raceTraits, qn: 0, scr: true,
+      rows: [row('H Scott', 'scored', [1, 1, 1, 1], 0, { sub: 'Dec 2' }), row('K Scott', 'feedback', [1, 1, 0, 1], 1, { sub: 'Dec 2' }), row('A Hayes', 'scored', [0, 0, 0, 0], 2, { sub: 'Dec 3' }),
+        ...['E Benton', 'E Montagne', 'H Scott2', 'K McKnight'].map((n) => row(n, 'missing', null, null))], essays: MONARCH },
+    magnets: { id: 'magnets', k: 'scr', title: 'The Amazing Power of Magnets', type: 'Short Constructed Response · RACE', cls: 'p3', clsName: '4th Grade ELA · Period 3', dates: 'Dec 2 – Dec 5, 2026', open: true, rubric: 'SCR rubric · 2 points', unit: 'characters',
+      prompt: () => 'How do magnets help people every day? Use details from the passage to support your answer.', passage: null, traits: raceTraits, qn: 0, scr: true,
+      rows: [row('M Wood', 'scored', [1, 1, 1, 1], 0, { sub: 'Dec 3' }), row('R Gardner', 'scored', [1, 1, 0, 0], 1, { sub: 'Dec 3' }), ...['L Houser', 'S Caffey', 'V Hinton'].map((n) => row(n, 'missing', null, null))], essays: MAGNETS }
+  };
+})();
+const arMax = (a) => (a.scr ? 2 : a.traits.reduce((t, x) => t + x[1], 0));
+const arScore = (a, r) => (!r.scores ? null : a.scr ? (r.scores.reduce((t, x) => t + x, 0) >= 4 ? 2 : r.scores.reduce((t, x) => t + x, 0) >= 2 ? 1 : 0) : r.scores.reduce((t, x) => t + x, 0));
+const arText = (a, r) => (r.essay == null ? '' : r.edited || a.essays[r.essay]);
+const arLen = (a, r) => { const t = arText(a, r); return a.unit === 'words' ? t.trim().split(/\s+/).filter(Boolean).length : t.length; };
+// Summary used by the teacher home cards, so both pages show the same numbers.
+function arSummary(a) {
+  const done = a.rows.filter((r) => r.scores), max = arMax(a);
+  const avg = done.length ? done.reduce((t, r) => t + arScore(a, r), 0) / done.length : 0;
+  const traits = a.traits.map(([n, m], i) => [n.replace(' from the text', '').replace(' of Ideas', '').replace(' the question', ''), done.length ? Math.round(done.reduce((t, r) => t + r.scores[i], 0) / (done.length * m) * 100) : 0]);
+  const lens = done.map((r) => arLen(a, r)).sort((x, y) => x - y), med = lens.length ? lens[Math.floor(lens.length / 2)] : 0;
+  const check = done.filter((r) => arScore(a, r) === 0 || arLen(a, r) < med * 0.5).length;
+  return { id: a.id, cls: a.cls, k: a.k, title: a.title, open: a.open, done: done.length, of: a.rows.length, avg, max, traits,
+    meta: `${a.k.toUpperCase()}${a.k === 'ecr' ? ' · ' + a.type.replace(' Prompt', '') : ''} · ${a.cls === 'p1' ? 'Period 1' : 'Period 3'} · ${a.open ? 'due ' + a.dates.split('– ')[1].replace(', 2026', '') : 'closed ' + a.dates.split('– ')[1].replace(', 2026', '')}`,
+    fb: a.rows.filter((r) => ['feedback', 'revising', 'revised'].includes(r.status)).length, out: a.rows.filter((r) => r.status === 'revising').length, back: a.rows.filter((r) => r.status === 'revised').length, check };
+}
+
+(() => {
+  let cur = null, tab = 'students', q = '', sel = new Set(), drIdx = -1;
+  const AVC = [['#e1f4fb', '#0a6a8a'], ['#f1e8fd', '#6a2fc0'], ['#e2f5ea', '#1f6b45'], ['#fff1d6', '#8a5600'], ['#fde6f0', '#a3245e'], ['#e5edfb', '#2350a8']];
+  const avc = (n) => AVC[[...n].reduce((t, c) => t + c.charCodeAt(0), 0) % AVC.length];
+  const ini = (n) => n.replace(/\d/g, '').split(' ').map((p) => p[0]).join('').slice(0, 2);
+  const col = (p) => (p >= 70 ? '#2f9e63' : p >= 50 ? '#e0a100' : '#d4534a');
+  const lvl = (s, m) => (s === m ? 'met' : s > 0 ? 'part' : 'not');
+  const STL = { scored: 'Scored', feedback: 'Feedback', revising: 'Revising', revised: 'Revised', missing: 'Not turned in' };
+  const toast = (m) => { const t = $('tToast'); t.textContent = m; t.classList.add('t-show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('t-show'), 2600); };
+
+  function render() {
+    const a = cur, s = arSummary(a), done = a.rows.filter((r) => r.scores), max = arMax(a);
+    $('arTitle').textContent = a.title;
+    $('arMeta').innerHTML = [a.type, a.clsName, a.dates, a.rubric].map((x) => `<span>${esc(x)}</span>`).join('');
+    $('arPrompt').textContent = a.prompt();
+    const pct = Math.round(s.avg / max * 100);
+    $('arRing').style.background = `conic-gradient(#f5b400 ${pct * 3.6}deg, rgba(255,255,255,.18) 0)`;
+    $('arRing').innerHTML = `<span>${pct}%<small>of points</small></span>`;
+    const scores = done.map((r) => arScore(a, r));
+    $('arAvgN').innerHTML = `<b>${s.avg.toFixed(1)} <small>/ ${max}</small></b><p>average score</p><p>Range ${done.length ? Math.min(...scores) + '–' + Math.max(...scores) : '—'}</p>`;
+    $('arTraitMini').innerHTML = a.traits.map(([n, m], i) => { const av = done.length ? done.reduce((t, r) => t + r.scores[i], 0) / done.length : 0; return `<div class="ar-tm" title="${esc(n)}">${esc(n.length > 18 ? n.slice(0, 17) + '…' : n)}<b>${a.scr ? Math.round(av * 100) + '%' : av.toFixed(1) + ' / ' + m}</b><i><em style="width:${av / m * 100}%"></em></i></div>`; }).join('');
+    const miss = a.rows.length - done.length;
+    $('arSub').innerHTML = `<div class="ar-big">${done.length}<small> / ${a.rows.length}</small></div><div class="ar-bar"><em style="width:${done.length / a.rows.length * 100}%"></em></div><div class="ar-cap"><span>${Math.round(done.length / a.rows.length * 100)}% turned in</span><span>${a.rows.length} students</span></div>
+      <div class="ar-li"><span>Turned in</span><b>${done.length}</b></div><div class="ar-li"><span>Not turned in<small>${miss ? (a.open ? 'Still open' : 'Past due') : 'Everyone turned it in'}</small></span><b>${miss}</b></div>`;
+    const counts = Array.from({ length: max + 1 }, (_, v) => scores.filter((x) => x === v).length), top = Math.max(...counts, 1);
+    $('arDist').innerHTML = `<div class="ar-hist">${counts.map((c, v) => `<span>${c || ''}<i style="height:${c / top * 80}px;background:${col(v / max * 100)}"></i>${v}</span>`).join('')}</div><p class="ar-hist-cap">${counts[max]} of ${done.length} earned the full ${max} points</p>`;
+    $('arFb').innerHTML = [['Feedback sent', s.fb, '#1f6fbf'], ['Out for revision', s.out, '#9a5b00'], ['Revisions returned', s.back, '#6a2fc0']].map(([l, n, c]) => `<div class="ar-li"><span>${l}</span><b style="color:${c}">${n}</b></div>`).join('');
+    const lens = done.map((r) => arLen(a, r)).sort((x, y) => x - y), med = lens[Math.floor(lens.length / 2)] || 0;
+    const buckets = [0, 0, 0, 0, 0]; lens.forEach((l) => { const r = l / (med || 1); buckets[r < 0.5 ? 0 : r < 0.8 ? 1 : r <= 1.2 ? 2 : r <= 1.5 ? 3 : 4]++; });
+    const bt = Math.max(...buckets, 1), short = buckets[0];
+    $('arLenH').textContent = a.unit === 'words' ? 'Essay length' : 'Answer length';
+    $('arLen').innerHTML = `<div class="ar-big">${med}<small> median ${a.unit}</small></div><p class="ar-hist-cap" style="margin:2px 0 0">Average ${lens.length ? Math.round(lens.reduce((t, x) => t + x, 0) / lens.length) : 0} · range ${lens.length ? lens[0] + '–' + lens[lens.length - 1] : '—'}</p>
+      <div class="ar-hist" style="height:70px">${buckets.map((c, i) => `<span>${c || ''}<i style="height:${c / bt * 44}px;background:${i === 2 ? '#0d4257' : '#bcd6e2'}"></i></span>`).join('')}</div><div class="ar-cap"><span>Shorter</span><span>Typical</span><span>Longer</span></div>
+      <p class="ar-hist-cap">${short ? `${short} far below the class median` : 'No responses far below the class median'}</p>`;
+    // Core Writing Elements
+    $('arElements').innerHTML = a.traits.map(([n, m], i) => { const L = { met: 0, part: 0, not: 0 }; done.forEach((r) => L[lvl(r.scores[i], m)]++); const tot = done.length || 1;
+      return `<div class="ar-el"><div class="ar-el-h"><span>${esc(n)}</span><b>${done.length ? Math.round(L.met / tot * 100) : 0}% met</b></div><div class="ar-stack">${done.length ? ['met', 'part', 'not'].filter((k) => L[k]).map((k) => `<span class="${k}" style="width:${L[k] / tot * 100}%">${L[k]}</span>`).join('') : '<span style="width:100%;color:var(--muted)">No results yet</span>'}</div></div>`; }).join('');
+    // What to do next (teacher-facing insights)
+    if (done.length < 4) {
+      $('arNext').innerHTML = `<div class="ar-wait"><img src="luna.png" alt=""><b>Luna needs a few more responses</b><p>Insights and common patterns appear once at least <b>4 students</b> complete the assignment. ${done.length} of ${a.rows.length} so far.</p></div>`;
+    } else {
+      const per = a.traits.map(([n, m], i) => ({ n, i, m, p: done.reduce((t, r) => t + r.scores[i], 0) / (done.length * m) })).sort((x, y) => x.p - y.p);
+      const weak = per[0], strong = per[per.length - 1], who = done.filter((r) => r.scores[weak.i] < weak.m * 0.5 || r.scores[weak.i] === 0).map((r) => r.name);
+      const shortKids = done.filter((r) => arLen(a, r) < med * 0.5).map((r) => r.name);
+      const chips = (arr) => `<div class="t2-who">${arr.map((n) => `<span title="${esc(n)}">${ini(n)}</span>`).join('')}</div>`;
+      $('arNext').innerHTML = `<div class="ar-ins">
+        <div class="ar-in need"><span class="ic">!</span><div><b>Reteach: ${esc(weak.n)}</b><p>The class earned ${Math.round(weak.p * 100)}% of the points here, the lowest of any element.${who.length ? ' These students scored lowest:' : ''}</p>${who.length ? chips(who) : ''}</div></div>
+        ${shortKids.length ? `<div class="ar-in info"><span class="ic">≡</span><div><b>Check the short responses</b><p>${shortKids.length === 1 ? 'This response is' : 'These responses are'} less than half the class median. Read ${shortKids.length === 1 ? 'it' : 'them'} before confirming the score.</p>${chips(shortKids)}</div></div>` : ''}
+        <div class="ar-in good"><span class="ic">✓</span><div><b>Strength: ${esc(strong.n)}</b><p>${Math.round(strong.p * 100)}% of points earned. Point this out when you hand back feedback.</p></div></div></div>`;
+    }
+    // Question set
+    $('arQsCard').hidden = !a.qn;
+    if (a.qn) {
+      const qd = done.filter((r) => r.q), qp = Array.from({ length: a.qn }, (_, i) => qd.length ? Math.round(qd.filter((r) => r.q[i]).length / qd.length * 100) : 0), avgq = Math.round(qp.reduce((t, x) => t + x, 0) / a.qn), lo = qp.indexOf(Math.min(...qp));
+      $('arQs').innerHTML = `<div class="ar-qs" style="--qn:${a.qn}"><div><b>Reading Comprehension</b><small>${a.qn} questions · ${qd.length} of ${a.rows.length} completed</small></div>
+        <div><b style="color:${col(avgq)};font-size:20px">${avgq}%</b> <small style="display:inline">class avg</small></div>
+        ${qp.map((p, i) => `<div class="ar-q${p < 50 ? ' low' : ''}">Q${i + 1}<i><em style="width:${p}%"></em></i><b>${p}%</b></div>`).join('')}
+        <div class="ar-tough">◎ Toughest: <b>Q${lo + 1}</b> · ${qp[lo]}% correct</div></div>`;
+    }
+    $('arTabN1').textContent = a.rows.length; $('arTabN2').textContent = done.length;
+    renderPanel();
+  }
+  function renderPanel() {
+    const a = cur, max = arMax(a);
+    document.querySelectorAll('.ar-tabs [data-artab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.artab === tab)));
+    document.querySelector('.ar-hero [data-artab]').classList.toggle('ar-hbtn-on', tab === 'all');
+    const rows = a.rows.filter((r) => !q || r.name.toLowerCase().includes(q));
+    $('arSearchN').textContent = `${rows.length} students`;
+    $('arBulk').hidden = !sel.size; $('arBulkN').textContent = `${sel.size} selected`;
+    const av = (n) => { const [bg, fg] = avc(n); return `<span class="tp-av" style="background:${bg};color:${fg}" aria-hidden="true">${ini(n)}</span>`; };
+    if (tab === 'students') {
+      $('arPanel').innerHTML = `<div class="ar-tbl"><table><thead><tr><th scope="col"><input type="checkbox" id="arAll" aria-label="Select all"></th><th scope="col">Student</th>${a.traits.length <= 2 ? a.traits.map(([n, m]) => `<th scope="col">${esc(n)} (${m})</th>`).join('') : '<th scope="col">RACE</th>'}<th scope="col">Overall</th><th scope="col">${a.unit === 'words' ? 'Words' : 'Characters'}</th>${a.qn ? '<th scope="col">Reading comp.</th>' : ''}<th scope="col">Status</th><th scope="col"><span hidden>Review</span></th></tr></thead><tbody>
+        ${rows.map((r) => { const i = a.rows.indexOf(r), sc = arScore(a, r);
+          const traitCells = !r.scores ? (a.traits.length <= 2 ? a.traits.map(() => '<td>—</td>').join('') : '<td>—</td>') : a.traits.length <= 2 ? a.traits.map(([n, m], j) => `<td><span class="ar-tr"><i><em style="width:${r.scores[j] / m * 100}%;background:${col(r.scores[j] / m * 100)}"></em></i><b>${r.scores[j]}/${m}</b></span></td>`).join('')
+            : `<td><span style="display:flex;gap:4px">${r.scores.map((v, j) => `<span class="ar-cell ${v ? 'met' : 'not'}" style="min-width:30px;height:28px" title="${esc(a.traits[j][0])}">${'RACE'[j]}</span>`).join('')}</span></td>`;
+          return `<tr><td><input type="checkbox" data-sel="${i}" ${sel.has(i) ? 'checked' : ''} ${r.scores ? '' : 'disabled'} aria-label="Select ${esc(r.name)}"></td>
+            <td><span class="ar-who">${av(r.name)}<span><b>${esc(r.name)}</b><small>${r.sub ? 'Submitted ' + r.sub : a.open ? 'Not turned in yet' : 'Past due'}</small></span></span></td>${traitCells}
+            <td>${sc == null ? '—' : `<span class="ar-ov" style="border-color:${col(sc / max * 100)}">${sc}</span>`}</td><td class="num">${r.scores ? arLen(a, r) : '—'}</td>
+            ${a.qn ? `<td>${r.q ? `<span class="ar-rc${r.q.filter(Boolean).length < a.qn / 2 ? ' low' : ''}">${r.q.filter(Boolean).length}/${a.qn}</span>` : '—'}</td>` : ''}
+            <td><span class="ar-st st-${r.status}">${STL[r.status]}</span></td><td style="text-align:right">${r.scores ? `<button class="t-btn" type="button" data-review="${i}">Review</button>` : `<button class="t-btn" type="button" data-ttoast="Sends ${esc(r.name)} a reminder in the student app.">Remind</button>`}</td></tr>`; }).join('')}</tbody></table></div>`;
+      const all = $('arAll'); if (all) { const ok = rows.filter((r) => r.scores).map((r) => a.rows.indexOf(r)); all.checked = ok.length && ok.every((i) => sel.has(i)); all.onchange = () => { ok.forEach((i) => (all.checked ? sel.add(i) : sel.delete(i))); renderPanel(); }; }
+    } else if (tab === 'heat') {
+      $('arPanel').innerHTML = `<div class="ar-heat"><table><thead><tr><th scope="col">Student</th>${a.traits.map(([n]) => `<th scope="col">${esc(n)}</th>`).join('')}<th scope="col">Overall</th></tr></thead><tbody>
+        ${rows.map((r) => `<tr><td><span class="ar-who">${av(r.name)}<b>${esc(r.name)}</b></span></td>${a.traits.map(([n, m], j) => `<td>${r.scores ? `<span class="ar-cell ${lvl(r.scores[j], m)}">${a.scr ? (r.scores[j] ? 'Yes' : 'No') : r.scores[j] + '/' + m}</span>` : '<span class="ar-cell none">—</span>'}</td>`).join('')}<td>${r.scores ? `<b>${arScore(a, r)}/${max}</b>` : '—'}</td></tr>`).join('')}</tbody></table></div>
+        <div class="ar-legend" style="padding:0 16px 14px"><span><i class="met"></i>Met</span><span><i class="part"></i>Partially met</span><span><i class="not"></i>Not yet</span></div>`;
+    } else {
+      $('arPanel').innerHTML = `<div class="ar-resp">${rows.filter((r) => r.scores).map((r) => `<article><h3>${av(r.name)}${esc(r.name)} <span class="ar-st st-${r.status}">${STL[r.status]}</span><span style="margin-left:auto;font-size:13px;color:var(--muted)">${arScore(a, r)}/${max} · ${arLen(a, r)} ${a.unit}</span></h3>${arText(a, r).split('\n').map((p) => `<p>${esc(p)}</p>`).join('')}<p style="margin-top:8px"><button class="t-btn" type="button" data-review="${a.rows.indexOf(r)}">Review</button></p></article>`).join('') || '<div class="t-empty">No responses yet.</div>'}</div>`;
+    }
+  }
+  // Review drawer
+  function openDr(i) {
+    const a = cur, r = a.rows[i], max = arMax(a); drIdx = i;
+    const [bg, fg] = avc(r.name); $('ardAv').textContent = ini(r.name); $('ardAv').style.background = bg; $('ardAv').style.color = fg;
+    $('ardName').textContent = r.name;
+    $('ardSub').textContent = `${arScore(a, r)} / ${max} points · ${arLen(a, r)} ${a.unit} · ${a.clsName}`;
+    const scored = a.rows.map((x, j) => (x.scores ? j : -1)).filter((j) => j >= 0), pos = scored.indexOf(i);
+    $('ardPrev').disabled = pos <= 0; $('ardNext').disabled = pos >= scored.length - 1;
+    const att = r.att === 2 ? `<div class="ar-att"><span data-n="1"><b>Attempt 1</b>First try</span><span data-n="2" class="cur"><b>Attempt 2</b>After revision · used for scoring</span></div>` : '';
+    $('ardBody').innerHTML = `
+      <section class="ar-box"><div class="ar-pr"><b>Prompt.</b> ${esc(a.prompt())}</div>${att}
+        <h3 style="margin-top:14px">${a.scr ? 'Student answer' : 'Student essay'} <small>${r.att === 2 ? 'Attempt 2 · used for scoring' : 'Attempt 1'}</small></h3>
+        <div class="ar-essay">${arText(a, r).split('\n').map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+        <div class="ar-wc">${arLen(a, r)} ${a.unit} · ${arText(a, r).split('\n').length} paragraph${arText(a, r).split('\n').length > 1 ? 's' : ''}</div></section>
+      ${a.qn && r.q ? `<section class="ar-box"><h3>Question set <small>Before the essay · same passage</small></h3><div class="ar-qchips"><b style="font-size:14px;margin-right:6px">Reading Comprehension</b>${r.q.map((v, j) => `<span class="${v ? 'ok' : 'no'}">Q${j + 1}</span>`).join('')}<span class="ok">${r.q.filter(Boolean).length}/${a.qn}</span></div></section>` : ''}
+      <section class="ar-box"><h3>${a.scr ? 'RACE checks' : 'Rubric scores'} <small>Pick a score to change it</small></h3>
+        ${a.traits.map(([n, m], j) => `<div class="ar-score"><div><b>${esc(n)}</b><small>0–${m} ${m === 1 ? 'point' : 'points'}</small></div><div class="ar-pick" role="group" aria-label="${esc(n)} score">${Array.from({ length: m + 1 }, (_, v) => `<button type="button" data-pick="${j}" data-v="${v}" aria-pressed="${r.scores[j] === v}">${v}</button>`).join('')}</div></div>`).join('')}
+        <div class="ar-total">Overall score <b id="ardTotal">${arScore(a, r)} / ${max}</b></div></section>
+      <section class="ar-box"><h3>Element feedback <small>Written by the scorer</small></h3>${a.traits.map(([n, m, fb], j) => `<div class="ar-ef"><b>${esc(n)} · ${r.scores[j]}/${m}</b><p>${esc(fb[Math.min(r.scores[j], fb.length - 1)])}</p></div>`).join('')}</section>
+      <section class="ar-box"><h3>Your feedback <small>Students see this with their score</small></h3>
+        ${r.sent ? `<div class="ar-sent">Sent: ${r.sent.glow ? '<b>Glow</b> ' + esc(r.sent.glow) + ' ' : ''}${r.sent.grow ? '<b>Grow</b> ' + esc(r.sent.grow) : ''}</div>` : ''}
+        <div class="ar-gg" style="margin-top:${r.sent ? 10 : 0}px"><label class="glow">Glow: what went well<textarea id="ardGlow" placeholder="You used a strong quote from paragraph 3."></textarea></label><label class="grow">Grow: one thing to work on<textarea id="ardGrow" placeholder="Explain how your evidence supports your claim."></textarea></label></div></section>`;
+    hint(); $('arDrawer').hidden = false; document.body.style.overflow = 'hidden'; $('ardClose').focus();
+  }
+  const hint = () => { const has = ($('ardGlow') && ($('ardGlow').value.trim() || $('ardGrow').value.trim())); $('ardHint').textContent = has ? 'Ready to send.' : 'Add a Glow or a Grow message to send.'; $('ardSend').disabled = !has; };
+  const closeDr = () => { $('arDrawer').hidden = true; document.body.style.overflow = ''; render(); };
+  $('ardBody').addEventListener('input', hint);
+  $('ardBody').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pick]'); if (!b) return;
+    const a = cur, r = a.rows[drIdx]; r.scores[+b.dataset.pick] = +b.dataset.v;
+    b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $('ardTotal').textContent = `${arScore(a, r)} / ${arMax(a)}`; $('ardSub').textContent = `${arScore(a, r)} / ${arMax(a)} points · ${arLen(a, r)} ${a.unit} · ${a.clsName}`;
+    toast('Score changed. (Prototype: nothing was saved.)');
+  });
+  $('ardSend').addEventListener('click', () => { const r = cur.rows[drIdx]; r.sent = { glow: $('ardGlow').value.trim(), grow: $('ardGrow').value.trim() }; if (r.status === 'scored') r.status = 'feedback'; toast(`Feedback sent to ${r.name}. (Prototype: nothing was sent.)`); openDr(drIdx); });
+  $('ardBackRev').addEventListener('click', () => { const r = cur.rows[drIdx]; r.status = 'revising'; toast(`${r.name} can revise and turn it in again. (Prototype: nothing was sent.)`); openDr(drIdx); });
+  const step = (d) => { const s = cur.rows.map((x, j) => (x.scores ? j : -1)).filter((j) => j >= 0), p = s.indexOf(drIdx) + d; if (s[p] != null) openDr(s[p]); };
+  $('ardPrev').addEventListener('click', () => step(-1)); $('ardNext').addEventListener('click', () => step(1));
+  $('ardClose').addEventListener('click', closeDr); $('ardBack').addEventListener('click', closeDr);
+  $('arDrawer').addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDr(); });
+  // Page controls
+  document.querySelectorAll('#tpResults [data-artab]').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.artab; renderPanel(); }));
+  $('arSearch').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); renderPanel(); });
+  $('arPanel').addEventListener('click', (e) => { const b = e.target.closest('[data-review]'); if (b) openDr(+b.dataset.review); });
+  $('arPanel').addEventListener('change', (e) => { const c = e.target.closest('[data-sel]'); if (!c) return; c.checked ? sel.add(+c.dataset.sel) : sel.delete(+c.dataset.sel); renderPanel(); });
+  $('arBulkClear').addEventListener('click', () => { sel.clear(); renderPanel(); });
+  $('arBulkBack').addEventListener('click', () => { sel.forEach((i) => { cur.rows[i].status = 'revising'; }); toast(`${sel.size} students can revise and turn it in again. (Prototype: nothing was sent.)`); sel.clear(); render(); });
+  const doc = (title, html) => { $('arDocT').textContent = title; $('arDocB').innerHTML = html; $('arDoc').showModal(); };
+  $('arDocClose').addEventListener('click', () => $('arDoc').close());
+  $('arPassage').addEventListener('click', () => { const p = cur.passage && cur.passage(); if (!p) { toast('This sample assignment has no passage text in the prototype.'); return; } doc('Passage', p.map((x) => `<h3>${esc(x.title)}</h3>${x.paragraphs.map((t, i) => `<p><b style="color:var(--cyan)">${i + 1}</b> ${t}</p>`).join('')}`).join('')); });
+  $('arRubric').addEventListener('click', () => { const a = cur; doc(`Rubric · ${a.rubric}`, `<table><thead><tr><th>Element</th><th>Points</th><th>What full points look like</th></tr></thead><tbody>${a.traits.map(([n, m, fb]) => `<tr><td><b>${esc(n)}</b></td><td>0–${m}</td><td>${esc(fb[fb.length - 1])}</td></tr>`).join('')}</tbody></table>`); });
+  window.renderTpResults = (id) => { const a = AR[id] || AR.sounds; if (cur !== a) { cur = a; tab = 'students'; q = ''; sel.clear(); $('arSearch').value = ''; } render(); };
+})();
+
 // ================= Teacher home v2 (Dec 3): built around what the teacher should do; sample data only =================
 (() => {
   const T_STUDENTS = [['A Hayes','p1'],['E Benton','p1'],['E Montagne','p1'],['H Scott','p1'],['H Scott2','p1'],['K Scott','p1'],['K McKnight','p1'],['L Houser','p3'],['M Wood','p3'],['R Gardner','p3'],['S Caffey','p3'],['V Hinton','p3']].map(([name, cls]) => ({ name, cls, coins: 0 }));
   const COL = { scr: '#0a7ea4', ecr: '#7a3bd0', qw: '#2f5fbf' };
   // Recent assignments (newest first). SCR = RACE strategy checks; ECR = Texas ECR rubric (Development & Organization 0–3, Conventions 0–2).
-  const RES = [
-    { cls: 'p1', k: 'scr', title: 'The Amazing Journey of a Monarch Butterfly', meta: 'SCR · Period 1 · due Dec 4', open: true, done: 3, of: 7, avg: 1.3, max: 2,
-      traits: [['Restate', 100], ['Answer', 86], ['Cite evidence', 29], ['Explain', 43]], fb: 1, out: 1, back: 0, check: 1 },
-    { cls: 'p1', k: 'ecr', title: 'The Sounds of a Busy Day', meta: 'ECR · Argumentative · Period 1 · closed Dec 2', open: false, done: 7, of: 7, avg: 2.9, max: 5,
-      traits: [['Development & Organization', 53], ['Conventions', 65]], fb: 4, out: 2, back: 1, check: 2 },
-    { cls: 'p3', k: 'scr', title: 'The Amazing Power of Magnets', meta: 'SCR · Period 3 · due Dec 5', open: true, done: 2, of: 5, avg: 1.5, max: 2,
-      traits: [['Restate', 100], ['Answer', 100], ['Cite evidence', 50], ['Explain', 50]], fb: 0, out: 0, back: 0, check: 0 },
-    { cls: 'p3', k: 'ecr', title: 'The Brave Little Lantern', meta: 'ECR · Narrative · Period 3 · closed Nov 25', open: false, done: 5, of: 5, avg: 3.6, max: 5,
-      traits: [['Development & Organization', 73], ['Conventions', 70]], fb: 5, out: 1, back: 1, check: 0 }
-  ];
+  // Recent assignments, newest first. Numbers come from the Assignment Results data, so both pages agree.
+  const resList = () => [AR.monarch, AR.sounds, AR.magnets, AR.lantern].map(arSummary);
   const GAPS = {
     all: [
       { lvl: 'need', pct: 33, skill: 'Cite evidence from the text', where: 'SCR · RACE', text: 'Only <b>1 in 3</b> short answers quote or point to the passage. Students answer the question but don\'t prove it.', who: ['A Hayes', 'E Benton', 'K McKnight', 'H Scott2', 'M Wood'], tip: 'Model a sentence frame like <b>"The passage says…"</b> or <b>"In paragraph 3,…"</b>, then have students find one quote together.' },
@@ -4423,12 +4862,12 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
       { lvl: 'good', pct: 81, skill: 'Restate and answer the question', where: 'SCR · RACE', text: 'A strength: <b>most answers</b> restate the question and answer it directly.', who: [], tip: '' }
     ],
     p1: [
-      { lvl: 'need', pct: 29, skill: 'Cite evidence from the text', where: 'SCR · RACE', text: 'Only <b>2 of 7</b> Monarch answers point to the passage.', who: ['A Hayes', 'E Benton', 'K McKnight', 'H Scott2'], tip: 'Model a sentence frame like <b>"The passage says…"</b>, then find one quote together.' },
-      { lvl: 'watch', pct: 53, skill: 'Development & Organization of Ideas', where: 'ECR', text: 'Average <b>1.6 of 3</b> on The Sounds of a Busy Day.', who: ['A Hayes', 'E Montagne'], tip: 'A short small-group lesson on <b>explaining evidence</b>.' }
+      { lvl: 'need', pct: 33, skill: 'Cite evidence from the text', where: 'SCR · RACE', text: 'Only <b>1 of 3</b> Monarch answers so far points to the passage. 4 students haven\'t turned it in yet.', who: ['A Hayes', 'E Benton', 'K McKnight', 'H Scott2'], tip: 'Model a sentence frame like <b>"The passage says…"</b>, then find one quote together.' },
+      { lvl: 'watch', pct: 57, skill: 'Development & Organization of Ideas', where: 'ECR', text: 'Average <b>1.7 of 3</b> on The Sounds of a Busy Day.', who: ['A Hayes', 'E Montagne'], tip: 'A short small-group lesson on <b>explaining evidence</b>.' }
     ],
     p3: [
       { lvl: 'watch', pct: 50, skill: 'Cite evidence and explain', where: 'SCR · RACE', text: 'Half of the Magnets answers so far include evidence. Only 2 of 5 have turned it in, so check back.', who: ['M Wood'], tip: '' },
-      { lvl: 'good', pct: 73, skill: 'Development & Organization of Ideas', where: 'ECR', text: 'Up from <b>58%</b> on the last essay.', who: [], tip: '' }
+      { lvl: 'good', pct: 67, skill: 'Development & Organization of Ideas', where: 'ECR', text: 'Average <b>2.0 of 3</b> on The Brave Little Lantern.', who: [], tip: '' }
     ]
   };
   const TOTALS = { all: '19.0k words · 293 prompts this school year', p1: '11.2k words · 171 prompts this school year', p3: '7.8k words · 122 prompts this school year' };
@@ -4439,10 +4878,12 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
   const barColor = (p) => (p >= 70 ? '#2f9e63' : p >= 50 ? '#e0a100' : '#c2412f');
 
   function renderTodo() {
-    const r = RES.filter(inCls);
+    const r = resList().filter(inCls);
     const check = r.reduce((t, x) => t + x.check, 0), back = r.reduce((t, x) => t + x.back, 0);
     const dueSoon = r.filter((x) => x.open), missing = dueSoon.reduce((t, x) => t + (x.of - x.done), 0);
     const ready = r.filter((x) => !x.open);
+    const pick = (f) => { const x = r.filter(f).sort((p, q) => (q.check + q.back) - (p.check + p.back))[0]; return x ? x.id : ''; };
+    const goto = { 'c-check': pick((x) => x.check), 'c-rev': pick((x) => x.back), 'c-due': pick((x) => x.open && x.done < x.of), 'c-ready': pick((x) => !x.open) };
     const cards = [
       ['c-check', check, 'Check', `${check === 1 ? 'response needs' : 'responses need'} your eyes`, 'Scored 0, or much shorter than the class. Confirm the score or add a comment.', 'Review', 'Opens the responses to check, one after another.'],
       ['c-rev', back, 'Revisions', `${back === 1 ? 'revision came' : 'revisions came'} back`, 'Students you sent back for revision have turned in new work.', 'Review revisions', 'Opens the returned revisions.'],
@@ -4452,10 +4893,10 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
     $('t2Todo').innerHTML = cards.map(([c, n, tag, line, sub, cta, msg]) => `<article class="t2-do ${c}${n ? '' : ' done'}">
       <div class="t2-do-top"><span class="n">${n}</span><span class="tag">${tag}</span></div>
       <p>${n ? esc(line) : 'All caught up'}<small>${n ? esc(sub) : 'Nothing here right now.'}</small></p>
-      ${n ? `<button class="t-btn" type="button" data-ttoast="${esc(msg)}">${esc(cta)} →</button>` : ''}</article>`).join('');
+      ${n ? `<button class="t-btn" type="button" data-results="${goto[c]}">${esc(cta)} →</button>` : ''}</article>`).join('');
   }
   function renderResults() {
-    const r = RES.filter(inCls);
+    const r = resList().filter(inCls);
     $('t2Results').innerHTML = r.map((x) => {
       const pct = Math.round(x.avg / x.max * 100), low = Math.min(...x.traits.map((t) => t[1]));
       return `<article class="t2-res">
@@ -4463,7 +4904,7 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
         <div class="t2-res-mid"><div class="t2-ring" style="--p:${pct};--rc:${barColor(pct)}"><span>${x.avg.toFixed(1)}<small>of ${x.max}</small></span></div>
           <div class="t2-traits">${x.traits.map(([name, p]) => `<div class="t2-trait${p === low && p < 60 ? ' low' : ''}"><span>${esc(name)}</span><b>${p}%</b><i><em style="width:${p}%;background:${barColor(p)}"></em></i></div>`).join('')}</div></div>
         <div class="t2-res-foot"><span><b>${x.done}/${x.of}</b> turned in</span><span class="t2-pill"><i style="background:#0a7ea4"></i><b>${x.fb}</b> feedback sent</span><span class="t2-pill"><i style="background:#c47a00"></i><b>${x.out}</b> out for revision</span>${x.back ? `<span class="t2-pill"><i style="background:#7a3bd0"></i><b>${x.back}</b> returned</span>` : ''}
-          <button class="t-btn t-primary" type="button" data-ttoast="Opens Assignment Results for ${esc(x.title)}.">Open results</button></div>
+          <button class="t-btn t-primary" type="button" data-results="${x.id}">Open results</button></div>
       </article>`;
     }).join('') || '<div class="t-empty">No recent assignments for this class.</div>';
   }
@@ -4561,7 +5002,7 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
     $('tDate').textContent = new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
     $('t2Totals').textContent = TOTALS[tCls];
     renderTodo(); renderResults(); renderQw(); renderNook(); renderGaps(); renderRewards();
-    const r = RES.filter(inCls);
+    const r = resList().filter(inCls);
     $('t2DoCount').textContent = document.querySelectorAll('#t2Todo .t2-do:not(.done)').length;   // jobs waiting, not students
     $('t2ResCount').textContent = r.length; $('t2GapCount').textContent = GAPS[tCls].length;
   }
@@ -4598,21 +5039,26 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
   // ---- Prototype switch: Student / Teacher ----
   let lastStudentHash = '#home';
   // Teacher pages built so far. Others in the menu say they're not built yet.
-  const TPAGES = { home: 'tpHome', students: 'tpStudents' };
+  const TPAGES = { home: 'tpHome', students: 'tpStudents', results: 'tpResults' };
   const TPARENT = { students: 'tSubClass' };
+  const TNAV = { results: 'assignments' };   // which menu item lights up
   window.showTeacher = (navigate = true, pg) => {
     pg = pg || (location.hash.startsWith('#teacher-') ? location.hash.slice(9) : 'home');
-    if (!TPAGES[pg]) pg = 'home';
+    let base = pg.split('-')[0]; const arg = pg.slice(base.length + 1);
+    if (!TPAGES[base]) { pg = base = 'home'; }
     hidePop(); closeFeedback();
-    if (pg === 'home') renderTeacher(); else if (pg === 'students') renderTpStudents();
-    Object.entries(TPAGES).forEach(([k, id]) => { $(id).hidden = k !== pg; });
-    document.querySelectorAll('#teacherView [data-tpage]').forEach((b) => { if (b.dataset.tpage === pg) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    if (TPARENT[pg]) { $(TPARENT[pg]).hidden = false; document.querySelector(`[data-tsub="${TPARENT[pg]}"]`).setAttribute('aria-expanded', 'true'); }
+    if (base === 'home') renderTeacher(); else if (base === 'students') renderTpStudents(); else if (base === 'results') renderTpResults(arg);
+    Object.entries(TPAGES).forEach(([k, id]) => { $(id).hidden = k !== base; });
+    const navKey = TNAV[base] || base;
+    document.querySelectorAll('#teacherView [data-tpage]').forEach((b) => { if (b.dataset.tpage === navKey) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    if (TPARENT[base]) { $(TPARENT[base]).hidden = false; document.querySelector(`[data-tsub="${TPARENT[base]}"]`).setAttribute('aria-expanded', 'true'); }
     setPageView('teacher'); $('teacherView').classList.remove('t-open');
-    document.title = pg === 'students' ? 'LoneStar CR · Manage students' : 'LoneStar CR · Teacher Home';
+    document.title = base === 'students' ? 'LoneStar CR · Manage students' : base === 'results' ? 'LoneStar CR · Assignment Results' : 'LoneStar CR · Teacher Home';
+    window.scrollTo(0, 0);
     const h = pg === 'home' ? '#teacher' : '#teacher-' + pg;
     if (navigate && location.hash !== h) history.pushState(null, '', h);
   };
+  $('teacherView').addEventListener('click', (e) => { const b = e.target.closest('[data-results]'); if (b && b.dataset.results) showTeacher(true, 'results-' + b.dataset.results); });
   document.querySelectorAll('#teacherView [data-tpage]').forEach((b) => b.addEventListener('click', () => {
     if (TPAGES[b.dataset.tpage]) showTeacher(true, b.dataset.tpage); else tToast(`${b.textContent.trim()} isn't built in the prototype yet.`);
   }));
