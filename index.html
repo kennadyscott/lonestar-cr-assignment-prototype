@@ -1292,7 +1292,7 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
 .t2-pill i { width: 8px; height: 8px; border-radius: 50%; }
 
 /* What your class needs */
-.t2-two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 22px; align-items: start; }
+.t2-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .t2-gaps { display: grid; gap: 12px; }
 .t2-gap { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 14px; padding: 16px 18px; border-radius: 14px; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow); }
 .t2-gap .pct { width: 54px; height: 54px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; }
@@ -1312,6 +1312,36 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
 @media (max-width: 1180px) { .t2-todo { grid-template-columns: repeat(2, minmax(0, 1fr)); } .t2-two { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) { .t2-results { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .t2 { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 96px; gap: 18px; } .t2-todo { grid-template-columns: minmax(0, 1fr); } .t2-res-mid { grid-template-columns: minmax(0, 1fr); } }
+/* ClassCade band at the top of the teacher home (Dec 3): rewards tied to what students did */
+.t2-cc { border-radius: 16px; background: linear-gradient(115deg, #1f3aa8 0%, #2d55d6 70%, #3b6cf0 100%); color: #fff; box-shadow: var(--shadow); padding: 16px 18px; display: grid; gap: 14px; min-width: 0; }
+.t2-cc-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.t2-cc-top .t-cc-word { font-size: 24px; }
+.t2-cc-top h2 { margin: 0; font-size: 15px; font-weight: 800; color: #dfe7ff; }
+.t2-cc-top .t2-grow { flex: 1; }
+.t2-cc .t-btn { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); color: #fff; }
+.t2-cc .t-btn:hover { background: rgba(255,255,255,.24); border-color: #fff; }
+.t2-cc .t-btn.t2-gold { background: #ffd23f; border-color: #ffd23f; color: #1f3aa8; }
+.t2-cc .t-btn.t2-gold:hover { background: #ffe07a; }
+.t2-cc .t-btn:disabled { opacity: .6; cursor: default; }
+.t2-sugg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .t2-sugg { grid-template-columns: minmax(0, 1fr); } }
+.t2-sg { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); min-width: 0; }
+.t2-sg .t2-sg-ic { flex: none; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,210,63,.2); color: #ffd23f; display: grid; place-items: center; font-size: 16px; }
+.t2-sg div { flex: 1; min-width: 0; }
+.t2-sg b { display: block; font-size: 13.5px; line-height: 1.3; }
+.t2-sg small { display: block; color: #c9d6ff; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t2-sg.done { opacity: .7; }
+.t2-roster { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; }
+.t2-kid { flex: none; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 4px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.t2-kid:hover { background: rgba(255,255,255,.18); border-color: #ffd23f; }
+.t2-kid .av { width: 32px; height: 32px; border-radius: 50%; background: #ffd23f; color: #1f3aa8; display: grid; place-items: center; font-size: 11px; font-weight: 800; }
+.t2-kid .c { display: inline-flex; align-items: center; gap: 4px; color: #ffe07a; font-variant-numeric: tabular-nums; }
+.t2-kid .c i { width: 10px; height: 10px; border-radius: 50%; background: #ffd23f; box-shadow: inset 0 0 0 2px #d89c00; }
+.t2-kid.t-bump { animation: tKid .5s ease; }
+@keyframes tKid { 40% { background: rgba(255,210,63,.45); } }
+.t2-cc-hint { margin: -6px 0 0; font-size: 12px; color: #c9d6ff; }
+.t2-gaps { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); align-items: start; }
+@media (max-width: 600px) { .t2-gaps { grid-template-columns: minmax(0, 1fr); } }
 /* Prototype switch: Student / Teacher, on every screen */
 .role-switch { position: fixed; z-index: 80; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #fff8e6; border: 1px solid rgba(245,180,0,.55); box-shadow: 0 6px 20px rgba(13,66,87,.18); font-family: "Manrope", system-ui, sans-serif; }
 .role-switch > span { padding: 0 6px 0 10px; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #8a6a1c; text-transform: uppercase; }
@@ -1451,6 +1481,16 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
         <button class="t-btn t-primary" type="button" data-ttoast="New assignment opens CR Studio in the live site."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>New assignment</button>
       </div>
 
+      <section class="t2-cc" aria-labelledby="t2CcHead">
+        <div class="t2-cc-top">
+          <span class="t-cc-word">ClassCade</span><h2 id="t2CcHead">Quick Rewards</h2><span class="t2-grow"></span>
+          <button class="t-btn" type="button" id="tRewardAll">+1 to everyone</button>
+        </div>
+        <div class="t2-sugg" id="t2Sugg" aria-label="Suggested rewards"></div>
+        <div class="t2-roster" id="t2Roster" aria-label="Give one coin to a student"></div>
+        <p class="t2-cc-hint">Tap a student to give one coin.</p>
+      </section>
+
       <section aria-labelledby="t2DoHead">
         <div class="t2-h"><div><h2 id="t2DoHead">Needs you now</h2><p>Quick jobs. Each one opens the right place.</p></div></div>
         <div class="t2-todo" id="t2Todo"></div>
@@ -1466,13 +1506,6 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
           <div class="t2-h"><div><h2 id="t2GapHead">What your class needs</h2><p>Skills from the last 3 weeks of scored writing, weakest first.</p></div><button class="t2-link" type="button" data-ttoast="Crystal Reports opens the full skill breakdown.">Crystal Reports →</button></div>
           <div class="t2-gaps" id="t2Gaps"></div>
         </section>
-        <aside class="t-card t-rewards" aria-labelledby="tRwHead">
-          <div class="t-cc">
-            <div><div class="t-cc-word">ClassCade</div><h2 id="tRwHead">Quick Rewards</h2></div>
-          </div>
-          <div class="t-rw-tools"><span id="tRwCount"></span><button class="t-btn" type="button" id="tRewardAll">+1 to everyone</button></div>
-          <ul class="t-rw-list" id="tRwList"></ul>
-        </aside>
       </div>
 
       <div class="t2-foot"><button class="t2-link" type="button" data-ttoast="The Quick Start video plays here in the live site.">▶ Getting started video (2:21)</button><button class="t2-link" type="button" data-ttoast="Send feedback opens a short form.">Send us feedback</button><span id="t2Totals"></span></div>
@@ -4020,10 +4053,20 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
       ${g.who.length ? `<div class="t2-who" aria-label="Students who need this">${g.who.map((n) => `<span title="${esc(n)}">${ini(n)}</span>`).join('')}<button class="t2-link" type="button" data-ttoast="Opens these students' responses side by side.">See their writing →</button></div>` : ''}
       ${g.tip ? `<div class="t2-tip"><b>Try:</b> ${g.tip}</div>` : ''}</div></article>`).join('');
   }
+  // Suggested rewards come from what students did (turned in early, returned a revision, earned a badge, improved a skill).
+  const SUGG = [
+    { id: 'early', cls: 'p1', ic: '⏱', title: 'Turned in Monarch early', who: ['H Scott', 'K Scott', 'E Montagne'] },
+    { id: 'rev', cls: 'all', ic: '↺', title: 'Returned their revision', who: ['E Benton', 'L Houser'] },
+    { id: 'badge', cls: 'p3', ic: '★', title: 'Earned a Luna badge this week', who: ['M Wood', 'S Caffey'] },
+    { id: 'grow', cls: 'p3', ic: '↗', title: 'Improved on Development & Organization', who: ['L Houser', 'R Gardner'] }
+  ];
+  const given = new Set();
+  const give = (names) => names.forEach((n) => { const s = T_STUDENTS.find((x) => x.name === n); if (s) s.coins++; });
   function renderRewards() {
     const list = T_STUDENTS.filter(inCls);
-    $('tRwList').innerHTML = list.map((s) => `<li class="t-rw" data-name="${esc(s.name)}"><span class="t-ccav" aria-hidden="true">${ini(s.name)}</span><div><b>${esc(s.name)}</b><small>Gifted Coins: ${s.coins}</small></div><button class="t-give" type="button" aria-label="Give ${esc(s.name)} one coin"><i></i>+1</button></li>`).join('');
-    $('tRwCount').textContent = `${list.length} students`;
+    const sugg = SUGG.map((g) => ({ ...g, who: g.who.filter((n) => inCls(T_STUDENTS.find((x) => x.name === n))) })).filter((g) => g.who.length);
+    $('t2Sugg').innerHTML = sugg.map((g) => { const done = given.has(g.id); return `<div class="t2-sg${done ? ' done' : ''}"><span class="t2-sg-ic" aria-hidden="true">${g.ic}</span><div><b>${esc(g.title)}</b><small>${esc(g.who.join(', '))}</small></div><button class="t-btn t2-gold" type="button" data-sugg="${g.id}" ${done ? 'disabled' : ''}>${done ? 'Rewarded ✓' : `Reward ${g.who.length}`}</button></div>`; }).join('');
+    $('t2Roster').innerHTML = list.map((s) => `<button class="t2-kid" type="button" data-name="${esc(s.name)}" aria-label="Give ${esc(s.name)} one coin, has ${s.coins}"><span class="av" aria-hidden="true">${ini(s.name)}</span>${esc(s.name)}<span class="c"><i></i>${s.coins}</span></button>`).join('');
   }
   function renderTeacher() {
     const h = new Date().getHours();
@@ -4033,11 +4076,16 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
     renderTodo(); renderResults(); renderGaps(); renderRewards();
   }
   $('tClass').addEventListener('change', (e) => { tCls = e.target.value; renderTeacher(); });
-  $('tRwList').addEventListener('click', (e) => {
-    const b = e.target.closest('.t-give'); if (!b) return;
-    const li = b.closest('.t-rw'), s = T_STUDENTS.find((x) => x.name === li.dataset.name); s.coins++;
-    li.querySelector('small').textContent = `Gifted Coins: ${s.coins}`;
-    li.classList.remove('t-bump'); void li.offsetWidth; li.classList.add('t-bump');
+  $('t2Roster').addEventListener('click', (e) => {
+    const b = e.target.closest('.t2-kid'); if (!b) return;
+    const s = T_STUDENTS.find((x) => x.name === b.dataset.name); s.coins++;
+    b.querySelector('.c').innerHTML = `<i></i>${s.coins}`; b.setAttribute('aria-label', `Give ${s.name} one coin, has ${s.coins}`);
+    b.classList.remove('t-bump'); void b.offsetWidth; b.classList.add('t-bump');
+  });
+  $('t2Sugg').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sugg]'); if (!b) return;
+    const g = SUGG.find((x) => x.id === b.dataset.sugg), who = g.who.filter((n) => inCls(T_STUDENTS.find((x) => x.name === n)));
+    give(who); given.add(g.id); renderRewards(); tToast(`Gave 1 coin to ${who.join(', ')}.`);
   });
   $('tRewardAll').addEventListener('click', () => { const l = T_STUDENTS.filter(inCls); l.forEach((s) => s.coins++); renderRewards(); tToast(`Gave 1 coin to ${l.length} students.`); });
   document.querySelectorAll('[data-tsub]').forEach((b) => b.addEventListener('click', () => {
