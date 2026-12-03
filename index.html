@@ -1344,9 +1344,38 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
 @keyframes tKid { 40% { background: rgba(255,210,63,.45); } }
 .t2-cc-hint { margin: 0; font-size: 12px; color: #c9d6ff; }
 #t2RosterWrap[hidden] { display: none; }
-@media (max-width: 600px) { .t2-sugg .tx { white-space: normal; } .t2-cc-acts { width: 100%; } .t2-cc-acts .t-btn { flex: 1; justify-content: center; } }
+@media (max-width: 600px) { .t2-sugg { flex-wrap: wrap; padding: 8px 10px; } .t2-sugg .tx { white-space: normal; flex: 1 1 calc(100% - 30px); } .t2-sugg .nav { margin-left: auto; } .t2-cc-acts { width: 100%; } .t2-cc-acts .t-btn { flex: 1; justify-content: center; } }
 .t2-gaps { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); align-items: start; }
 @media (max-width: 600px) { .t2-gaps { grid-template-columns: minmax(0, 1fr); } }
+/* Teacher home, Manage-students style (Dec 3): page header with icon + one action; quiet white cards with count chips; color only for meaning */
+.t2-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.t2-head-ic { width: 56px; height: 56px; flex: none; border-radius: 14px; background: var(--cyan-softer); border: 1px solid var(--border); color: var(--navy); display: grid; place-items: center; box-shadow: var(--shadow); }
+.t2-head-ic svg { width: 28px; height: 28px; }
+.t2-head-tx { flex: 1; min-width: 240px; }
+.t2-head-tx h1 { margin: 0; font-size: 28px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; line-height: 1.2; text-wrap: balance; }
+.t2-head-tx p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
+.t2-head-acts { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.t-btn.t2-big { height: 44px; padding: 0 18px; font-size: 14px; border-radius: 10px; box-shadow: 0 4px 12px rgba(13,66,87,.2); }
+.t2-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); min-width: 0; }
+.t2-card-h { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.t2-card-ic { width: 22px; height: 22px; flex: none; color: var(--navy-2); }
+.t2-card-tt { flex: 1; min-width: 0; }
+.t2-card-tt h2 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; color: var(--navy); }
+.t2-card-tt p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.t2-chip { display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding: 0 7px; border-radius: 7px; background: #eef2f5; color: #4b5d68; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.t2-card .t2-todo { padding: 0; gap: 0; }
+.t2-card .t2-do { border: 0; border-radius: 0; box-shadow: none; border-right: 1px solid var(--border); padding: 16px 20px; }
+.t2-card .t2-do:last-child { border-right: 0; }
+.t2-card .t2-do .n { color: var(--c); }
+.t2-card .t2-do.done .n { color: #2f9e63; }
+.t2-card .t2-do-top .tag { background: none; padding: 0; color: var(--muted); letter-spacing: .08em; }
+.t2-card .t2-results { padding: 16px 20px 20px; }
+.t2-card .t2-res { box-shadow: none; border-radius: 12px; }
+.t2-card .t2-gaps { display: block; padding: 0; }
+.t2-card .t2-gap { border: 0; border-radius: 0; box-shadow: none; border-bottom: 1px solid #edf2f5; padding: 16px 20px; }
+.t2-card .t2-gap:last-child { border-bottom: 0; }
+@media (max-width: 1180px) { .t2-card .t2-do:nth-child(2) { border-right: 0; } .t2-card .t2-do:nth-child(-n+2) { border-bottom: 1px solid var(--border); } }
+@media (max-width: 600px) { .t2-card .t2-do { border-right: 0; border-bottom: 1px solid var(--border); } .t2-card .t2-do:last-child { border-bottom: 0; } .t2-head-tx h1 { font-size: 23px; } .t2-head-ic { width: 46px; height: 46px; } .t2-card-h, .t2-card .t2-results, .t2-card .t2-do, .t2-card .t2-gap { padding-left: 16px; padding-right: 16px; } }
 /* Prototype switch: Student / Teacher, on every screen */
 .role-switch { position: fixed; z-index: 80; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #fff8e6; border: 1px solid rgba(245,180,0,.55); box-shadow: 0 6px 20px rgba(13,66,87,.18); font-family: "Manrope", system-ui, sans-serif; }
 .role-switch > span { padding: 0 6px 0 10px; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #8a6a1c; text-transform: uppercase; }
@@ -1465,7 +1494,7 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
   <div class="t-main">
     <header class="t-top">
       <button class="t-round" id="tMenu" type="button" aria-label="Collapse menu" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
-      <div class="t-hello"><b id="tHello">Good morning, Kennady</b><span id="tDate"></span></div>
+      
       <div class="t-grow"></div>
       <button class="t-round" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4Z" stroke-linejoin="round"/><path d="M10 21h4" stroke-linecap="round"/></svg><span class="t-dot"></span></button>
       <div class="t-me">
@@ -1479,12 +1508,15 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
 
     <div class="t2">
       <div class="t2-proto"><b>Prototype</b>Teacher home, version 2: built around what to do next. Names, scores and assignments are sample data.</div>
-      <div class="t2-bar">
-        <h1 id="t2Sub">Here's what needs you, and what your students' writing is telling you.</h1>
-        <label for="tClass" hidden>Class</label>
-        <select class="t2-select" id="tClass"><option value="all">All classes</option><option value="p1">3rd Grade ELA · Period 1</option><option value="p3">4th Grade ELA · Period 3</option></select>
-        <button class="t-btn t-primary" type="button" data-ttoast="New assignment opens CR Studio in the live site."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>New assignment</button>
-      </div>
+      <header class="t2-head">
+        <span class="t2-head-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" stroke-linejoin="round"/></svg></span>
+        <div class="t2-head-tx"><h1 id="tHello">Good afternoon, Kennady</h1><p><span id="tDate"></span> · What needs you, and what your class needs next.</p></div>
+        <div class="t2-head-acts">
+          <label for="tClass" hidden>Class</label>
+          <select class="t2-select" id="tClass"><option value="all">All classes</option><option value="p1">3rd Grade ELA · Period 1</option><option value="p3">4th Grade ELA · Period 3</option></select>
+          <button class="t-btn t-primary t2-big" type="button" data-ttoast="New assignment opens CR Studio in the live site."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>New assignment</button>
+        </div>
+      </header>
 
       <section class="t2-cc" aria-labelledby="t2CcHead">
         <div class="t2-cc-top">
@@ -1501,19 +1533,19 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
         </div>
       </section>
 
-      <section aria-labelledby="t2DoHead">
-        <div class="t2-h"><div><h2 id="t2DoHead">Needs you now</h2><p>Quick jobs. Each one opens the right place.</p></div></div>
+      <section class="t2-card" aria-labelledby="t2DoHead">
+        <div class="t2-card-h"><svg class="t2-card-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M9 11l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg><div class="t2-card-tt"><h2 id="t2DoHead">Needs you now <span class="t2-chip" id="t2DoCount"></span></h2><p>Quick jobs. Each one opens the right place.</p></div></div>
         <div class="t2-todo" id="t2Todo"></div>
       </section>
 
-      <section aria-labelledby="t2ResHead">
-        <div class="t2-h"><div><h2 id="t2ResHead">Recent assignment results</h2><p>The last few assignments, newest first. Open one to score, comment or send it back for revision.</p></div><button class="t2-link" type="button" data-ttoast="All assignments opens My Assignments.">All assignments →</button></div>
+      <section class="t2-card" aria-labelledby="t2ResHead">
+        <div class="t2-card-h"><svg class="t2-card-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 11h6M9 15h4" stroke-linecap="round"/></svg><div class="t2-card-tt"><h2 id="t2ResHead">Recent assignment results <span class="t2-chip" id="t2ResCount"></span></h2><p>Newest first. Open one to score, comment or send it back for revision.</p></div><button class="t2-link" type="button" data-ttoast="All assignments opens My Assignments.">All assignments →</button></div>
         <div class="t2-results" id="t2Results"></div>
       </section>
 
       <div class="t2-two">
-        <section aria-labelledby="t2GapHead">
-          <div class="t2-h"><div><h2 id="t2GapHead">What your class needs</h2><p>Skills from the last 3 weeks of scored writing, weakest first.</p></div><button class="t2-link" type="button" data-ttoast="Crystal Reports opens the full skill breakdown.">Crystal Reports →</button></div>
+        <section class="t2-card" aria-labelledby="t2GapHead">
+          <div class="t2-card-h"><svg class="t2-card-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 18 9 12l4 3 7-8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h5v5" stroke-linecap="round"/></svg><div class="t2-card-tt"><h2 id="t2GapHead">What your class needs <span class="t2-chip" id="t2GapCount"></span></h2><p>Skills from the last 3 weeks of scored writing, weakest first.</p></div><button class="t2-link" type="button" data-ttoast="Crystal Reports opens the full skill breakdown.">Crystal Reports →</button></div>
           <div class="t2-gaps" id="t2Gaps"></div>
         </section>
       </div>
@@ -4088,6 +4120,9 @@ else { setPageView('assignment'); syncTaskControls('assignment'); }
     $('tDate').textContent = new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
     $('t2Totals').textContent = TOTALS[tCls];
     renderTodo(); renderResults(); renderGaps(); renderRewards();
+    const r = RES.filter(inCls);
+    $('t2DoCount').textContent = document.querySelectorAll('#t2Todo .t2-do:not(.done)').length;   // jobs waiting, not students
+    $('t2ResCount').textContent = r.length; $('t2GapCount').textContent = GAPS[tCls].length;
   }
   $('tClass').addEventListener('change', (e) => { tCls = e.target.value; renderTeacher(); });
   $('t2Roster').addEventListener('click', (e) => {
