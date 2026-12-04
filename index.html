@@ -1739,6 +1739,69 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 .t2-demo-tx h2 { margin: 0; font-size: 15px; font-weight: 800; color: var(--navy); }
 .t2-demo-tx p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
 @media (max-width: 900px) { .t-gc span, .t-gc { font-size: 0; gap: 0; padding: 0; width: 42px; justify-content: center; } .t-gc svg { width: 20px; height: 20px; } .t-acct { min-width: 0; } .t-acct-who, .t-acct-school span { display: none; } .t-acct-school { justify-content: center; } }
+/* ---- Teacher: My Assignments (Dec 4 redesign: one list, status tabs, filters, labeled actions) ---- */
+.ma-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ma-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: #e8eff3; flex-wrap: wrap; }
+.ma-tabs button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 9px; background: none; color: var(--navy); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+.ma-tabs button[aria-selected="true"] { background: #fff; box-shadow: 0 1px 3px rgba(13,66,87,.12); }
+.ma-scope { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.ma-scope .tp-in { height: 40px; width: auto; }
+.ma-filters { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+.ma-types { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.ma-types button { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--navy); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.ma-types button i { width: 9px; height: 9px; border-radius: 50%; }
+.ma-types button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.ma-sel { height: 40px; width: auto; }
+.ma-need { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--text); cursor: pointer; }
+.ma-need input { width: 18px; height: 18px; accent-color: #1786c8; }
+.ma-head, .ma-row { display: grid; grid-template-columns: minmax(240px, 2.2fr) minmax(130px, 1fr) minmax(150px, 1.1fr) minmax(110px, .8fr) minmax(150px, 1.1fr) auto; gap: 16px; align-items: center; }
+.ma-head { padding: 10px 20px; background: #fafcfd; border-bottom: 1px solid var(--border); font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ma-row { padding: 14px 20px; border-bottom: 1px solid #edf2f5; }
+.ma-row:last-child { border-bottom: 0; }
+.ma-row:hover { background: #fafcfd; }
+.ma-t { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ma-t .t2-kind { width: 40px; height: 40px; font-size: 11.5px; }
+.ma-t b { display: block; font-size: 15px; color: var(--navy); line-height: 1.3; }
+.ma-t small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.ma-t .ma-dist { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 6px; background: #f1e8fd; color: #6a2fc0; font-size: 11px; font-weight: 800; vertical-align: 1px; }
+.ma-due b { display: block; font-size: 14px; color: var(--text); font-variant-numeric: tabular-nums; }
+.ma-pill { display: inline-block; margin-top: 3px; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+.mp-today { background: #fff1d6; color: #8a5600; } .mp-soon { background: #e1f4fb; color: #0a6a8a; } .mp-up { background: #eef2f5; color: #4b5d68; } .mp-closed { background: #eef2f5; color: #4b5d68; } .mp-late { background: #fdecea; color: #a8352a; }
+.ma-in .ar-bar { margin: 0 0 4px; height: 8px; }
+.ma-in small { font-size: 12.5px; color: var(--muted); }
+.ma-in small b { color: var(--text); font-variant-numeric: tabular-nums; }
+.ma-in .t2-link { font-size: 12.5px; }
+.ma-avg { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+.ma-avg .t2-ring { width: 46px; height: 46px; }
+.ma-avg .t2-ring::before { inset: 5px; }
+.ma-avg .t2-ring span { font-size: 12.5px; }
+.ma-needs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ma-needs .chip { padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 0; cursor: pointer; font-family: inherit; }
+.ma-needs .c-check { background: #fdecea; color: #a8352a; } .ma-needs .c-rev { background: #f1e8fd; color: #6a2fc0; } .ma-needs .c-miss { background: #fff1d6; color: #8a5600; }
+.ma-needs .none { font-size: 12.5px; color: #2f9e63; font-weight: 700; }
+.ma-act { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+.ma-more { width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 9px; background: #fff; color: var(--navy); font-size: 18px; line-height: 1; cursor: pointer; }
+.ma-more:hover, .ma-more[aria-expanded="true"] { border-color: var(--navy); background: var(--cyan-softer); }
+.ma-menu { position: fixed; z-index: 75; min-width: 210px; padding: 6px; border: 1px solid var(--border); border-radius: 12px; background: #fff; box-shadow: 0 12px 32px rgba(9,43,63,.18); }
+.ma-menu[hidden] { display: none; }
+.ma-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 8px; background: none; color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.ma-menu button:hover, .ma-menu button:focus-visible { background: var(--cyan-softer); outline: none; }
+.ma-menu button svg { width: 17px; height: 17px; color: var(--muted); flex: none; }
+.ma-menu .danger { color: #a8352a; } .ma-menu .danger svg { color: #a8352a; }
+.ma-menu hr { margin: 4px 0; border: 0; border-top: 1px solid var(--border); }
+.ma-empty { padding: 40px 20px; text-align: center; color: var(--muted); }
+.ma-empty b { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+.ma-dlg { width: min(520px, calc(100% - 24px)); }
+.ma-dlg .tp-dlg-body { display: grid; gap: 14px; padding-bottom: 18px; }
+.ma-dlg footer { margin-top: 0; }
+.ma-dlg .tp-row2 { padding: 0; border: 0; gap: 14px; }
+@media (max-width: 1100px) {
+  .ma-head { display: none; }
+  .ma-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 18px; }
+  .ma-t { grid-column: 1 / -1; }
+  .ma-act { grid-column: 1 / -1; justify-content: flex-start; }
+}
+@media (max-width: 600px) { .ma-row { grid-template-columns: minmax(0, 1fr); } .ma-filters { padding: 12px 14px; } .ma-row { padding: 14px; } }
 /* Prototype switch: Student / Teacher, on every screen */
 .role-switch { position: fixed; z-index: 80; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #fff8e6; border: 1px solid rgba(245,180,0,.55); box-shadow: 0 6px 20px rgba(13,66,87,.18); font-family: "Manrope", system-ui, sans-serif; }
 .role-switch > span { padding: 0 6px 0 10px; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #8a6a1c; text-transform: uppercase; }
@@ -1910,7 +1973,7 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
       </section>
 
       <section class="t2-card" aria-labelledby="t2ResHead">
-        <div class="t2-card-h"><svg class="t2-card-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 11h6M9 15h4" stroke-linecap="round"/></svg><div class="t2-card-tt"><h2 id="t2ResHead">Recent assignment results <span class="t2-chip" id="t2ResCount"></span></h2><p>Newest first. Open one to score, comment or send it back for revision.</p></div><button class="t2-link" type="button" data-ttoast="All assignments opens My Assignments.">All assignments →</button></div>
+        <div class="t2-card-h"><svg class="t2-card-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 11h6M9 15h4" stroke-linecap="round"/></svg><div class="t2-card-tt"><h2 id="t2ResHead">Recent assignment results <span class="t2-chip" id="t2ResCount"></span></h2><p>Newest first. Open one to score, comment or send it back for revision.</p></div><button class="t2-link" type="button" data-tpage="assignments">All assignments →</button></div>
         <div class="t2-results" id="t2Results"></div>
       </section>
 
@@ -1971,8 +2034,38 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
       </section>
     </div>
 
+    <div class="tp" id="tpAssign" hidden>
+      <header class="t2-head">
+        <span class="t2-head-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3" stroke-linecap="round"/></svg></span>
+        <div class="t2-head-tx"><h1>My Assignments</h1><p>Everything you've assigned, with what needs you on each one.</p></div>
+        <div class="t2-head-acts"><button class="t-btn t-primary t2-big" type="button" data-ttoast="New assignment opens CR Studio in the live site."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>New assignment</button></div>
+      </header>
+
+      <div class="ma-bar">
+        <div class="ma-tabs" role="tablist" aria-label="Assignment status" id="maTabs"></div>
+        <label class="ma-scope"><span>Show</span><select class="tp-in" id="maScope"><option value="mine">Assigned by me</option><option value="school">My school</option><option value="district">District assignments</option></select></label>
+      </div>
+
+      <section class="t2-card">
+        <div class="ma-filters">
+          <label class="ar-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4" stroke-linecap="round"/></svg><input id="maSearch" type="search" placeholder="Search assignments…" aria-label="Search assignments"></label>
+          <div class="ma-types" role="group" aria-label="Type" id="maTypes"></div>
+          <select class="tp-in ma-sel" id="maClass" aria-label="Class"><option value="">All classes</option><option value="p1">3rd Grade ELA · Period 1</option><option value="p3">4th Grade ELA · Period 3</option></select>
+          <label class="ma-need"><input type="checkbox" id="maNeed"> Only what needs me</label>
+        </div>
+        <div class="ma-head" aria-hidden="true"><span>Assignment</span><span>Due</span><span>Turned in</span><span>Class average</span><span>Needs you</span><span></span></div>
+        <div id="maList" role="list"></div>
+      </section>
+    </div>
+
+    <div class="ma-menu" id="maMenu" hidden role="menu"></div>
+    <dialog class="tp-dlg ma-dlg" id="maDlg" aria-labelledby="maDlgT"><form id="maDlgF" novalidate>
+      <header><div class="tp-dlg-tt"><h2 id="maDlgT"></h2><p id="maDlgS"></p></div><button class="tp-x" type="button" id="maDlgX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg></button></header>
+      <div class="tp-dlg-body" id="maDlgB"></div>
+      <footer><button class="t-btn tp-soft" type="button" id="maDlgC">Cancel</button><button class="t-btn t-primary" type="submit" id="maDlgOk"></button></footer>
+    </form></dialog>
     <div class="tp" id="tpResults" hidden>
-      <div class="ar-crumb"><button class="t2-link" type="button" data-tpage="home">← Home</button><span>/</span><span>Assignment Results</span></div>
+      <div class="ar-crumb"><button class="t2-link" type="button" data-tpage="home">Home</button><span>/</span><button class="t2-link" type="button" data-tpage="assignments">My Assignments</button><span>/</span><span>Assignment Results</span></div>
       <section class="ar-hero" aria-labelledby="arTitle">
         <div class="ar-hero-tx">
           <h1 id="arTitle"></h1>
@@ -4882,6 +4975,113 @@ function arSummary(a) {
   window.renderTpResults = (id) => { const a = AR[id] || AR.sounds; if (cur !== a) { cur = a; tab = 'students'; q = ''; sel.clear(); $('arSearch').value = ''; } render(); };
 })();
 
+// ================= Teacher: My Assignments (Dec 4; sample data, nothing is saved) =================
+(() => {
+  const TODAY = '2026-12-04';
+  const CLS = { p1: '3rd Grade ELA · Period 1', p3: '4th Grade ELA · Period 3', both: 'Period 1 and Period 3' };
+  const COLK = { scr: '#0a7ea4', ecr: '#7a3bd0', qw: '#2f5fbf' };
+  const KN = { scr: 'SCR', ecr: 'ECR', qw: 'Quick Write' };
+  // Rows tied to Assignment Results (live numbers) plus extra sample rows to fill the list.
+  const LINK = [['monarch', '2026-12-01', '2026-12-04'], ['sounds', '2026-11-18', '2026-12-02'], ['magnets', '2026-12-02', '2026-12-05'], ['lantern', '2026-11-18', '2026-11-25']];
+  let extra = [
+    { id: 'rewards', k: 'ecr', title: 'Rewards and Consequences', sub: 'Argumentative', cls: 'p1', assigned: '2026-12-08', due: '2026-12-12', of: 7, done: 0, avg: null, max: 5 },
+    { id: 'fair', k: 'ecr', title: 'The Big Science Fair', sub: 'Narrative', cls: 'p3', assigned: '2026-12-09', due: '2026-12-16', of: 5, done: 0, avg: null, max: 5 },
+    { id: 'bench', k: 'ecr', title: 'Winter Benchmark: Writing', sub: 'Informational · assigned by the district', cls: 'both', assigned: '2026-12-14', due: '2026-12-18', of: 12, done: 0, avg: null, max: 5, scope: 'district' },
+    { id: 'qwgift', k: 'qw', title: 'A Gift I Would Give', sub: 'Quick Write · not scored', cls: 'both', assigned: '2026-12-02', due: '2026-12-02', of: 12, done: 11, avg: null },
+    { id: 'qwfriend', k: 'qw', title: 'What Makes a Good Friend', sub: 'Quick Write · not scored', cls: 'both', assigned: '2026-11-12', due: '2026-11-12', of: 12, done: 10, avg: null },
+    { id: 'bees', k: 'scr', title: 'How Bees Help Plants Grow', sub: 'Short constructed response', cls: 'p3', assigned: '2026-11-10', due: '2026-11-14', of: 5, done: 5, avg: 1.4, max: 2 },
+    { id: 'frog', k: 'ecr', title: 'The Life Cycle of a Frog', sub: 'Informational', cls: 'p1', assigned: '2026-11-03', due: '2026-11-10', of: 7, done: 7, avg: 3.4, max: 5, fbAll: true },
+    { id: 'kind', k: 'scr', title: 'A Kind Act', sub: 'Short constructed response · assigned by your school', cls: 'both', assigned: '2026-11-04', due: '2026-11-06', of: 12, done: 12, avg: 1.6, max: 2, scope: 'school' }
+  ];
+  const removed = new Set(), dueOver = {};
+  let tab = 'open', type = '', cls = '', q = '', need = false, scope = 'mine', menuFor = null;
+  const fmt = (iso) => new Date(iso + 'T12:00').toLocaleDateString([], { month: 'short', day: 'numeric' });
+  const days = (iso) => Math.round((new Date(iso + 'T12:00') - new Date(TODAY + 'T12:00')) / 864e5);
+  function rows() {
+    const linked = LINK.map(([id, a, d]) => { const s = arSummary(AR[id]); return { id, k: s.k, title: s.title, sub: AR[id].type.replace(' Prompt', '').replace('Short Constructed Response · RACE', 'Short constructed response'), cls: s.cls, assigned: a, due: dueOver[id] || d, of: s.of, done: s.done, avg: s.done ? s.avg : null, max: s.max, check: s.check, back: s.back, linked: true }; });
+    return [...linked, ...extra.map((x) => ({ check: 0, back: 0, ...x, due: dueOver[x.id] || x.due }))].filter((r) => !removed.has(r.id))
+      .map((r) => ({ ...r, state: days(r.assigned) > 0 ? 'upcoming' : days(r.due) >= 0 ? 'open' : 'closed' }));
+  }
+  const inScope = (r) => (scope === 'district' ? r.scope === 'district' : scope === 'school' ? r.scope !== 'district' : !r.scope);
+  const matches = (r) => inScope(r) && (!type || r.k === type) && (!cls || r.cls === cls || r.cls === 'both') && (!q || r.title.toLowerCase().includes(q)) && (!need || r.check || r.back || (r.state === 'open' && r.done < r.of));
+  function render() {
+    const all = rows(), base = all.filter(matches);
+    const counts = { open: base.filter((r) => r.state === 'open').length, upcoming: base.filter((r) => r.state === 'upcoming').length, closed: base.filter((r) => r.state === 'closed').length, all: base.length };
+    $('maTabs').innerHTML = [['open', 'Open'], ['upcoming', 'Upcoming'], ['closed', 'Closed'], ['all', 'All']].map(([k, l]) => `<button type="button" role="tab" data-matab="${k}" aria-selected="${tab === k}">${l} <span class="t2-chip">${counts[k]}</span></button>`).join('');
+    $('maTypes').innerHTML = [['', 'All types'], ['ecr', 'ECR'], ['scr', 'SCR'], ['qw', 'Quick Write']].map(([k, l]) => `<button type="button" data-matype="${k}" aria-pressed="${type === k}">${k ? `<i style="background:${COLK[k]}"></i>` : ''}${l}</button>`).join('');
+    const list = base.filter((r) => tab === 'all' || r.state === tab).sort((a, b) => { const R = { open: 0, upcoming: 1, closed: 2 }; return R[a.state] - R[b.state] || (a.state === 'closed' ? b.due.localeCompare(a.due) : a.due.localeCompare(b.due)); });   // open soonest, then upcoming, then most recently closed
+    $('maList').innerHTML = list.map((r) => {
+      const d = days(r.due), miss = r.of - r.done;
+      const pill = r.state === 'upcoming' ? `<span class="ma-pill mp-up">Starts ${fmt(r.assigned)}</span>` : r.state === 'closed' ? `<span class="ma-pill mp-closed">Closed</span>` : d === 0 ? '<span class="ma-pill mp-today">Due today</span>' : d === 1 ? '<span class="ma-pill mp-soon">Due tomorrow</span>' : `<span class="ma-pill mp-soon">Due in ${d} days</span>`;
+      const pct = r.avg == null ? 0 : Math.round(r.avg / r.max * 100), col = pct >= 70 ? '#2f9e63' : pct >= 50 ? '#e0a100' : '#d4534a';
+      const avg = r.k === 'qw' ? '<span>Not scored</span>' : r.avg == null ? `<span>${r.state === 'upcoming' ? 'Not started' : 'No responses yet'}</span>` : `<div class="t2-ring" style="--p:${pct};--rc:${col}"><span>${r.avg.toFixed(1)}</span></div><span>of ${r.max}</span>`;
+      const needs = [r.check ? `<button class="chip c-check" type="button" data-open="${r.id}">${r.check} to check</button>` : '', r.back ? `<button class="chip c-rev" type="button" data-open="${r.id}">${r.back} revision${r.back > 1 ? 's' : ''} back</button>` : '', r.state === 'open' && miss ? `<button class="chip c-miss" type="button" data-open="${r.id}">${miss} not turned in</button>` : ''].join('');
+      const primary = r.state === 'upcoming' ? `<button class="t-btn" type="button" data-maact="edit" data-id="${r.id}">Edit</button>` : r.done ? `<button class="t-btn t-primary" type="button" data-open="${r.id}">${r.k === 'qw' ? 'Read responses' : 'Open results'}</button>` : `<button class="t-btn" type="button" data-maact="remind" data-id="${r.id}">Remind students</button>`;
+      return `<div class="ma-row" role="listitem">
+        <div class="ma-t"><span class="t2-kind" style="background:${COLK[r.k]}">${r.k === 'qw' ? 'QW' : r.k.toUpperCase()}</span><div><b>${esc(r.title)}${r.scope === 'district' ? '<span class="ma-dist">District</span>' : r.scope === 'school' ? '<span class="ma-dist">School</span>' : ''}</b><small>${esc([r.k === 'ecr' ? 'ECR · ' + r.sub : r.k === 'scr' ? 'SCR' + (r.sub.includes('·') ? ' · ' + r.sub.split('· ')[1] : '') : 'Quick Write · not scored', CLS[r.cls]].join(' · '))}</small></div></div>
+        <div class="ma-due"><b>${r.state === 'upcoming' ? 'Due ' + fmt(r.due) : fmt(r.due)}</b>${pill}</div>
+        <div class="ma-in"><div class="ar-bar"><em style="width:${r.of ? r.done / r.of * 100 : 0}%"></em></div><small><b>${r.done}</b> of <b>${r.of}</b> turned in</small></div>
+        <div class="ma-avg">${avg}</div>
+        <div class="ma-needs">${needs || (r.state === 'upcoming' ? '<span style="font-size:12.5px;color:var(--muted)">Not open yet</span>' : '<span class="none">✓ All caught up</span>')}</div>
+        <div class="ma-act">${primary}<button class="ma-more" type="button" data-more="${r.id}" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for ${esc(r.title)}">⋯</button></div></div>`;
+    }).join('') || `<div class="ma-empty"><b>Nothing here.</b>${tab === 'open' ? 'No open assignments match these filters.' : 'Try another tab, or clear the filters.'}</div>`;
+  }
+  const icons = { edit: '<path d="M4 20h4L19 9l-4-4L4 16Z" stroke-linejoin="round"/>', due: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16" stroke-linecap="round"/>', dup: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>', rank: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3" stroke-linecap="round"/>', remind: '<path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4Z" stroke-linejoin="round"/><path d="M10 21h4" stroke-linecap="round"/>', del: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" stroke-linejoin="round"/>' };
+  const ico = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">${icons[k]}</svg>`;
+  function openMenu(btn) {
+    const r = rows().find((x) => x.id === btn.dataset.more); menuFor = r;
+    document.querySelectorAll('.ma-more[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false')); btn.setAttribute('aria-expanded', 'true');
+    const items = [['edit', 'Edit assignment'], ['due', 'Change due date'], ['dup', 'Duplicate'], r.k !== 'qw' && r.done ? ['rank', 'Game rankings'] : null, r.state === 'open' && r.done < r.of ? ['remind', 'Remind students'] : null].filter(Boolean);
+    $('maMenu').innerHTML = items.map(([k, l]) => `<button type="button" role="menuitem" data-maact="${k}" data-id="${r.id}">${ico(k)}${l}</button>`).join('') + (r.scope === 'district' ? '' : `<hr><button type="button" role="menuitem" class="danger" data-maact="del" data-id="${r.id}">${ico('del')}Delete…</button>`);
+    const b = btn.getBoundingClientRect(); $('maMenu').hidden = false;
+    const m = $('maMenu').getBoundingClientRect();
+    $('maMenu').style.top = Math.min(innerHeight - m.height - 8, b.bottom + 6) + 'px'; $('maMenu').style.left = Math.max(8, b.right - m.width) + 'px';
+    $('maMenu').querySelector('button').focus();
+  }
+  const closeMenu = () => { $('maMenu').hidden = true; document.querySelectorAll('.ma-more[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false')); };
+  let dlgAction = null;
+  function dlg(title, sub, body, ok, fn, danger) {
+    $('maDlgT').textContent = title; $('maDlgS').textContent = sub; $('maDlgB').innerHTML = body; $('maDlgOk').textContent = ok;
+    $('maDlgOk').style.background = danger ? '#a8352a' : ''; $('maDlgOk').style.borderColor = danger ? '#a8352a' : '';
+    dlgAction = fn; $('maDlg').showModal();
+  }
+  function act(k, id) {
+    closeMenu(); const r = rows().find((x) => x.id === id); if (!r) return;
+    if (k === 'edit') return tToastT(`Edit opens "${r.title}" in CR Studio in the live site.`);
+    if (k === 'remind') return tToastT(`Reminder sent to ${r.of - r.done} students. (Prototype: nothing was sent.)`);
+    if (k === 'rank') return tToastT('Game rankings show ClassCade results for this assignment.');
+    if (k === 'due') return dlg('Change due date', `${r.title} · ${CLS[r.cls]}`, `<div class="tp-row2"><div class="tp-field"><label>Assigned</label><input class="tp-in" type="date" value="${r.assigned}" disabled></div><div class="tp-field"><label for="maDue">Due</label><input class="tp-in" type="date" id="maDue" value="${r.due}" min="${r.assigned}"></div></div><p class="tp-err" id="maErr" role="alert"></p>`, 'Save due date', () => {
+      const v = $('maDue').value; if (!v || v < r.assigned) { $('maErr').textContent = 'Pick a due date on or after the assigned date.'; return false; }
+      dueOver[r.id] = v; tToastT(`Due date changed to ${fmt(v)}. (Prototype: nothing was saved.)`); return true; });
+    if (k === 'dup') return dlg('Duplicate assignment', 'Makes an upcoming copy you can edit before it opens.', `<div class="tp-field"><label for="maDupT">Title</label><input class="tp-in" id="maDupT" value="${esc(r.title)} (copy)"></div><div class="tp-row2"><div class="tp-field"><label for="maDupA">Opens</label><input class="tp-in" type="date" id="maDupA" value="2026-12-07"></div><div class="tp-field"><label for="maDupD">Due</label><input class="tp-in" type="date" id="maDupD" value="2026-12-11"></div></div><p class="tp-err" id="maErr" role="alert"></p>`, 'Duplicate', () => {
+      const t = $('maDupT').value.trim(), a = $('maDupA').value, d = $('maDupD').value;
+      if (!t || !a || !d) { $('maErr').textContent = 'Fill in the title and both dates.'; return false; } if (d < a) { $('maErr').textContent = 'The due date must be on or after the open date.'; return false; }
+      extra.push({ id: 'copy' + Date.now(), k: r.k, title: t, sub: r.sub, cls: r.cls, assigned: a, due: d, of: r.of, done: 0, avg: null, max: r.max }); tab = 'upcoming'; tToastT(`Added "${t}" to Upcoming.`); return true; });
+    if (k === 'del') return dlg(`Delete "${r.title}"?`, r.done ? `${r.done} students have turned it in. Their work and scores are deleted too.` : 'No one has turned it in yet.', `<p style="margin:0;font-size:14px">This can't be undone in the live site. (In this prototype, reloading the page brings it back.)</p>`, 'Delete assignment', () => { removed.add(r.id); tToastT(`Deleted "${r.title}".`); return true; }, true);
+  }
+  const tToastT = (m) => { const t = $('tToast'); t.textContent = m; t.classList.add('t-show'); clearTimeout(tToastT.t); tToastT.t = setTimeout(() => t.classList.remove('t-show'), 2600); };
+  $('maDlgF').addEventListener('submit', (e) => { e.preventDefault(); if (dlgAction && dlgAction() !== false) { $('maDlg').close(); render(); } });
+  $('maDlgX').addEventListener('click', () => $('maDlg').close()); $('maDlgC').addEventListener('click', () => $('maDlg').close());
+  $('tpAssign').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-matab]'); if (t) { tab = t.dataset.matab; render(); return; }
+    const ty = e.target.closest('[data-matype]'); if (ty) { type = ty.dataset.matype; render(); return; }
+    const o = e.target.closest('[data-open]'); if (o) { const id = o.dataset.open; if (AR[id]) showTeacher(true, 'results-' + id); else tToastT('This sample row has no results page. Try the four assignments from this week.'); return; }
+    const m = e.target.closest('[data-more]'); if (m) { if (m.getAttribute('aria-expanded') === 'true') closeMenu(); else openMenu(m); return; }
+    const a = e.target.closest('[data-maact]'); if (a) act(a.dataset.maact, a.dataset.id);
+  });
+  $('maMenu').addEventListener('click', (e) => { const a = e.target.closest('[data-maact]'); if (a) act(a.dataset.maact, a.dataset.id); });
+  $('maMenu').addEventListener('keydown', (e) => { const items = [...$('maMenu').querySelectorAll('button')], i = items.indexOf(document.activeElement);
+    if (e.key === 'Escape') { const b = document.querySelector('.ma-more[aria-expanded="true"]'); closeMenu(); if (b) b.focus(); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); } if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); } });
+  document.addEventListener('click', (e) => { if (!$('maMenu').hidden && !e.target.closest('#maMenu') && !e.target.closest('[data-more]')) closeMenu(); });
+  addEventListener('scroll', closeMenu, { passive: true });
+  $('maSearch').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); render(); });
+  $('maClass').addEventListener('change', (e) => { cls = e.target.value; render(); });
+  $('maScope').addEventListener('change', (e) => { scope = e.target.value; tab = 'all'; render(); });
+  $('maNeed').addEventListener('change', (e) => { need = e.target.checked; render(); });
+  window.renderTpAssign = render;
+})();
+
 // ================= Teacher home v2 (Dec 3): built around what the teacher should do; sample data only =================
 (() => {
   const T_STUDENTS = [['A Hayes','p1'],['E Benton','p1'],['E Montagne','p1'],['H Scott','p1'],['H Scott2','p1'],['K Scott','p1'],['K McKnight','p1'],['L Houser','p3'],['M Wood','p3'],['R Gardner','p3'],['S Caffey','p3'],['V Hinton','p3']].map(([name, cls]) => ({ name, cls, coins: 0 }));
@@ -5073,7 +5273,7 @@ function arSummary(a) {
   // ---- Prototype switch: Student / Teacher ----
   let lastStudentHash = '#home';
   // Teacher pages built so far. Others in the menu say they're not built yet.
-  const TPAGES = { home: 'tpHome', students: 'tpStudents', results: 'tpResults' };
+  const TPAGES = { home: 'tpHome', students: 'tpStudents', results: 'tpResults', assignments: 'tpAssign' };
   const TPARENT = { students: 'tSubClass' };
   const TNAV = { results: 'assignments' };   // which menu item lights up
   window.showTeacher = (navigate = true, pg) => {
@@ -5081,13 +5281,13 @@ function arSummary(a) {
     let base = pg.split('-')[0]; const arg = pg.slice(base.length + 1);
     if (!TPAGES[base]) { pg = base = 'home'; }
     hidePop(); closeFeedback();
-    if (base === 'home') renderTeacher(); else if (base === 'students') renderTpStudents(); else if (base === 'results') renderTpResults(arg);
+    if (base === 'home') renderTeacher(); else if (base === 'students') renderTpStudents(); else if (base === 'results') renderTpResults(arg); else if (base === 'assignments') renderTpAssign();
     Object.entries(TPAGES).forEach(([k, id]) => { $(id).hidden = k !== base; });
     const navKey = TNAV[base] || base;
     document.querySelectorAll('#teacherView [data-tpage]').forEach((b) => { if (b.dataset.tpage === navKey) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     if (TPARENT[base]) { $(TPARENT[base]).hidden = false; document.querySelector(`[data-tsub="${TPARENT[base]}"]`).setAttribute('aria-expanded', 'true'); }
     setPageView('teacher'); $('teacherView').classList.remove('t-open');
-    document.title = base === 'students' ? 'LoneStar CR · Manage students' : base === 'results' ? 'LoneStar CR · Assignment Results' : 'LoneStar CR · Teacher Home';
+    document.title = base === 'students' ? 'LoneStar CR · Manage students' : base === 'results' ? 'LoneStar CR · Assignment Results' : base === 'assignments' ? 'LoneStar CR · My Assignments' : 'LoneStar CR · Teacher Home';
     window.scrollTo(0, 0);
     const h = pg === 'home' ? '#teacher' : '#teacher-' + pg;
     if (navigate && location.hash !== h) history.pushState(null, '', h);
