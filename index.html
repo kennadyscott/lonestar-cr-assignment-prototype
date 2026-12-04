@@ -1979,7 +1979,7 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 .bw-radios input { width: 17px; height: 17px; margin: 0; accent-color: #1786c8; }
 .bw-lbl { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; display: block; }
 .bw-tbl { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-.bw-tr { display: grid; grid-template-columns: 54px minmax(0, 1fr) 110px 150px; gap: 10px; align-items: center; padding: 11px 14px; border-bottom: 1px solid #edf2f5; cursor: pointer; font-size: 14px; }
+.bw-tr { display: grid; grid-template-columns: 54px minmax(0, 1fr) 90px 170px; gap: 10px; align-items: center; padding: 11px 14px; border-bottom: 1px solid #edf2f5; cursor: pointer; font-size: 14px; }
 .bw-tr:last-child { border-bottom: 0; }
 .bw-tr:hover { background: #fafcfd; }
 .bw-tr:has(input:checked) { background: #eef8fc; }
@@ -1988,6 +1988,9 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 .bw-tr small { display: block; color: var(--muted); font-size: 12px; }
 .bw-th { cursor: default; background: #fafcfd; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .bw-th:hover { background: #fafcfd; }
+.bw-mm { display: inline-block; margin-left: 6px; padding: 2px 9px; border-radius: 999px; background: #f1e8fd; color: #6a2fc0; font-size: 11.5px; font-weight: 800; vertical-align: 2px; }
+#bwBack[hidden] { display: none; }
+.bw-n { text-align: center; font-size: 15px; font-weight: 800; color: var(--navy); }
 .bw-sub { font-size: 12.5px; color: var(--muted); }
 .bw-foot { display: flex; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--border); background: #fafcfd; border-radius: 0 0 14px 14px; }
 @media (max-width: 1180px) { .bw-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .bw-title, .bw-save { grid-column: 1 / -1; } .bw-save { justify-content: flex-start; } .bw-two { grid-template-columns: minmax(0, 1fr); } .bw-prev { position: static; max-height: none; } }
@@ -5674,8 +5677,8 @@ function arSummary(a) {
       return `${gradeSel()}
         ${radios('bwGenre', GENRES.map((x) => [x, x]), s.genre, 'Choose topic')}
         ${showSub ? radios('bwSub', [['', 'All'], ...SUBS.map((x) => [x, x])], s.sub, 'Choose sub-topic') : ''}
-        <div class="bw-tbl" role="radiogroup" aria-label="Passage sets"><div class="bw-tr bw-th"><span>Select</span><span>Title</span><span>Source</span><span>${showSub ? 'Sub-topic' : 'Grades'}</span></div>
-          ${list.length ? list.map((x) => `<label class="bw-tr"><input type="radio" name="bwSet" value="${x.id}" ${s.set === x.id ? 'checked' : ''}><span><b>${esc(x.title)}</b>${x.ps.length > 1 || x.ps[0][0] !== x.title ? `<small>${x.ps.map((p) => esc(p[0])).join(' · ')}</small>` : ''}</span><span><span class="ds-src">${x.src}</span></span><span class="bw-sub">${showSub ? esc(x.sub) : `Grades ${x.g[0]}–${x.g[1]}`}</span></label>`).join('')
+        <div class="bw-tbl" role="radiogroup" aria-label="Passage sets"><div class="bw-tr bw-th"><span>Select</span><span>Title</span><span style="text-align:center">Passages</span><span>${showSub ? 'Sub-topic' : 'Grades'}</span></div>
+          ${list.length ? list.map((x) => `<label class="bw-tr"><input type="radio" name="bwSet" value="${x.id}" ${s.set === x.id ? 'checked' : ''}><span><b>${esc(x.title)}</b>${x.src === 'Multimodal' ? ' <span class="bw-mm">Multimodal</span>' : ''}${x.ps.length > 1 || x.ps[0][0] !== x.title ? `<small>${x.ps.map((p) => esc(p[0])).join(' · ')}</small>` : ''}</span><span class="bw-n">${x.ps.length}</span><span class="bw-sub">${showSub ? esc(x.sub) : `Grades ${x.g[0]}–${x.g[1]}`}</span></label>`).join('')
             : `<div class="bw-tr" style="cursor:default;grid-template-columns:1fr"><span class="bw-sub">No grade ${s.grade} ${esc(s.genre.toLowerCase())} sets${s.sub ? ' in ' + esc(s.sub) : ''} yet. Try another sub-topic or grade.</span></div>`}</div>`;
     }
     if (s.tab === 1) {
