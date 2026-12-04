@@ -2002,6 +2002,40 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 .bw-foot { display: flex; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--border); background: #fafcfd; border-radius: 0 0 14px 14px; }
 @media (max-width: 1180px) { .bw-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .bw-title, .bw-save { grid-column: 1 / -1; } .bw-save { justify-content: flex-start; } .bw-two { grid-template-columns: minmax(0, 1fr); } .bw-prev { position: static; max-height: none; } }
 @media (max-width: 600px) { .bw-head { grid-template-columns: minmax(0, 1fr); } .bw-tr { grid-template-columns: 28px minmax(0, 1fr); } .bw-tr > :nth-child(n+3) { grid-column: 2; } .bw-tabs button { font-size: 13px; min-height: 50px; } .bw-pane, .bw-foot { padding-left: 14px; padding-right: 14px; } }
+/* Teacher top bar (Dec 4, JV's program switch): program logos left of the bell, no switch arrows in the profile tile (Summit K12 keeps the arrows), bigger bell */
+.t-top > .t-progs, .t-top > .t-bellwrap { margin-top: 13px; }
+.t-progs { display: flex; align-items: center; gap: 10px; }
+.t-prog { height: 50px; padding: 4px 10px; border: 1px solid transparent; border-radius: 12px; background: none; cursor: pointer; display: flex; align-items: center; gap: 6px; opacity: .72; filter: saturate(.75); transition: opacity .15s, filter .15s, background .15s; }
+.t-prog:hover, .t-prog:focus-visible { opacity: 1; filter: none; background: #fff; border-color: var(--border); }
+.t-prog:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.t-prog img { height: 38px; width: auto; display: block; }
+.t-prog-ci svg { width: 24px; height: 30px; flex: none; }
+.t-prog-ci > span { display: grid; line-height: 1; text-align: left; }
+.t-prog-ci b { font-size: 17px; font-weight: 800; color: #c94fc4; letter-spacing: -.01em; }
+.t-prog-ci small { font-size: 11.5px; font-weight: 700; color: #6d6d78; margin-top: 2px; }
+.t-bellwrap { position: relative; }
+.t-bell { width: 50px; height: 50px; border-radius: 14px; border: 1px solid var(--border); background: #fff; color: var(--navy); display: grid; place-items: center; position: relative; cursor: pointer; box-shadow: 0 1px 2px rgba(13,66,87,.05); }
+.t-bell svg { width: 26px; height: 26px; }
+.t-bell:hover, .t-bell[aria-expanded="true"] { border-color: var(--navy); }
+.t-badge { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #c2412f; color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; border: 2px solid #fff; font-variant-numeric: tabular-nums; }
+.t-badge[hidden] { display: none; }
+.t-bellpop { position: absolute; right: 0; top: calc(100% + 8px); width: 340px; background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 14px 36px rgba(13,66,87,.18); z-index: 40; overflow: hidden; }
+.t-bellpop[hidden] { display: none; }
+.t-bellpop header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.t-bellpop header b { font-size: 15px; color: var(--navy); }
+.t-note { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 10px; align-items: start; width: 100%; padding: 12px 14px; border: 0; border-bottom: 1px solid #edf2f5; background: #fff; font: inherit; text-align: left; cursor: pointer; color: inherit; }
+.t-note:last-child { border-bottom: 0; }
+.t-note:hover { background: #f6f9fb; }
+.t-note i { width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--c); }
+.t-note:not(.new) i { background: #d5dee3; }
+.t-note b { display: block; font-size: 14px; color: var(--text); }
+.t-note:not(.new) b { font-weight: 600; }
+.t-note small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.t-note em { font-style: normal; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.t-acct-school { cursor: default; }
+.t-gc { white-space: nowrap; }
+@media (max-width: 1180px) { .t-gc { font-size: 0; gap: 0; padding: 0; width: 42px; justify-content: center; } .t-gc svg { width: 20px; height: 20px; } .t-prog img { height: 30px; } .t-prog-ci > span { display: none; } .t-progs { gap: 4px; } }
+@media (max-width: 760px) { .t-prog:not(:first-child) { display: none; } .t-bellpop { position: fixed; left: 12px; right: 12px; width: auto; top: 76px; } }
 /* Prototype switch: Student / Teacher, on every screen */
 .role-switch { position: fixed; z-index: 80; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #fff8e6; border: 1px solid rgba(245,180,0,.55); box-shadow: 0 6px 20px rgba(13,66,87,.18); font-family: "Manrope", system-ui, sans-serif; }
 .role-switch > span { padding: 0 6px 0 10px; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #8a6a1c; text-transform: uppercase; }
@@ -2123,7 +2157,20 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
       
       <div class="t-grow"></div>
       <button class="t-gc" type="button" data-ttoast="Connect Google Classroom imports your classes and students."><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-2.8-.4-4H24v7.5h11.9c-.5 3-2.3 5.6-5 7.3v6h8c4.7-4.3 7.1-10.7 7.1-16.8Z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.7-5.4l-8-6c-2 1.4-4.5 2.2-6.7 2.2-5.8 0-10.6-3.9-12.4-9.1H3.4v6.2C7 41.2 15 46 24 46Z"/><path fill="#FBBC05" d="M11.6 27.7a13 13 0 0 1 0-7.4v-6.2H3.4a22 22 0 0 0 0 19.8Z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l7-7C35 3.1 29.9 1 24 1 15 1 7 5.8 3.4 14.1l8.2 6.2C13.4 14.7 18.2 10.8 24 10.8Z"/></svg>Connect Google Classroom</button>
-      <button class="t-round" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4Z" stroke-linejoin="round"/><path d="M10 21h4" stroke-linecap="round"/></svg><span class="t-dot"></span></button>
+      <nav class="t-progs" aria-label="Your programs">
+        <button type="button" class="t-prog" data-ttoast="Opens ClassCade, signed in as you. (ClassCade shows for every teacher; if it isn't active yet, this turns it on.)"><img src="classcade-logo.png" alt="ClassCade"></button>
+        <button type="button" class="t-prog" data-ttoast="Opens Know Hippo, signed in as you."><img src="knowhippo-logo.png" alt="Know Hippo" style="height:30px"></button>
+        <button type="button" class="t-prog t-prog-ci" data-ttoast="Opens Crystal Instruction, signed in as you."><svg viewBox="0 0 30 36" aria-hidden="true"><path d="M15 1 28 13 15 35 2 13Z" fill="#e58ae0"/><path d="M15 1 28 13H2Z" fill="#f3b6ef"/><path d="M15 13 15 35 2 13Z" fill="#cf5fcb"/></svg><span><b>Crystal</b><small>Instruction</small></span></button>
+      </nav>
+      <div class="t-bellwrap">
+        <button class="t-bell" id="tBell" type="button" aria-label="Notifications, 3 new" aria-expanded="false" aria-controls="tBellPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4Z" stroke-linejoin="round"/><path d="M10 21h4" stroke-linecap="round"/></svg><span class="t-badge" id="tBellN">3</span></button>
+        <div class="t-bellpop" id="tBellPop" hidden>
+          <header><b>Notifications</b><button class="t2-link" type="button" id="tBellRead">Mark all as read</button></header>
+          <button type="button" class="t-note new" data-results="lantern"><i style="--c:#7a3bd0;--cs:#f1e8fd"></i><span><b>Revisions came back</b><small>The Brave Little Lantern · 2 students</small></span><em>9:12 AM</em></button>
+          <button type="button" class="t-note new" data-results="sounds"><i style="--c:#c2412f;--cs:#fdecea"></i><span><b>Responses to check</b><small>The Sounds of a Busy Day · scored 0 or very short</small></span><em>8:40 AM</em></button>
+          <button type="button" class="t-note new" data-results="monarch"><i style="--c:#c47a00;--cs:#fff1d6"></i><span><b>Due Friday</b><small>The Amazing Journey of a Monarch Butterfly · 3 of 7 turned in</small></span><em>Yesterday</em></button>
+        </div>
+      </div>
       <div class="t-acct">
         <div class="t-acct-top">
           <span class="t-av">S</span>
@@ -2131,7 +2178,7 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
           <button class="t-icon-sm" type="button" aria-label="Settings" data-ttoast="Settings open your profile and preferences."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.8-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15.1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9.9 4V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.8 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 20.9 9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 2Z"/></svg></button>
           <button class="t-icon-sm t-pwr" type="button" aria-label="Log out" data-ttoast="Log out (prototype)."><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6.5v5.5M8.6 8.4a5 5 0 1 0 6.8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
-        <button class="t-acct-school" type="button" data-ttoast="Switch school lists the schools you teach at."><span>Dallas Mavs Elementary</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="t-acct-school"><span>Dallas Mavs Elementary</span></div>
       </div>
     </header>
 
@@ -5794,6 +5841,16 @@ function arSummary(a) {
   window.renderTpBuild = () => { if (!st) { showTeacher(false, 'designer'); history.replaceState(null, '', '#teacher-designer'); openBuildPicker(); return; } $('bdDiscard').hidden = true; st.titleAuto = !st.title; render(); };
 })();
 
+// ================= Teacher top bar: notifications (Dec 4) =================
+(() => {
+  const b = $('tBell'), pop = $('tBellPop');
+  const close = () => { pop.hidden = true; b.setAttribute('aria-expanded', 'false'); };
+  b.addEventListener('click', (e) => { e.stopPropagation(); pop.hidden = !pop.hidden; b.setAttribute('aria-expanded', String(!pop.hidden)); });
+  pop.addEventListener('click', (e) => { if (e.target.closest('.t-note')) close(); });
+  $('tBellRead').addEventListener('click', () => { pop.querySelectorAll('.t-note.new').forEach((n) => n.classList.remove('new')); $('tBellN').hidden = true; b.setAttribute('aria-label', 'Notifications'); });
+  document.addEventListener('click', (e) => { if (!pop.hidden && !e.target.closest('.t-bellwrap')) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { close(); b.focus(); } });
+})();
 // ================= Teacher home v2 (Dec 3): built around what the teacher should do; sample data only =================
 (() => {
   const T_STUDENTS = [['A Hayes','p1'],['E Benton','p1'],['E Montagne','p1'],['H Scott','p1'],['H Scott2','p1'],['K Scott','p1'],['K McKnight','p1'],['L Houser','p3'],['M Wood','p3'],['R Gardner','p3'],['S Caffey','p3'],['V Hinton','p3']].map(([name, cls]) => ({ name, cls, coins: 0 }));
