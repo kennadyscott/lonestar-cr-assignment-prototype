@@ -1365,19 +1365,26 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
 .t2-card-tt h2 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; color: var(--navy); }
 .t2-card-tt p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 .t2-chip { display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding: 0 7px; border-radius: 7px; background: #eef2f5; color: #4b5d68; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.t2-card .t2-todo { padding: 0; gap: 0; }
-.t2-card .t2-do { border: 0; border-radius: 0; box-shadow: none; border-right: 1px solid var(--border); padding: 16px 20px; }
-.t2-card .t2-do:last-child { border-right: 0; }
-.t2-card .t2-do .n { color: var(--c); }
-.t2-card .t2-do.done .n { color: #2f9e63; }
-.t2-card .t2-do-top .tag { background: none; padding: 0; color: var(--muted); letter-spacing: .08em; }
+.t2-card .t2-todo { padding: 16px 20px 20px; gap: 12px; }
+.t2-card .t2-do { flex-direction: row; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid transparent; border-radius: 14px; background: #f6f9fb; box-shadow: none; font: inherit; text-align: left; color: inherit; min-width: 0; }
+.t2-card button.t2-do { cursor: pointer; transition: background .15s, border-color .15s; }
+.t2-card button.t2-do:hover { background: #fff; border-color: var(--cs); box-shadow: 0 2px 10px rgba(13,66,87,.07); }
+.t2-card button.t2-do:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.t2-do-ic { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--cs); color: var(--c); }
+.t2-do-ic svg { width: 21px; height: 21px; }
+.t2-do-tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.t2-do-tx b { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.3; }
+.t2-do-tx small { font-size: 12.5px; color: var(--muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.t2-card .t2-do .n { flex: none; font-size: 26px; font-weight: 800; line-height: 1; color: var(--c); font-variant-numeric: tabular-nums; }
+.t2-card .t2-do.done .n { color: #9aabb5; }
+.t2-card .t2-do.done .t2-do-ic { background: #e3f4ea; color: #2f9e63; }
 .t2-card .t2-results { padding: 16px 20px 20px; }
 .t2-card .t2-res { box-shadow: none; border-radius: 12px; }
 .t2-card .t2-gaps { display: block; padding: 0; }
 .t2-card .t2-gap { border: 0; border-radius: 0; box-shadow: none; border-bottom: 1px solid #edf2f5; padding: 16px 20px; }
 .t2-card .t2-gap:last-child { border-bottom: 0; }
-@media (max-width: 1180px) { .t2-card .t2-do:nth-child(2) { border-right: 0; } .t2-card .t2-do:nth-child(-n+2) { border-bottom: 1px solid var(--border); } }
-@media (max-width: 600px) { .t2-card .t2-do { border-right: 0; border-bottom: 1px solid var(--border); } .t2-card .t2-do:last-child { border-bottom: 0; } .t2-head-tx h1 { font-size: 23px; } .t2-head-ic { width: 46px; height: 46px; } .t2-card-h, .t2-card .t2-results, .t2-card .t2-do, .t2-card .t2-gap { padding-left: 16px; padding-right: 16px; } }
+@media (max-width: 1180px) { .t2-card .t2-todo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .t2-card .t2-todo { grid-template-columns: minmax(0, 1fr); } .t2-head-tx h1 { font-size: 23px; } .t2-head-ic { width: 46px; height: 46px; } .t2-card-h, .t2-card .t2-results, .t2-card .t2-todo, .t2-card .t2-gap { padding-left: 16px; padding-right: 16px; } }
 /* ---- Teacher: Class Manager → Manage students (Dec 3; matches the live Manage students page) ---- */
 .tp { width: 100%; max-width: 1400px; margin: 0 auto; padding-block: 22px 96px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
 .tp[hidden], .t2[hidden] { display: none; }
@@ -5823,16 +5830,21 @@ function arSummary(a) {
     const ready = r.filter((x) => !x.open);
     const pick = (f) => { const x = r.filter(f).sort((p, q) => (q.check + q.back) - (p.check + p.back))[0]; return x ? x.id : ''; };
     const goto = { 'c-check': pick((x) => x.check), 'c-rev': pick((x) => x.back), 'c-due': pick((x) => x.open && x.done < x.of), 'c-ready': pick((x) => !x.open) };
+    const IC = {
+      'c-check': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" stroke-linejoin="round"/><circle cx="12" cy="12" r="3"/></svg>',
+      'c-rev': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      'c-due': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      'c-ready': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V11M12 20V5M19 20v-7" stroke-linecap="round"/></svg>'
+    };
     const cards = [
-      ['c-check', check, 'Check', `${check === 1 ? 'response needs' : 'responses need'} your eyes`, 'Scored 0, or much shorter than the class. Confirm the score or add a comment.', 'Review', 'Opens the responses to check, one after another.'],
-      ['c-rev', back, 'Revisions', `${back === 1 ? 'revision came' : 'revisions came'} back`, 'Students you sent back for revision have turned in new work.', 'Review revisions', 'Opens the returned revisions.'],
-      ['c-due', missing, 'Due soon', `${missing === 1 ? 'student hasn\'t' : 'students haven\'t'} turned in`, dueSoon.map((x) => x.title).join(' · ') || 'Nothing due this week.', 'See who', 'Opens the list of students who haven\'t turned it in.'],
-      ['c-ready', ready.length, 'Results', `${ready.length === 1 ? 'assignment is' : 'assignments are'} closed and scored`, ready.map((x) => x.title).join(' · ') || 'No closed assignments yet.', 'Open results', 'Opens Assignment Results.']
+      ['c-check', check, 'Responses to check', 'Scored 0, or much shorter than the class'],
+      ['c-rev', back, 'Revisions returned', 'Students you sent back turned in new work'],
+      ['c-due', missing, 'Haven\'t turned in', dueSoon.map((x) => x.title).join(' · ') || 'Nothing due this week'],
+      ['c-ready', ready.length, 'Closed and scored', ready.map((x) => x.title).join(' · ') || 'No closed assignments yet']
     ];
-    $('t2Todo').innerHTML = cards.map(([c, n, tag, line, sub, cta, msg]) => `<article class="t2-do ${c}${n ? '' : ' done'}">
-      <div class="t2-do-top"><span class="n">${n}</span><span class="tag">${tag}</span></div>
-      <p>${n ? esc(line) : 'All caught up'}<small>${n ? esc(sub) : 'Nothing here right now.'}</small></p>
-      ${n ? `<button class="t-btn" type="button" data-results="${goto[c]}">${esc(cta)} →</button>` : ''}</article>`).join('');
+    $('t2Todo').innerHTML = cards.map(([c, n, label, sub]) => n
+      ? `<button type="button" class="t2-do ${c}" data-results="${goto[c]}" aria-label="${esc(`${label}: ${n}. ${sub}`)}"><span class="t2-do-ic" aria-hidden="true">${IC[c]}</span><span class="t2-do-tx"><b>${esc(label)}</b><small>${esc(sub)}</small></span><span class="n">${n}</span></button>`
+      : `<div class="t2-do ${c} done"><span class="t2-do-ic" aria-hidden="true">${IC['c-rev']}</span><span class="t2-do-tx"><b>${esc(label)}</b><small>All caught up</small></span><span class="n">0</span></div>`).join('');
   }
   function renderResults() {
     const r = resList().filter(inCls);
