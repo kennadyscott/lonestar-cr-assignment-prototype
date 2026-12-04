@@ -1121,10 +1121,10 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
 #teacherView button:focus-visible, #teacherView select:focus-visible, #teacherView textarea:focus-visible, #teacherView a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 .t-rail { position: sticky; top: 0; height: calc(100vh / var(--tz)); display: flex; flex-direction: column; gap: 6px; padding: 20px 12px 16px; background: linear-gradient(180deg, #0d4257 0%, #082d3d 100%); color: #cfe3ec; overflow: hidden; }
 .t-brand { display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 0 6px 16px; }
-.t-brand img { height: 52px; max-width: 100%; object-fit: contain; }
+.t-brand img { height: 78px; max-width: 100%; object-fit: contain; }
 .t-nav { display: grid; gap: 2px; }
-.t-nav button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: inherit; font-size: 14.5px; font-weight: 600; text-align: left; white-space: nowrap; }
-.t-nav button svg { width: 20px; height: 20px; flex: none; }
+.t-nav button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 42px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: inherit; font-size: 13.5px; font-weight: 600; text-align: left; white-space: nowrap; }
+.t-nav button svg { width: 19px; height: 19px; flex: none; }
 .t-nav button:hover { background: rgba(255,255,255,.07); color: #fff; }
 .t-nav button[aria-current="page"] { background: rgba(31,179,222,.2); color: #fff; box-shadow: inset 3px 0 0 var(--cyan); }
 .t-nav .t-chev { margin-left: auto; width: 15px; height: 15px; transition: transform .2s; }
@@ -1138,7 +1138,7 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
 .t-luna img { width: 46px; height: 46px; object-fit: contain; }
 #teacherView.t-collapsed .t-label, #teacherView.t-collapsed .t-chev, #teacherView.t-collapsed .t-sub { display: none !important; }
 #teacherView.t-collapsed .t-nav button { justify-content: center; padding: 0; }
-#teacherView.t-collapsed .t-brand img { height: 34px; }
+#teacherView.t-collapsed .t-brand img { height: 38px; }
 
 .t-main { min-width: 0; display: flex; flex-direction: column; }
 .t-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; align-items: center; gap: 12px; min-height: 68px; padding-block: 10px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
@@ -1481,7 +1481,7 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 .t-btn.tp-outline:hover { background: #eef8fc; }
 .tp-dlg.tp-editing #tpSaveMore { display: none; }
 @media (max-width: 720px) { .tp-row3, .tp-row2 { grid-template-columns: minmax(0, 1fr); } .tp-dlg footer .t-btn { flex: 1 1 auto; justify-content: center; } }
-.t-sub button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 6px 10px; border: 0; border-radius: 8px; background: none; color: #a9c7d4; font-size: 13.5px; font-weight: 600; text-align: left; cursor: pointer; }
+.t-sub button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 6px 10px; border: 0; border-radius: 8px; background: none; color: #a9c7d4; font-size: 12.5px; font-weight: 600; text-align: left; cursor: pointer; }
 .t-sub button::before { content: ""; width: 5px; height: 5px; flex: none; border-radius: 50%; background: currentColor; opacity: .8; }
 .t-sub button:hover { background: rgba(255,255,255,.06); color: #fff; }
 .t-sub button[aria-current="page"] { color: #5fd0f3; }
