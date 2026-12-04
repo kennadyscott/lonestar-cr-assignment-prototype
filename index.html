@@ -1813,7 +1813,7 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 .ds-bar #dsCount b { color: var(--text); }
 .ds-ty { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
 .ty-arg { background: #e5edfb; color: #2350a8; } .ty-opin { background: #fde6f0; color: #a3245e; } .ty-info { background: #e1f4fb; color: #0a6a8a; } .ty-narr { background: #f1e8fd; color: #6a2fc0; }
-.ds-row { display: grid; grid-template-columns: minmax(260px, 2.4fr) 80px 130px minmax(160px, 1.4fr) 250px; gap: 16px; align-items: center; padding: 13px 20px; border-bottom: 1px solid #edf2f5; }
+.ds-row { display: grid; grid-template-columns: minmax(240px, 2.4fr) 64px 120px 140px minmax(150px, 1.3fr) 250px; gap: 16px; align-items: center; padding: 13px 20px; border-bottom: 1px solid #edf2f5; }
 .ds-row:last-child { border-bottom: 0; }
 .ds-row:hover { background: #fafcfd; }
 .ds-head { padding-block: 10px; background: #fafcfd; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -1823,6 +1823,17 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 .ds-g { font-size: 14px; font-weight: 700; color: var(--text); }
 .ds-g small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); }
 .ds-p { font-size: 13px; color: var(--text); line-height: 1.45; min-width: 0; }
+.ds-qs { display: grid; gap: 2px; justify-items: start; font-size: 13px; }
+.ds-qs small { color: var(--muted); font-size: 11.5px; }
+.ds-qs .none { color: var(--muted); }
+.ds-qsn { font-weight: 700; color: var(--text); }
+.ds-qsr { display: inline-flex; align-items: center; gap: 6px; }
+.ds-qsr i { width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(var(--rc) calc(var(--p) * 1%), #e1e8ec 0); -webkit-mask: radial-gradient(circle, transparent 5px, #000 5.5px); mask: radial-gradient(circle, transparent 5px, #000 5.5px); }
+.ds-qsr b { font-size: 14px; color: var(--text); font-variant-numeric: tabular-nums; }
+.ds-qchip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: #eef2f5; color: #33454f; font-size: 11.5px; font-weight: 700; }
+.ds-qchip svg { width: 13px; height: 13px; }
+.ds-qs-card { grid-template-columns: auto 1fr; align-items: center; gap: 0 8px; padding: 8px 10px; border-radius: 10px; background: #f6f9fb; }
+.ds-qs-card::before { content: "Question set"; grid-row: span 2; font-size: 12px; font-weight: 700; color: var(--muted); }
 .ds-src { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #eef2f5; color: #33454f; font-size: 12.5px; font-weight: 700; }
 .ds-p small { display: block; color: var(--muted); font-size: 12px; }
 .ds-u { font-size: 13px; color: var(--text); }
@@ -2123,6 +2134,7 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
           <div class="ds-fg"><span>Grade</span><div class="ma-types" role="group" aria-label="Grade" id="dsGrades"></div></div>
           <div class="ds-fg"><span>Prompt type</span><div class="ma-types" role="group" aria-label="Prompt type" id="dsTypes"></div></div>
           <div class="ds-fg"><span>Source</span><select class="tp-in ma-sel" id="dsSrc" aria-label="Source"><option value="">Any</option><option>Single</option><option>Paired</option><option>Multiple</option><option>Multimodal</option></select></div>
+          <div class="ds-fg"><span>Question set</span><select class="tp-in ma-sel" id="dsQsF" aria-label="Question set"><option value="">Any</option><option value="with">With a question set</option><option value="without">Without</option></select></div>
           <div class="ds-fg"><span>Use</span><select class="tp-in ma-sel" id="dsUse" aria-label="Use"><option value="">Any</option><option value="used">Assigned before</option><option value="new">Never assigned</option></select></div>
           <div class="ds-fg"><span>Sort</span><select class="tp-in ma-sel" id="dsSort" aria-label="Sort"><option value="recent">Recently edited</option><option value="title">Title A–Z</option><option value="grade">Grade</option><option value="used">Most assigned</option></select></div>
         </div>
@@ -5163,54 +5175,58 @@ function arSummary(a) {
   const LIB = [
     P('rewards', 'Rewards and Consequences', 'opin', 3, ['Gold Stars for Everyone?', 'The Class Pet Problem'], 'Should students earn rewards for good behavior? Use details from both passages to support your opinion.', '2026-12-03', [], { scheduled: 'Dec 8' }),
     P('trying', 'Trying Again', 'narr', 4, ['The First Bike Ride', 'Mistakes Make Us Stronger'], 'Write a story about a character who fails at something and decides to try again. Use details from the passages.', '2026-12-02'),
-    P('influence1', 'Influence Choices', 'info', 3, ['What Makes Us Choose?', 'Ads All Around Us'], 'Explain how ads and friends can influence the choices people make. Use details from both passages.', '2026-12-01'),
+    P('influence1', 'Influence Choices', 'info', 3, ['What Makes Us Choose?', 'Ads All Around Us'], 'Explain how ads and friends can influence the choices people make. Use details from both passages.', '2026-12-01', [], { qs: { n: 4 } }),
     P('influence2', 'Influence Choices', 'info', 3, ['Ads All Around Us', 'Thinking for Yourself'], 'Explain how people can make their own choices even when others try to influence them. Use details from both passages.', '2026-11-30'),
     P('plans', 'When Plans Go Wrong', 'opin', 3, ['The Rainy Field Trip', 'Plan B'], 'Is it better to make a backup plan or to go with the flow? Give your opinion with reasons from the passages.', '2026-11-29'),
-    P('stadium', 'The Stadium Deal', 'arg', 7, ['A New Home for the Hawks', 'Who Pays for Stadiums?'], 'Should cities use public money to build sports stadiums? Write an argument using evidence from both sources.', '2026-11-28'),
-    P('sounds', 'The Sounds of a Busy Day', 'arg', 3, ['The Sounds of a Busy Day', 'The Power of Quiet'], () => typePrompts.arg.question, '2026-11-17', [['Period 1', 'Nov 18 – Dec 2', 3.0]]),
+    P('stadium', 'The Stadium Deal', 'arg', 7, ['A New Home for the Hawks', 'Who Pays for Stadiums?'], 'Should cities use public money to build sports stadiums? Write an argument using evidence from both sources.', '2026-11-28', [], { qs: { n: 5 } }),
+    P('sounds', 'The Sounds of a Busy Day', 'arg', 3, ['The Sounds of a Busy Day', 'The Power of Quiet'], () => typePrompts.arg.question, '2026-11-17', [['Period 1', 'Nov 18 – Dec 2', 3.0]], { qs: { n: 4, avg: 75 } }),
     P('lantern', 'The Brave Little Lantern', 'narr', 4, ['The Brave Little Lantern'], 'Write a story about a little lantern that has to be brave. Describe what happens, and what the characters do, think and feel.', '2026-11-16', [['Period 3', 'Nov 18 – Nov 25', 3.6]]),
-    P('frog', 'The Life Cycle of a Frog', 'info', 3, ['From Egg to Frog', 'Life in the Pond'], 'Explain how a frog changes during its life. Use details from both passages.', '2026-10-30', [['Period 1', 'Nov 3 – Nov 10', 3.4], ['Period 1 (last year)', 'Mar 4 – Mar 11', 3.1]]),
+    P('frog', 'The Life Cycle of a Frog', 'info', 3, ['From Egg to Frog', 'Life in the Pond'], 'Explain how a frog changes during its life. Use details from both passages.', '2026-10-30', [['Period 1', 'Nov 3 – Nov 10', 3.4], ['Period 1 (last year)', 'Mar 4 – Mar 11', 3.1]], { qs: { n: 3, avg: 82 } }),
     P('fair', 'The Big Science Fair', 'narr', 4, ['The Volcano That Wouldn\'t Erupt'], 'Write a story about a student getting ready for a science fair. Show how the character solves a problem.', '2026-11-26', [], { scheduled: 'Dec 9' }),
-    P('magic', 'Magic Gifts for Kind and Greedy Hearts', 'narr', 3, ['Gus and the Magic Mill'], 'Write a narrative telling what happens when the red fox comes back to Gus\'s door the next day. Use details from the passage.', '2026-10-27', [['Period 1', 'Oct 27', 3.2]]),
+    P('magic', 'Magic Gifts for Kind and Greedy Hearts', 'narr', 3, ['Gus and the Magic Mill'], 'Write a narrative telling what happens when the red fox comes back to Gus\'s door the next day. Use details from the passage.', '2026-10-27', [['Period 1', 'Oct 27', 3.2]], { qs: { n: 4, avg: 75 } }),
     P('laws', 'How Laws Shape Communities', 'info', 5, ['Rules of the Road', 'Why We Have Laws', 'A Town Meeting'], 'Explain how laws help communities stay safe and fair. Use details from both passages.', '2026-11-02'),
-    P('recess', 'Should Recess Be Longer?', 'opin', 2, ['Time to Play', 'Brain Breaks'], 'Should recess be longer? Tell your opinion and give reasons from the passages.', '2026-11-20', [['Period 1', 'Nov 20 – Nov 24', 2.8]]),
+    P('recess', 'Should Recess Be Longer?', 'opin', 2, ['Time to Play', 'Brain Breaks'], 'Should recess be longer? Tell your opinion and give reasons from the passages.', '2026-11-20', [['Period 1', 'Nov 20 – Nov 24', 2.8]], { qs: { n: 3, avg: 68 } }),
     P('ocean', 'The Ocean Cleanup Debate', 'arg', 6, ['Plastic in the Pacific', 'Video: Can Machines Clean the Sea?'], 'Should governments pay for large ocean cleanup machines? Write an argument using evidence from both sources.', '2026-11-12', [], { mm: true }),
     P('screens', 'A Day Without Screens', 'opin', 4, ['Unplugged Saturday', 'Screens Can Help Us Learn'], 'Would a day without screens be good for kids? Give your opinion with reasons from both passages.', '2026-11-08'),
     P('map', 'The Mystery of the Missing Map', 'narr', 5, ['The Old Lighthouse'], 'Write a mystery story about finding a missing map. Use details about the setting from the passage.', '2026-10-21'),
-    P('energy', 'Energy Choices for Our Town', 'arg', 8, ['Wind on the Prairie', 'The Case for Solar', 'Podcast: Power Plant Neighbors'], 'Which energy source should your town choose? Write an argument using evidence from both sources.', '2026-10-18', [], { mm: true }),
-    P('quiet', 'The Power of Quiet', 'info', 3, ['The Power of Quiet'], 'Explain why quiet is important for people. Use details from the passage.', '2026-10-12', [['Period 1', 'Oct 13 – Oct 17', 3.3]])
+    P('energy', 'Energy Choices for Our Town', 'arg', 8, ['Wind on the Prairie', 'The Case for Solar', 'Podcast: Power Plant Neighbors'], 'Which energy source should your town choose? Write an argument using evidence from both sources.', '2026-10-18', [], { mm: true , qs: { n: 4 } }),
+    P('quiet', 'The Power of Quiet', 'info', 3, ['The Power of Quiet'], 'Explain why quiet is important for people. Use details from the passage.', '2026-10-12', [['Period 1', 'Oct 13 – Oct 17', 3.3]], { qs: { n: 3, avg: 88 } })
   ];
-  let grade = '', ty = '', use = '', src = '', sort = 'recent', q = '', view = 'list', cur = null;
+  let grade = '', ty = '', use = '', src = '', qsf = '', sort = 'recent', q = '', view = 'list', cur = null;
   const fmt = (iso) => new Date(iso + 'T12:00').toLocaleDateString([], { month: 'short', day: 'numeric' });
   const promptOf = (p) => (typeof p.prompt === 'function' ? p.prompt() : p.prompt);
   const dupe = (p) => LIB.filter((x) => x.title === p.title).length > 1;
   // Source = how many texts: Single (1), Paired (2), Multiple (3+), Multimodal (includes video or audio)
+  // Question set before the essay: how many questions, and the class average when it has been used
+  const qsCell = (p) => !p.qs ? '<span class="none">None</span>' : p.qs.avg == null ? `<span class="ds-qsn">${p.qs.n} questions</span><small>Not used yet</small>` : `<span class="ds-qsr" style="--p:${p.qs.avg};--rc:${p.qs.avg >= 70 ? '#2f9e63' : p.qs.avg >= 50 ? '#e0a100' : '#d4534a'}"><i></i><b>${p.qs.avg}%</b></span><small>${p.qs.n} questions · avg</small>`;
+  const qsIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" stroke-linecap="round"/></svg>';
   const srcOf = (p) => (p.mm ? 'Multimodal' : p.passages.length === 1 ? 'Single' : p.passages.length === 2 ? 'Paired' : 'Multiple');
   function list() {
-    let r = LIB.filter((p) => (!grade || p.grade === +grade) && (!ty || p.ty === ty) && (!use || (use === 'used' ? p.uses.length : !p.uses.length)) && (!src || srcOf(p) === src) && (!q || p.title.toLowerCase().includes(q)));
+    let r = LIB.filter((p) => (!grade || p.grade === +grade) && (!ty || p.ty === ty) && (!use || (use === 'used' ? p.uses.length : !p.uses.length)) && (!src || srcOf(p) === src) && (!qsf || (qsf === 'with' ? p.qs : !p.qs)) && (!q || p.title.toLowerCase().includes(q)));
     const by = { recent: (a, b) => b.edited.localeCompare(a.edited), title: (a, b) => a.title.localeCompare(b.title) || b.edited.localeCompare(a.edited), grade: (a, b) => a.grade - b.grade || a.title.localeCompare(b.title), used: (a, b) => b.uses.length - a.uses.length || b.edited.localeCompare(a.edited) };
     return r.sort(by[sort]);
   }
-  const useCell = (p) => p.uses.length ? `${p.uses.length === 1 ? 'Assigned once' : `Assigned ${p.uses.length} times`}<small>Last: ${esc(p.uses[0][0])} · avg ${p.uses[0][2].toFixed(1)} / 5</small>` : p.scheduled ? `Scheduled<small>Opens ${p.scheduled}</small>` : '<span class="new">Never assigned</span>';
+  const useCell = (p) => p.uses.length ? `${p.uses.length === 1 ? 'Assigned once' : `Assigned ${p.uses.length} times`}<small>Last: ${esc(p.uses[0][0])} · essay avg ${p.uses[0][2].toFixed(1)} / 5</small>` : p.scheduled ? `Scheduled<small>Opens ${p.scheduled}</small>` : '<span class="new">Never assigned</span>';
   const acts = (p) => `<button class="t-btn" type="button" data-dsprev="${p.id}">Preview</button><button class="t-btn t-primary" type="button" data-dsassign="${p.id}">Assign</button><button class="ma-more" type="button" data-dsmore="${p.id}" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for ${esc(p.title)}">⋯</button>`;
   function render() {
     $('dsGrades').innerHTML = [['', 'All'], ...[2, 3, 4, 5, 6, 7, 8].map((g) => [String(g), String(g)])].map(([v, l]) => `<button type="button" data-dsgrade="${v}" aria-pressed="${grade === v}">${l}</button>`).join('');
     $('dsTypes').innerHTML = [['', 'All'], ...Object.entries(TY)].map(([v, l]) => `<button type="button" data-dsty="${v}" aria-pressed="${ty === v}">${l}</button>`).join('');
-    const r = list(), filtered = grade || ty || use || src || q;
+    const r = list(), filtered = grade || ty || use || src || qsf || q;
     $('dsCount').innerHTML = `<b>${r.length}</b> of ${LIB.length} prompts`; $('dsClear').hidden = !filtered;
     document.querySelectorAll('[data-dsview]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dsview === view)));
     if (!r.length) { $('dsList').innerHTML = '<div class="ma-empty"><b>No prompts match.</b>Try another grade or type, or clear the filters.</div>'; return; }
-    const meta = (p) => `<span class="ds-ty ty-${p.ty}">${TY[p.ty]}</span><span>Edited ${fmt(p.edited)}</span>${dupe(p) ? '<span>· same title as another prompt</span>' : ''}`;
+    const meta = (p) => `<span class="ds-ty ty-${p.ty}">${TY[p.ty]}</span>${p.qs ? `<span class="ds-qchip">${qsIcon}Question set</span>` : ''}<span>Edited ${fmt(p.edited)}</span>${dupe(p) ? '<span>· same title as another prompt</span>' : ''}`;
     if (view === 'list') {
-      $('dsList').innerHTML = `<div class="ds-row ds-head" aria-hidden="true"><span>Prompt</span><span>Grade</span><span>Source</span><span>Use</span><span></span></div>` + r.map((p) => `<div class="ds-row">
+      $('dsList').innerHTML = `<div class="ds-row ds-head" aria-hidden="true"><span>Prompt</span><span>Grade</span><span>Source</span><span>Question set</span><span>Use</span><span></span></div>` + r.map((p) => `<div class="ds-row">
         <div class="ds-t"><b>${esc(p.title)}</b><small>${meta(p)}</small></div>
         <div class="ds-g">${p.grade}</div>
         <div class="ds-p"><span class="ds-src">${srcOf(p)}</span></div>
+        <div class="ds-qs">${qsCell(p)}</div>
         <div class="ds-u">${useCell(p)}</div>
         <div class="ds-act">${acts(p)}</div></div>`).join('');
     } else {
       $('dsList').innerHTML = `<div class="ds-cards">${r.map((p) => `<article class="ds-card"><div class="ds-t"><b>${esc(p.title)}</b><small>${meta(p)}</small></div>
-        <div class="ds-facts"><span><b>${p.grade}</b>Grade</span><span><b>${srcOf(p)}</b>Source</span><span><b>${p.uses.length ? p.uses[0][2].toFixed(1) : '—'}</b>${p.uses.length ? 'Last avg / 5' : 'Not assigned'}</span></div>
+        <div class="ds-facts"><span><b>${p.grade}</b>Grade</span><span><b>${srcOf(p)}</b>Source</span><span><b>${p.uses.length ? p.uses[0][2].toFixed(1) : '—'}</b>${p.uses.length ? 'Essay avg / 5' : 'Not assigned'}</span></div>${p.qs ? `<div class="ds-qs ds-qs-card">${qsCell(p)}</div>` : ''}
         <div class="ds-act">${acts(p)}</div></article>`).join('')}</div>`;
     }
   }
@@ -5222,6 +5238,7 @@ function arSummary(a) {
   function preview(p) {
     dlg(p, `<div class="ds-sec"><h3>Student prompt</h3><p>${esc(promptOf(p))}</p></div>
       <div class="ds-sec"><h3>${p.passages.length === 1 ? 'Passage' : 'Passages'}</h3><div class="ds-psg">${p.passages.map((t, i) => `<span><i>${i + 1}</i>${esc(t)}</span>`).join('')}</div></div>
+      <div class="ds-sec"><h3>Question set</h3><p>${p.qs ? `${p.qs.n} reading questions before the essay${p.qs.avg != null ? ` · class average <b>${p.qs.avg}%</b>` : ' · not used yet'}.` : 'None. Students go straight to the essay.'}</p></div>
       <div class="ds-sec"><h3>Rubric</h3><p>STAAR ECR rubric: Development &amp; Organization of Ideas (0–3), Conventions (0–2). 5 points.</p></div>
       <div class="ds-sec"><h3>Where you've used it</h3>${p.uses.length ? `<div class="ds-hist">${p.uses.map((u) => `<div><span>${esc(u[0])} · ${esc(u[1])}</span><b>avg ${u[2].toFixed(1)} / 5</b></div>`).join('')}</div>` : `<p style="color:var(--muted)">${p.scheduled ? 'Scheduled to open ' + p.scheduled + '.' : 'Not assigned yet.'}</p>`}</div>`,
       `<button class="t-btn tp-soft" type="button" data-dsclose>Close</button><button class="t-btn" type="button" data-ttoast="Edit opens this prompt in the ECR builder.">Edit</button><button class="t-btn t-primary" type="button" data-dsassign="${p.id}">Assign</button>`);
@@ -5229,7 +5246,7 @@ function arSummary(a) {
   function assign(p) {
     dlg(p, `<div class="ds-sec"><h3>Classes</h3><div class="tp-chips" style="margin-top:0">${[['p1', '3rd Grade ELA · Period 1'], ['p3', '4th Grade ELA · Period 3']].map(([v, l]) => `<label><input type="checkbox" name="dsCls" value="${v}" ${(p.grade <= 3 ? v === 'p1' : v === 'p3') ? 'checked' : ''}>${l}</label>`).join('')}</div></div>
       <div class="tp-row2" style="padding:0;border:0;gap:14px"><div class="tp-field"><label for="dsOpen">Opens</label><input class="tp-in" type="date" id="dsOpen" value="2026-12-07"></div><div class="tp-field"><label for="dsDue">Due</label><input class="tp-in" type="date" id="dsDue" value="2026-12-11"></div></div>
-      <label class="ma-need"><input type="checkbox" id="dsQs" checked> Include the reading question set before the essay (ECR + Q)</label>
+      ${p.qs ? `<label class="ma-need"><input type="checkbox" id="dsQs" checked> Include the ${p.qs.n}-question reading set before the essay</label>` : ''}
       <p class="tp-err" id="dsErr" role="alert"></p>`,
       `<button class="t-btn tp-soft" type="button" data-dsclose>Cancel</button><button class="t-btn t-primary" type="submit">Assign</button>`);
   }
@@ -5272,7 +5289,8 @@ function arSummary(a) {
   $('dsSearch').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); render(); });
   $('dsUse').addEventListener('change', (e) => { use = e.target.value; render(); });
   $('dsSort').addEventListener('change', (e) => { sort = e.target.value; render(); });
-  $('dsClear').addEventListener('click', () => { grade = ty = use = src = q = ''; $('dsSearch').value = ''; $('dsUse').value = ''; $('dsSrc').value = ''; render(); });
+  $('dsClear').addEventListener('click', () => { grade = ty = use = src = qsf = q = ''; $('dsSearch').value = ''; $('dsUse').value = ''; $('dsSrc').value = ''; $('dsQsF').value = ''; render(); });
+  $('dsQsF').addEventListener('change', (e) => { qsf = e.target.value; render(); });
   $('dsSrc').addEventListener('change', (e) => { src = e.target.value; render(); });
   window.renderTpDesigner = render;
 })();
