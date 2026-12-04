@@ -1755,7 +1755,7 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 .ma-sel { height: 40px; width: auto; }
 .ma-need { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--text); cursor: pointer; }
 .ma-need input { width: 18px; height: 18px; accent-color: #1786c8; }
-.ma-head, .ma-row { display: grid; grid-template-columns: minmax(240px, 2.2fr) minmax(130px, 1fr) minmax(150px, 1.1fr) minmax(110px, .8fr) minmax(150px, 1.1fr) auto; gap: 16px; align-items: center; }
+.ma-head, .ma-row { display: grid; grid-template-columns: minmax(240px, 2.2fr) minmax(130px, 1fr) minmax(150px, 1.1fr) minmax(110px, .8fr) minmax(150px, 1.1fr) 190px; gap: 16px; align-items: center; }
 .ma-head { padding: 10px 20px; background: #fafcfd; border-bottom: 1px solid var(--border); font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .ma-row { padding: 14px 20px; border-bottom: 1px solid #edf2f5; }
 .ma-row:last-child { border-bottom: 0; }
@@ -1813,7 +1813,7 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 .ds-bar #dsCount b { color: var(--text); }
 .ds-ty { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
 .ty-arg { background: #e5edfb; color: #2350a8; } .ty-opin { background: #fde6f0; color: #a3245e; } .ty-info { background: #e1f4fb; color: #0a6a8a; } .ty-narr { background: #f1e8fd; color: #6a2fc0; }
-.ds-row { display: grid; grid-template-columns: minmax(260px, 2.4fr) 70px minmax(160px, 1.6fr) minmax(150px, 1.2fr) auto; gap: 16px; align-items: center; padding: 13px 20px; border-bottom: 1px solid #edf2f5; }
+.ds-row { display: grid; grid-template-columns: minmax(260px, 2.4fr) 80px 130px minmax(160px, 1.4fr) 250px; gap: 16px; align-items: center; padding: 13px 20px; border-bottom: 1px solid #edf2f5; }
 .ds-row:last-child { border-bottom: 0; }
 .ds-row:hover { background: #fafcfd; }
 .ds-head { padding-block: 10px; background: #fafcfd; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -1823,6 +1823,7 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 .ds-g { font-size: 14px; font-weight: 700; color: var(--text); }
 .ds-g small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); }
 .ds-p { font-size: 13px; color: var(--text); line-height: 1.45; min-width: 0; }
+.ds-src { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #eef2f5; color: #33454f; font-size: 12.5px; font-weight: 700; }
 .ds-p small { display: block; color: var(--muted); font-size: 12px; }
 .ds-u { font-size: 13px; color: var(--text); }
 .ds-u small { display: block; color: var(--muted); font-size: 12px; }
@@ -2118,9 +2119,10 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
       </header>
       <section class="t2-card">
         <div class="ds-filters">
-          <label class="ar-search ds-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4" stroke-linecap="round"/></svg><input id="dsSearch" type="search" placeholder="Search titles and passages…" aria-label="Search titles and passages"></label>
+          <label class="ar-search ds-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4" stroke-linecap="round"/></svg><input id="dsSearch" type="search" placeholder="Search titles…" aria-label="Search titles"></label>
           <div class="ds-fg"><span>Grade</span><div class="ma-types" role="group" aria-label="Grade" id="dsGrades"></div></div>
           <div class="ds-fg"><span>Prompt type</span><div class="ma-types" role="group" aria-label="Prompt type" id="dsTypes"></div></div>
+          <div class="ds-fg"><span>Source</span><select class="tp-in ma-sel" id="dsSrc" aria-label="Source"><option value="">Any</option><option>Single</option><option>Paired</option><option>Multiple</option><option>Multimodal</option></select></div>
           <div class="ds-fg"><span>Use</span><select class="tp-in ma-sel" id="dsUse" aria-label="Use"><option value="">Any</option><option value="used">Assigned before</option><option value="new">Never assigned</option></select></div>
           <div class="ds-fg"><span>Sort</span><select class="tp-in ma-sel" id="dsSort" aria-label="Sort"><option value="recent">Recently edited</option><option value="title">Title A–Z</option><option value="grade">Grade</option><option value="used">Most assigned</option></select></div>
         </div>
@@ -5170,20 +5172,22 @@ function arSummary(a) {
     P('frog', 'The Life Cycle of a Frog', 'info', 3, ['From Egg to Frog', 'Life in the Pond'], 'Explain how a frog changes during its life. Use details from both passages.', '2026-10-30', [['Period 1', 'Nov 3 – Nov 10', 3.4], ['Period 1 (last year)', 'Mar 4 – Mar 11', 3.1]]),
     P('fair', 'The Big Science Fair', 'narr', 4, ['The Volcano That Wouldn\'t Erupt'], 'Write a story about a student getting ready for a science fair. Show how the character solves a problem.', '2026-11-26', [], { scheduled: 'Dec 9' }),
     P('magic', 'Magic Gifts for Kind and Greedy Hearts', 'narr', 3, ['Gus and the Magic Mill'], 'Write a narrative telling what happens when the red fox comes back to Gus\'s door the next day. Use details from the passage.', '2026-10-27', [['Period 1', 'Oct 27', 3.2]]),
-    P('laws', 'How Laws Shape Communities', 'info', 5, ['Rules of the Road', 'Why We Have Laws'], 'Explain how laws help communities stay safe and fair. Use details from both passages.', '2026-11-02'),
+    P('laws', 'How Laws Shape Communities', 'info', 5, ['Rules of the Road', 'Why We Have Laws', 'A Town Meeting'], 'Explain how laws help communities stay safe and fair. Use details from both passages.', '2026-11-02'),
     P('recess', 'Should Recess Be Longer?', 'opin', 2, ['Time to Play', 'Brain Breaks'], 'Should recess be longer? Tell your opinion and give reasons from the passages.', '2026-11-20', [['Period 1', 'Nov 20 – Nov 24', 2.8]]),
-    P('ocean', 'The Ocean Cleanup Debate', 'arg', 6, ['Plastic in the Pacific', 'Can Machines Clean the Sea?'], 'Should governments pay for large ocean cleanup machines? Write an argument using evidence from both sources.', '2026-11-12'),
+    P('ocean', 'The Ocean Cleanup Debate', 'arg', 6, ['Plastic in the Pacific', 'Video: Can Machines Clean the Sea?'], 'Should governments pay for large ocean cleanup machines? Write an argument using evidence from both sources.', '2026-11-12', [], { mm: true }),
     P('screens', 'A Day Without Screens', 'opin', 4, ['Unplugged Saturday', 'Screens Can Help Us Learn'], 'Would a day without screens be good for kids? Give your opinion with reasons from both passages.', '2026-11-08'),
     P('map', 'The Mystery of the Missing Map', 'narr', 5, ['The Old Lighthouse'], 'Write a mystery story about finding a missing map. Use details about the setting from the passage.', '2026-10-21'),
-    P('energy', 'Energy Choices for Our Town', 'arg', 8, ['Wind on the Prairie', 'The Case for Solar'], 'Which energy source should your town choose? Write an argument using evidence from both sources.', '2026-10-18'),
+    P('energy', 'Energy Choices for Our Town', 'arg', 8, ['Wind on the Prairie', 'The Case for Solar', 'Podcast: Power Plant Neighbors'], 'Which energy source should your town choose? Write an argument using evidence from both sources.', '2026-10-18', [], { mm: true }),
     P('quiet', 'The Power of Quiet', 'info', 3, ['The Power of Quiet'], 'Explain why quiet is important for people. Use details from the passage.', '2026-10-12', [['Period 1', 'Oct 13 – Oct 17', 3.3]])
   ];
-  let grade = '', ty = '', use = '', sort = 'recent', q = '', view = 'list', cur = null;
+  let grade = '', ty = '', use = '', src = '', sort = 'recent', q = '', view = 'list', cur = null;
   const fmt = (iso) => new Date(iso + 'T12:00').toLocaleDateString([], { month: 'short', day: 'numeric' });
   const promptOf = (p) => (typeof p.prompt === 'function' ? p.prompt() : p.prompt);
   const dupe = (p) => LIB.filter((x) => x.title === p.title).length > 1;
+  // Source = how many texts: Single (1), Paired (2), Multiple (3+), Multimodal (includes video or audio)
+  const srcOf = (p) => (p.mm ? 'Multimodal' : p.passages.length === 1 ? 'Single' : p.passages.length === 2 ? 'Paired' : 'Multiple');
   function list() {
-    let r = LIB.filter((p) => (!grade || p.grade === +grade) && (!ty || p.ty === ty) && (!use || (use === 'used' ? p.uses.length : !p.uses.length)) && (!q || (p.title + ' ' + p.passages.join(' ')).toLowerCase().includes(q)));
+    let r = LIB.filter((p) => (!grade || p.grade === +grade) && (!ty || p.ty === ty) && (!use || (use === 'used' ? p.uses.length : !p.uses.length)) && (!src || srcOf(p) === src) && (!q || p.title.toLowerCase().includes(q)));
     const by = { recent: (a, b) => b.edited.localeCompare(a.edited), title: (a, b) => a.title.localeCompare(b.title) || b.edited.localeCompare(a.edited), grade: (a, b) => a.grade - b.grade || a.title.localeCompare(b.title), used: (a, b) => b.uses.length - a.uses.length || b.edited.localeCompare(a.edited) };
     return r.sort(by[sort]);
   }
@@ -5192,22 +5196,22 @@ function arSummary(a) {
   function render() {
     $('dsGrades').innerHTML = [['', 'All'], ...[2, 3, 4, 5, 6, 7, 8].map((g) => [String(g), String(g)])].map(([v, l]) => `<button type="button" data-dsgrade="${v}" aria-pressed="${grade === v}">${l}</button>`).join('');
     $('dsTypes').innerHTML = [['', 'All'], ...Object.entries(TY)].map(([v, l]) => `<button type="button" data-dsty="${v}" aria-pressed="${ty === v}">${l}</button>`).join('');
-    const r = list(), filtered = grade || ty || use || q;
+    const r = list(), filtered = grade || ty || use || src || q;
     $('dsCount').innerHTML = `<b>${r.length}</b> of ${LIB.length} prompts`; $('dsClear').hidden = !filtered;
     document.querySelectorAll('[data-dsview]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dsview === view)));
     if (!r.length) { $('dsList').innerHTML = '<div class="ma-empty"><b>No prompts match.</b>Try another grade or type, or clear the filters.</div>'; return; }
     const meta = (p) => `<span class="ds-ty ty-${p.ty}">${TY[p.ty]}</span><span>Edited ${fmt(p.edited)}</span>${dupe(p) ? '<span>· same title as another prompt</span>' : ''}`;
     if (view === 'list') {
-      $('dsList').innerHTML = `<div class="ds-row ds-head" aria-hidden="true"><span>Prompt</span><span>Grade</span><span>Passages</span><span>Use</span><span></span></div>` + r.map((p) => `<div class="ds-row">
+      $('dsList').innerHTML = `<div class="ds-row ds-head" aria-hidden="true"><span>Prompt</span><span>Grade</span><span>Source</span><span>Use</span><span></span></div>` + r.map((p) => `<div class="ds-row">
         <div class="ds-t"><b>${esc(p.title)}</b><small>${meta(p)}</small></div>
-        <div class="ds-g">${p.grade}<small>Grade</small></div>
-        <div class="ds-p">${p.passages.map(esc).join(' · ')}<small>${p.passages.length === 1 ? 'Single passage' : p.passages.length + ' passages'}</small></div>
+        <div class="ds-g">${p.grade}</div>
+        <div class="ds-p"><span class="ds-src">${srcOf(p)}</span></div>
         <div class="ds-u">${useCell(p)}</div>
         <div class="ds-act">${acts(p)}</div></div>`).join('');
     } else {
       $('dsList').innerHTML = `<div class="ds-cards">${r.map((p) => `<article class="ds-card"><div class="ds-t"><b>${esc(p.title)}</b><small>${meta(p)}</small></div>
-        <div class="ds-facts"><span><b>${p.grade}</b>Grade</span><span><b>${p.passages.length}</b>${p.passages.length === 1 ? 'Passage' : 'Passages'}</span><span><b>${p.uses.length ? p.uses[0][2].toFixed(1) : '—'}</b>${p.uses.length ? 'Last avg / 5' : 'Not assigned'}</span></div>
-        <div class="ds-p">${p.passages.map(esc).join(' · ')}</div><div class="ds-act">${acts(p)}</div></article>`).join('')}</div>`;
+        <div class="ds-facts"><span><b>${p.grade}</b>Grade</span><span><b>${srcOf(p)}</b>Source</span><span><b>${p.uses.length ? p.uses[0][2].toFixed(1) : '—'}</b>${p.uses.length ? 'Last avg / 5' : 'Not assigned'}</span></div>
+        <div class="ds-act">${acts(p)}</div></article>`).join('')}</div>`;
     }
   }
   const dlg = (p, body, foot) => {
@@ -5268,7 +5272,8 @@ function arSummary(a) {
   $('dsSearch').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); render(); });
   $('dsUse').addEventListener('change', (e) => { use = e.target.value; render(); });
   $('dsSort').addEventListener('change', (e) => { sort = e.target.value; render(); });
-  $('dsClear').addEventListener('click', () => { grade = ty = use = q = ''; $('dsSearch').value = ''; $('dsUse').value = ''; render(); });
+  $('dsClear').addEventListener('click', () => { grade = ty = use = src = q = ''; $('dsSearch').value = ''; $('dsUse').value = ''; $('dsSrc').value = ''; render(); });
+  $('dsSrc').addEventListener('change', (e) => { src = e.target.value; render(); });
   window.renderTpDesigner = render;
 })();
 
