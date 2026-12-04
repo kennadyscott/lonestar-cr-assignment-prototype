@@ -1803,6 +1803,51 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
   .ma-act { grid-column: 1 / -1; justify-content: flex-start; }
 }
 @media (max-width: 600px) { .ma-row { grid-template-columns: minmax(0, 1fr); } .ma-filters { padding: 12px 14px; } .ma-row { padding: 14px; } }
+/* ---- Teacher: CR Studio → ECR Designer (Dec 4 redesign: filterable library, list or cards, Assign/Preview) ---- */
+.ds-filters { display: flex; align-items: flex-end; gap: 12px 18px; flex-wrap: wrap; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.ds-search { width: min(360px, 100%); }
+.ds-fg { display: grid; gap: 6px; }
+.ds-fg > span { font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ds-fg .ma-types button { height: 34px; }
+.ds-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 20px; border-bottom: 1px solid var(--border); background: #fafcfd; font-size: 13.5px; color: var(--muted); }
+.ds-bar #dsCount b { color: var(--text); }
+.ds-ty { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.ty-arg { background: #e5edfb; color: #2350a8; } .ty-opin { background: #fde6f0; color: #a3245e; } .ty-info { background: #e1f4fb; color: #0a6a8a; } .ty-narr { background: #f1e8fd; color: #6a2fc0; }
+.ds-row { display: grid; grid-template-columns: minmax(260px, 2.4fr) 70px minmax(160px, 1.6fr) minmax(150px, 1.2fr) auto; gap: 16px; align-items: center; padding: 13px 20px; border-bottom: 1px solid #edf2f5; }
+.ds-row:last-child { border-bottom: 0; }
+.ds-row:hover { background: #fafcfd; }
+.ds-head { padding-block: 10px; background: #fafcfd; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ds-head:hover { background: #fafcfd; }
+.ds-t b { display: block; font-size: 15px; color: var(--navy); line-height: 1.3; }
+.ds-t small { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; font-size: 12px; color: var(--muted); }
+.ds-g { font-size: 14px; font-weight: 700; color: var(--text); }
+.ds-g small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); }
+.ds-p { font-size: 13px; color: var(--text); line-height: 1.45; min-width: 0; }
+.ds-p small { display: block; color: var(--muted); font-size: 12px; }
+.ds-u { font-size: 13px; color: var(--text); }
+.ds-u small { display: block; color: var(--muted); font-size: 12px; }
+.ds-u .new { color: var(--muted); }
+.ds-act { display: flex; gap: 6px; justify-content: flex-end; }
+.ds-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; padding: 16px 20px 20px; }
+.ds-card { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: #fff; align-content: start; }
+.ds-card:hover { border-color: #b9d8e6; }
+.ds-card .ds-t b { font-size: 16px; }
+.ds-card .ds-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px 0; border-block: 1px solid #edf2f5; font-size: 12px; color: var(--muted); }
+.ds-card .ds-facts b { display: block; font-size: 14px; color: var(--text); }
+.ds-card .ds-act { justify-content: flex-start; }
+.ds-dlg { width: min(720px, calc(100% - 24px)); }
+.ds-dlg header .t2-kind { width: 44px; height: 44px; background: #7a3bd0; }
+.ds-dlg .tp-dlg-body { display: grid; gap: 14px; padding-bottom: 18px; }
+.ds-sec h3 { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ds-sec p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+.ds-psg { display: grid; gap: 6px; }
+.ds-psg span { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-weight: 600; }
+.ds-psg span i { width: 22px; height: 22px; border-radius: 50%; background: #0d4257; color: #fff; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; }
+.ds-hist { display: grid; gap: 6px; font-size: 13.5px; }
+.ds-hist div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; background: #f6f9fb; }
+.ds-dlg footer { margin-top: 0; }
+@media (max-width: 1100px) { .ds-head { display: none; } .ds-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 18px; } .ds-row .ds-t, .ds-row .ds-act { grid-column: 1 / -1; } .ds-row .ds-act { justify-content: flex-start; } }
+@media (max-width: 600px) { .ds-row { grid-template-columns: minmax(0, 1fr); } .ds-filters, .ds-bar, .ds-row { padding-left: 14px; padding-right: 14px; } }
 /* Prototype switch: Student / Teacher, on every screen */
 .role-switch { position: fixed; z-index: 80; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #fff8e6; border: 1px solid rgba(245,180,0,.55); box-shadow: 0 6px 20px rgba(13,66,87,.18); font-family: "Manrope", system-ui, sans-serif; }
 .role-switch > span { padding: 0 6px 0 10px; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #8a6a1c; text-transform: uppercase; }
@@ -1911,7 +1956,7 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
       <button type="button" aria-expanded="false" data-tsub="tSubLang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h9M8.5 3v2M6 5c.5 4 3 7 6 8.5M11 5c-.6 4-3.3 7.5-7 9M13 21l4-9 4 9M14.5 18h5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t-label">Language Bridge</span><svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="t-sub" id="tSubLang" hidden><button type="button" data-tpage="translations">Translations</button></div>
       <button type="button" aria-expanded="false" data-tsub="tSubStudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16Z" stroke-linejoin="round"/><path d="m13 7 4 4"/></svg><span class="t-label">CR Studio</span><svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="t-sub" id="tSubStudio" hidden><button type="button" data-tpage="assign">Assign a passage</button><button type="button" data-tpage="quickwrite">Quick Write</button></div>
+      <div class="t-sub" id="tSubStudio" hidden><button type="button" data-tpage="scrdesigner">SCR Designer</button><button type="button" data-tpage="designer">ECR Designer</button></div>
       <button type="button" data-tpage="assignments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3" stroke-linecap="round"/></svg><span class="t-label">My Assignments</span></button>
       <button type="button" data-tpage="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" stroke-linecap="round"/></svg><span class="t-label">Crystal Reports</span></button>
     </div>
@@ -1944,7 +1989,7 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
         <div class="t2-head-acts">
           <label for="tClass" hidden>Class</label>
           <select class="t2-select" id="tClass"><option value="all">All classes</option><option value="p1">3rd Grade ELA · Period 1</option><option value="p3">4th Grade ELA · Period 3</option></select>
-          <button class="t-btn t-primary t2-big" type="button" data-ttoast="New assignment opens CR Studio in the live site."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>New assignment</button>
+          <button class="t-btn t-primary t2-big" type="button" data-tpage="designer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>New assignment</button>
         </div>
       </header>
 
@@ -2039,7 +2084,7 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
       <header class="t2-head">
         <span class="t2-head-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3" stroke-linecap="round"/></svg></span>
         <div class="t2-head-tx"><h1>My Assignments</h1><p>Everything you've assigned, with what needs you on each one.</p></div>
-        <div class="t2-head-acts"><button class="t-btn t-primary t2-big" type="button" data-ttoast="New assignment opens CR Studio in the live site."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>New assignment</button></div>
+        <div class="t2-head-acts"><button class="t-btn t-primary t2-big" type="button" data-tpage="designer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>New assignment</button></div>
       </header>
 
       <div class="ma-bar">
@@ -2064,6 +2109,30 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
       <header><div class="tp-dlg-tt"><h2 id="maDlgT"></h2><p id="maDlgS"></p></div><button class="tp-x" type="button" id="maDlgX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg></button></header>
       <div class="tp-dlg-body" id="maDlgB"></div>
       <footer><button class="t-btn tp-soft" type="button" id="maDlgC">Cancel</button><button class="t-btn t-primary" type="submit" id="maDlgOk"></button></footer>
+    </form></dialog>
+    <div class="tp" id="tpDesigner" hidden>
+      <header class="t2-head">
+        <span class="t2-head-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16Z" stroke-linejoin="round"/><path d="m13 7 4 4"/></svg></span>
+        <div class="t2-head-tx"><h1>ECR Designer</h1><p>Your extended constructed response prompts. Preview one, assign it, or build a new one.</p></div>
+        <div class="t2-head-acts"><button class="t-btn t-primary t2-big" type="button" data-ttoast="Create ECR opens the ECR builder in the live site."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Create ECR</button></div>
+      </header>
+      <section class="t2-card">
+        <div class="ds-filters">
+          <label class="ar-search ds-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4" stroke-linecap="round"/></svg><input id="dsSearch" type="search" placeholder="Search titles and passages…" aria-label="Search titles and passages"></label>
+          <div class="ds-fg"><span>Grade</span><div class="ma-types" role="group" aria-label="Grade" id="dsGrades"></div></div>
+          <div class="ds-fg"><span>Prompt type</span><div class="ma-types" role="group" aria-label="Prompt type" id="dsTypes"></div></div>
+          <div class="ds-fg"><span>Use</span><select class="tp-in ma-sel" id="dsUse" aria-label="Use"><option value="">Any</option><option value="used">Assigned before</option><option value="new">Never assigned</option></select></div>
+          <div class="ds-fg"><span>Sort</span><select class="tp-in ma-sel" id="dsSort" aria-label="Sort"><option value="recent">Recently edited</option><option value="title">Title A–Z</option><option value="grade">Grade</option><option value="used">Most assigned</option></select></div>
+        </div>
+        <div class="ds-bar"><span id="dsCount"></span><button class="t2-link" type="button" id="dsClear" hidden>Clear filters</button><span class="t2-grow"></span>
+          <div class="tp-seg" role="group" aria-label="View"><button type="button" data-dsview="list" aria-pressed="true">List</button><button type="button" data-dsview="cards" aria-pressed="false">Cards</button></div></div>
+        <div id="dsList"></div>
+      </section>
+    </div>
+    <dialog class="tp-dlg ds-dlg" id="dsDlg" aria-labelledby="dsDlgT"><form id="dsDlgF" novalidate>
+      <header><span class="t2-kind" id="dsDlgK" aria-hidden="true">ECR</span><div class="tp-dlg-tt"><h2 id="dsDlgT"></h2><p id="dsDlgS"></p></div><button class="tp-x" type="button" id="dsDlgX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg></button></header>
+      <div class="tp-dlg-body" id="dsDlgB"></div>
+      <footer id="dsDlgFoot"></footer>
     </form></dialog>
     <div class="tp" id="tpResults" hidden>
       <div class="ar-crumb"><button class="t2-link" type="button" data-tpage="home">Home</button><span>/</span><button class="t2-link" type="button" data-tpage="assignments">My Assignments</button><span>/</span><span>Assignment Results</span></div>
@@ -5075,13 +5144,132 @@ function arSummary(a) {
   $('maMenu').addEventListener('keydown', (e) => { const items = [...$('maMenu').querySelectorAll('button')], i = items.indexOf(document.activeElement);
     if (e.key === 'Escape') { const b = document.querySelector('.ma-more[aria-expanded="true"]'); closeMenu(); if (b) b.focus(); }
     if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); } if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); } });
-  document.addEventListener('click', (e) => { if (!$('maMenu').hidden && !e.target.closest('#maMenu') && !e.target.closest('[data-more]')) closeMenu(); });
+  document.addEventListener('click', (e) => { if (!$('maMenu').hidden && !e.target.closest('#maMenu') && !e.target.closest('[data-more]') && !e.target.closest('[data-dsmore]')) closeMenu(); });
   addEventListener('scroll', closeMenu, { passive: true });
   $('maSearch').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); render(); });
   $('maClass').addEventListener('change', (e) => { cls = e.target.value; render(); });
   $('maScope').addEventListener('change', (e) => { scope = e.target.value; tab = 'all'; render(); });
   $('maNeed').addEventListener('change', (e) => { need = e.target.checked; render(); });
   window.renderTpAssign = render;
+  window.maAddAssignment = (row) => { extra.push(row); };
+})();
+
+// ================= Teacher: ECR Designer (Dec 4; sample prompt library, nothing is saved) =================
+(() => {
+  const TY = { arg: 'Argumentative', opin: 'Opinion', info: 'Informational', narr: 'Narrative' };
+  const P = (id, title, ty, grade, passages, prompt, edited, uses = [], extra = {}) => ({ id, title, ty, grade, passages, prompt, edited, uses, ...extra });
+  const LIB = [
+    P('rewards', 'Rewards and Consequences', 'opin', 3, ['Gold Stars for Everyone?', 'The Class Pet Problem'], 'Should students earn rewards for good behavior? Use details from both passages to support your opinion.', '2026-12-03', [], { scheduled: 'Dec 8' }),
+    P('trying', 'Trying Again', 'narr', 4, ['The First Bike Ride', 'Mistakes Make Us Stronger'], 'Write a story about a character who fails at something and decides to try again. Use details from the passages.', '2026-12-02'),
+    P('influence1', 'Influence Choices', 'info', 3, ['What Makes Us Choose?', 'Ads All Around Us'], 'Explain how ads and friends can influence the choices people make. Use details from both passages.', '2026-12-01'),
+    P('influence2', 'Influence Choices', 'info', 3, ['Ads All Around Us', 'Thinking for Yourself'], 'Explain how people can make their own choices even when others try to influence them. Use details from both passages.', '2026-11-30'),
+    P('plans', 'When Plans Go Wrong', 'opin', 3, ['The Rainy Field Trip', 'Plan B'], 'Is it better to make a backup plan or to go with the flow? Give your opinion with reasons from the passages.', '2026-11-29'),
+    P('stadium', 'The Stadium Deal', 'arg', 7, ['A New Home for the Hawks', 'Who Pays for Stadiums?'], 'Should cities use public money to build sports stadiums? Write an argument using evidence from both sources.', '2026-11-28'),
+    P('sounds', 'The Sounds of a Busy Day', 'arg', 3, ['The Sounds of a Busy Day', 'The Power of Quiet'], () => typePrompts.arg.question, '2026-11-17', [['Period 1', 'Nov 18 – Dec 2', 3.0]]),
+    P('lantern', 'The Brave Little Lantern', 'narr', 4, ['The Brave Little Lantern'], 'Write a story about a little lantern that has to be brave. Describe what happens, and what the characters do, think and feel.', '2026-11-16', [['Period 3', 'Nov 18 – Nov 25', 3.6]]),
+    P('frog', 'The Life Cycle of a Frog', 'info', 3, ['From Egg to Frog', 'Life in the Pond'], 'Explain how a frog changes during its life. Use details from both passages.', '2026-10-30', [['Period 1', 'Nov 3 – Nov 10', 3.4], ['Period 1 (last year)', 'Mar 4 – Mar 11', 3.1]]),
+    P('fair', 'The Big Science Fair', 'narr', 4, ['The Volcano That Wouldn\'t Erupt'], 'Write a story about a student getting ready for a science fair. Show how the character solves a problem.', '2026-11-26', [], { scheduled: 'Dec 9' }),
+    P('magic', 'Magic Gifts for Kind and Greedy Hearts', 'narr', 3, ['Gus and the Magic Mill'], 'Write a narrative telling what happens when the red fox comes back to Gus\'s door the next day. Use details from the passage.', '2026-10-27', [['Period 1', 'Oct 27', 3.2]]),
+    P('laws', 'How Laws Shape Communities', 'info', 5, ['Rules of the Road', 'Why We Have Laws'], 'Explain how laws help communities stay safe and fair. Use details from both passages.', '2026-11-02'),
+    P('recess', 'Should Recess Be Longer?', 'opin', 2, ['Time to Play', 'Brain Breaks'], 'Should recess be longer? Tell your opinion and give reasons from the passages.', '2026-11-20', [['Period 1', 'Nov 20 – Nov 24', 2.8]]),
+    P('ocean', 'The Ocean Cleanup Debate', 'arg', 6, ['Plastic in the Pacific', 'Can Machines Clean the Sea?'], 'Should governments pay for large ocean cleanup machines? Write an argument using evidence from both sources.', '2026-11-12'),
+    P('screens', 'A Day Without Screens', 'opin', 4, ['Unplugged Saturday', 'Screens Can Help Us Learn'], 'Would a day without screens be good for kids? Give your opinion with reasons from both passages.', '2026-11-08'),
+    P('map', 'The Mystery of the Missing Map', 'narr', 5, ['The Old Lighthouse'], 'Write a mystery story about finding a missing map. Use details about the setting from the passage.', '2026-10-21'),
+    P('energy', 'Energy Choices for Our Town', 'arg', 8, ['Wind on the Prairie', 'The Case for Solar'], 'Which energy source should your town choose? Write an argument using evidence from both sources.', '2026-10-18'),
+    P('quiet', 'The Power of Quiet', 'info', 3, ['The Power of Quiet'], 'Explain why quiet is important for people. Use details from the passage.', '2026-10-12', [['Period 1', 'Oct 13 – Oct 17', 3.3]])
+  ];
+  let grade = '', ty = '', use = '', sort = 'recent', q = '', view = 'list', cur = null;
+  const fmt = (iso) => new Date(iso + 'T12:00').toLocaleDateString([], { month: 'short', day: 'numeric' });
+  const promptOf = (p) => (typeof p.prompt === 'function' ? p.prompt() : p.prompt);
+  const dupe = (p) => LIB.filter((x) => x.title === p.title).length > 1;
+  function list() {
+    let r = LIB.filter((p) => (!grade || p.grade === +grade) && (!ty || p.ty === ty) && (!use || (use === 'used' ? p.uses.length : !p.uses.length)) && (!q || (p.title + ' ' + p.passages.join(' ')).toLowerCase().includes(q)));
+    const by = { recent: (a, b) => b.edited.localeCompare(a.edited), title: (a, b) => a.title.localeCompare(b.title) || b.edited.localeCompare(a.edited), grade: (a, b) => a.grade - b.grade || a.title.localeCompare(b.title), used: (a, b) => b.uses.length - a.uses.length || b.edited.localeCompare(a.edited) };
+    return r.sort(by[sort]);
+  }
+  const useCell = (p) => p.uses.length ? `${p.uses.length === 1 ? 'Assigned once' : `Assigned ${p.uses.length} times`}<small>Last: ${esc(p.uses[0][0])} · avg ${p.uses[0][2].toFixed(1)} / 5</small>` : p.scheduled ? `Scheduled<small>Opens ${p.scheduled}</small>` : '<span class="new">Never assigned</span>';
+  const acts = (p) => `<button class="t-btn" type="button" data-dsprev="${p.id}">Preview</button><button class="t-btn t-primary" type="button" data-dsassign="${p.id}">Assign</button><button class="ma-more" type="button" data-dsmore="${p.id}" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for ${esc(p.title)}">⋯</button>`;
+  function render() {
+    $('dsGrades').innerHTML = [['', 'All'], ...[2, 3, 4, 5, 6, 7, 8].map((g) => [String(g), String(g)])].map(([v, l]) => `<button type="button" data-dsgrade="${v}" aria-pressed="${grade === v}">${l}</button>`).join('');
+    $('dsTypes').innerHTML = [['', 'All'], ...Object.entries(TY)].map(([v, l]) => `<button type="button" data-dsty="${v}" aria-pressed="${ty === v}">${l}</button>`).join('');
+    const r = list(), filtered = grade || ty || use || q;
+    $('dsCount').innerHTML = `<b>${r.length}</b> of ${LIB.length} prompts`; $('dsClear').hidden = !filtered;
+    document.querySelectorAll('[data-dsview]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dsview === view)));
+    if (!r.length) { $('dsList').innerHTML = '<div class="ma-empty"><b>No prompts match.</b>Try another grade or type, or clear the filters.</div>'; return; }
+    const meta = (p) => `<span class="ds-ty ty-${p.ty}">${TY[p.ty]}</span><span>Edited ${fmt(p.edited)}</span>${dupe(p) ? '<span>· same title as another prompt</span>' : ''}`;
+    if (view === 'list') {
+      $('dsList').innerHTML = `<div class="ds-row ds-head" aria-hidden="true"><span>Prompt</span><span>Grade</span><span>Passages</span><span>Use</span><span></span></div>` + r.map((p) => `<div class="ds-row">
+        <div class="ds-t"><b>${esc(p.title)}</b><small>${meta(p)}</small></div>
+        <div class="ds-g">${p.grade}<small>Grade</small></div>
+        <div class="ds-p">${p.passages.map(esc).join(' · ')}<small>${p.passages.length === 1 ? 'Single passage' : p.passages.length + ' passages'}</small></div>
+        <div class="ds-u">${useCell(p)}</div>
+        <div class="ds-act">${acts(p)}</div></div>`).join('');
+    } else {
+      $('dsList').innerHTML = `<div class="ds-cards">${r.map((p) => `<article class="ds-card"><div class="ds-t"><b>${esc(p.title)}</b><small>${meta(p)}</small></div>
+        <div class="ds-facts"><span><b>${p.grade}</b>Grade</span><span><b>${p.passages.length}</b>${p.passages.length === 1 ? 'Passage' : 'Passages'}</span><span><b>${p.uses.length ? p.uses[0][2].toFixed(1) : '—'}</b>${p.uses.length ? 'Last avg / 5' : 'Not assigned'}</span></div>
+        <div class="ds-p">${p.passages.map(esc).join(' · ')}</div><div class="ds-act">${acts(p)}</div></article>`).join('')}</div>`;
+    }
+  }
+  const dlg = (p, body, foot) => {
+    cur = p; $('dsDlgK').style.background = { arg: '#2350a8', opin: '#a3245e', info: '#0a7ea4', narr: '#6a2fc0' }[p.ty];
+    $('dsDlgT').textContent = p.title; $('dsDlgS').textContent = `${TY[p.ty]} · Grade ${p.grade} · Edited ${fmt(p.edited)}`;
+    $('dsDlgB').innerHTML = body; $('dsDlgFoot').innerHTML = foot; if (!$('dsDlg').open) $('dsDlg').showModal();
+  };
+  function preview(p) {
+    dlg(p, `<div class="ds-sec"><h3>Student prompt</h3><p>${esc(promptOf(p))}</p></div>
+      <div class="ds-sec"><h3>${p.passages.length === 1 ? 'Passage' : 'Passages'}</h3><div class="ds-psg">${p.passages.map((t, i) => `<span><i>${i + 1}</i>${esc(t)}</span>`).join('')}</div></div>
+      <div class="ds-sec"><h3>Rubric</h3><p>STAAR ECR rubric: Development &amp; Organization of Ideas (0–3), Conventions (0–2). 5 points.</p></div>
+      <div class="ds-sec"><h3>Where you've used it</h3>${p.uses.length ? `<div class="ds-hist">${p.uses.map((u) => `<div><span>${esc(u[0])} · ${esc(u[1])}</span><b>avg ${u[2].toFixed(1)} / 5</b></div>`).join('')}</div>` : `<p style="color:var(--muted)">${p.scheduled ? 'Scheduled to open ' + p.scheduled + '.' : 'Not assigned yet.'}</p>`}</div>`,
+      `<button class="t-btn tp-soft" type="button" data-dsclose>Close</button><button class="t-btn" type="button" data-ttoast="Edit opens this prompt in the ECR builder.">Edit</button><button class="t-btn t-primary" type="button" data-dsassign="${p.id}">Assign</button>`);
+  }
+  function assign(p) {
+    dlg(p, `<div class="ds-sec"><h3>Classes</h3><div class="tp-chips" style="margin-top:0">${[['p1', '3rd Grade ELA · Period 1'], ['p3', '4th Grade ELA · Period 3']].map(([v, l]) => `<label><input type="checkbox" name="dsCls" value="${v}" ${(p.grade <= 3 ? v === 'p1' : v === 'p3') ? 'checked' : ''}>${l}</label>`).join('')}</div></div>
+      <div class="tp-row2" style="padding:0;border:0;gap:14px"><div class="tp-field"><label for="dsOpen">Opens</label><input class="tp-in" type="date" id="dsOpen" value="2026-12-07"></div><div class="tp-field"><label for="dsDue">Due</label><input class="tp-in" type="date" id="dsDue" value="2026-12-11"></div></div>
+      <label class="ma-need"><input type="checkbox" id="dsQs" checked> Include the reading question set before the essay (ECR + Q)</label>
+      <p class="tp-err" id="dsErr" role="alert"></p>`,
+      `<button class="t-btn tp-soft" type="button" data-dsclose>Cancel</button><button class="t-btn t-primary" type="submit">Assign</button>`);
+  }
+  $('dsDlgF').addEventListener('submit', (e) => {
+    e.preventDefault(); const p = cur, cls = [...document.querySelectorAll('input[name="dsCls"]:checked')].map((x) => x.value), o = $('dsOpen').value, d = $('dsDue').value;
+    if (!cls.length) { $('dsErr').textContent = 'Choose at least one class.'; return; }
+    if (!o || !d) { $('dsErr').textContent = 'Choose when it opens and when it is due.'; return; }
+    if (d < o) { $('dsErr').textContent = 'The due date must be on or after the day it opens.'; return; }
+    window.maAddAssignment({ id: 'as' + Date.now(), k: 'ecr', title: p.title, sub: TY[p.ty], cls: cls.length > 1 ? 'both' : cls[0], assigned: o, due: d, of: cls.length > 1 ? 12 : cls[0] === 'p1' ? 7 : 5, done: 0, avg: null, max: 5 });
+    p.scheduled = fmt(o); $('dsDlg').close(); render();
+    const t = $('tToast'); t.innerHTML = `Assigned "${esc(p.title)}". It's in My Assignments under ${o > '2026-12-04' ? 'Upcoming' : 'Open'}. (Prototype: nothing was saved.)`; t.classList.add('t-show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('t-show'), 3200);
+  });
+  $('dsDlg').addEventListener('click', (e) => { if (e.target.closest('[data-dsclose]')) $('dsDlg').close(); const a = e.target.closest('[data-dsassign]'); if (a) assign(cur); });
+  $('dsDlgX').addEventListener('click', () => $('dsDlg').close());
+  // More menu reuses the My Assignments menu style
+  function more(btn) {
+    const p = LIB.find((x) => x.id === btn.dataset.dsmore), m = $('maMenu');
+    document.querySelectorAll('[aria-expanded="true"][data-dsmore]').forEach((b) => b.setAttribute('aria-expanded', 'false')); btn.setAttribute('aria-expanded', 'true');
+    m.innerHTML = `<button type="button" role="menuitem" data-dsm="edit">Edit prompt</button><button type="button" role="menuitem" data-dsm="dup">Duplicate</button><button type="button" role="menuitem" data-dsm="share">Share with my school</button><hr><button type="button" role="menuitem" class="danger" data-dsm="del">Delete…</button>`;
+    m.dataset.for = p.id; m.hidden = false; const b = btn.getBoundingClientRect(), r = m.getBoundingClientRect(), z = parseFloat(getComputedStyle($('teacherView')).zoom) || 1;
+    m.style.top = Math.min(innerHeight - r.height - 8, b.bottom + 6) / z + 'px'; m.style.left = Math.max(8, b.right - r.width) / z + 'px'; m.querySelector('button').focus();
+  }
+  $('maMenu').addEventListener('click', (e) => {
+    const k = e.target.closest('[data-dsm]'); if (!k) return; const p = LIB.find((x) => x.id === $('maMenu').dataset.for); $('maMenu').hidden = true;
+    const toast = (m) => { const t = $('tToast'); t.textContent = m; t.classList.add('t-show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('t-show'), 2600); };
+    if (k.dataset.dsm === 'edit') toast('Edit opens this prompt in the ECR builder.');
+    if (k.dataset.dsm === 'share') toast(`Shared "${p.title}" with Dallas Mavs Elementary. (Prototype: nothing was saved.)`);
+    if (k.dataset.dsm === 'dup') { LIB.unshift({ ...p, id: p.id + Date.now(), title: p.title + ' (copy)', edited: '2026-12-04', uses: [], scheduled: null }); sort = 'recent'; $('dsSort').value = 'recent'; render(); toast(`Made a copy of "${p.title}".`); }
+    if (k.dataset.dsm === 'del') dlg(p, `<p style="margin:0;font-size:14.5px">${p.uses.length ? `This prompt has been assigned ${p.uses.length === 1 ? 'once' : p.uses.length + ' times'}. Past results stay in My Assignments.` : 'It has never been assigned.'} This can't be undone in the live site.</p>`, `<button class="t-btn tp-soft" type="button" data-dsclose>Cancel</button><button class="t-btn t-primary" type="button" id="dsDel" style="background:#a8352a;border-color:#a8352a">Delete prompt</button>`);
+  });
+  $('dsDlg').addEventListener('click', (e) => { if (e.target.id === 'dsDel') { LIB.splice(LIB.indexOf(cur), 1); $('dsDlg').close(); render(); } });
+  $('tpDesigner').addEventListener('click', (e) => {
+    const g = e.target.closest('[data-dsgrade]'); if (g) { grade = g.dataset.dsgrade; render(); return; }
+    const t = e.target.closest('[data-dsty]'); if (t) { ty = t.dataset.dsty; render(); return; }
+    const v = e.target.closest('[data-dsview]'); if (v) { view = v.dataset.dsview; render(); return; }
+    const p = e.target.closest('[data-dsprev]'); if (p) { preview(LIB.find((x) => x.id === p.dataset.dsprev)); return; }
+    const a = e.target.closest('[data-dsassign]'); if (a) { assign(LIB.find((x) => x.id === a.dataset.dsassign)); return; }
+    const m = e.target.closest('[data-dsmore]'); if (m) { if (m.getAttribute('aria-expanded') === 'true') { $('maMenu').hidden = true; m.setAttribute('aria-expanded', 'false'); } else more(m); }
+  });
+  $('dsSearch').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); render(); });
+  $('dsUse').addEventListener('change', (e) => { use = e.target.value; render(); });
+  $('dsSort').addEventListener('change', (e) => { sort = e.target.value; render(); });
+  $('dsClear').addEventListener('click', () => { grade = ty = use = q = ''; $('dsSearch').value = ''; $('dsUse').value = ''; render(); });
+  window.renderTpDesigner = render;
 })();
 
 // ================= Teacher home v2 (Dec 3): built around what the teacher should do; sample data only =================
@@ -5275,21 +5463,21 @@ function arSummary(a) {
   // ---- Prototype switch: Student / Teacher ----
   let lastStudentHash = '#home';
   // Teacher pages built so far. Others in the menu say they're not built yet.
-  const TPAGES = { home: 'tpHome', students: 'tpStudents', results: 'tpResults', assignments: 'tpAssign' };
-  const TPARENT = { students: 'tSubClass' };
+  const TPAGES = { home: 'tpHome', students: 'tpStudents', results: 'tpResults', assignments: 'tpAssign', designer: 'tpDesigner' };
+  const TPARENT = { students: 'tSubClass', designer: 'tSubStudio' };
   const TNAV = { results: 'assignments' };   // which menu item lights up
   window.showTeacher = (navigate = true, pg) => {
     pg = pg || (location.hash.startsWith('#teacher-') ? location.hash.slice(9) : 'home');
     let base = pg.split('-')[0]; const arg = pg.slice(base.length + 1);
     if (!TPAGES[base]) { pg = base = 'home'; }
     hidePop(); closeFeedback();
-    if (base === 'home') renderTeacher(); else if (base === 'students') renderTpStudents(); else if (base === 'results') renderTpResults(arg); else if (base === 'assignments') renderTpAssign();
+    if (base === 'home') renderTeacher(); else if (base === 'students') renderTpStudents(); else if (base === 'results') renderTpResults(arg); else if (base === 'assignments') renderTpAssign(); else if (base === 'designer') renderTpDesigner();
     Object.entries(TPAGES).forEach(([k, id]) => { $(id).hidden = k !== base; });
     const navKey = TNAV[base] || base;
     document.querySelectorAll('#teacherView [data-tpage]').forEach((b) => { if (b.dataset.tpage === navKey) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     if (TPARENT[base]) { $(TPARENT[base]).hidden = false; document.querySelector(`[data-tsub="${TPARENT[base]}"]`).setAttribute('aria-expanded', 'true'); }
     setPageView('teacher'); $('teacherView').classList.remove('t-open');
-    document.title = base === 'students' ? 'LoneStar CR · Manage students' : base === 'results' ? 'LoneStar CR · Assignment Results' : base === 'assignments' ? 'LoneStar CR · My Assignments' : 'LoneStar CR · Teacher Home';
+    document.title = base === 'students' ? 'LoneStar CR · Manage students' : base === 'results' ? 'LoneStar CR · Assignment Results' : base === 'assignments' ? 'LoneStar CR · My Assignments' : base === 'designer' ? 'LoneStar CR · ECR Designer' : 'LoneStar CR · Teacher Home';
     window.scrollTo(0, 0);
     const h = pg === 'home' ? '#teacher' : '#teacher-' + pg;
     if (navigate && location.hash !== h) history.pushState(null, '', h);
