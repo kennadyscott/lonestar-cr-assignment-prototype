@@ -1114,11 +1114,12 @@ body[data-band="9-12"] #scrView .scr-intro { display: none; }
 
 /* ================= Teacher home (makeover of the current teacher dashboard; same pieces, new style) ================= */
 .topbar[hidden], #teacherView[hidden] { display: none !important; }
-#teacherView { --t-rail: 244px; display: grid; grid-template-columns: var(--t-rail) minmax(0, 1fr); min-height: 100vh; background: var(--bg); font-family: "Manrope", system-ui, sans-serif; color: var(--text); line-height: 1.5; transition: grid-template-columns .2s; }
+/* Teacher side is shown at 90% (Kennady, Dec 4: "I prefer 90% as the standard"). Heights that fill the screen divide by the same factor. */
+#teacherView { --tz: .9; zoom: var(--tz); --t-rail: 244px; display: grid; grid-template-columns: var(--t-rail) minmax(0, 1fr); min-height: calc(100vh / var(--tz)); background: var(--bg); font-family: "Manrope", system-ui, sans-serif; color: var(--text); line-height: 1.5; transition: grid-template-columns .2s; }
 #teacherView.t-collapsed { --t-rail: 76px; }
 #teacherView button { font-family: inherit; cursor: pointer; }
 #teacherView button:focus-visible, #teacherView select:focus-visible, #teacherView textarea:focus-visible, #teacherView a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
-.t-rail { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 6px; padding: 20px 12px 16px; background: linear-gradient(180deg, #0d4257 0%, #082d3d 100%); color: #cfe3ec; overflow: hidden; }
+.t-rail { position: sticky; top: 0; height: calc(100vh / var(--tz)); display: flex; flex-direction: column; gap: 6px; padding: 20px 12px 16px; background: linear-gradient(180deg, #0d4257 0%, #082d3d 100%); color: #cfe3ec; overflow: hidden; }
 .t-brand { display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 0 6px 16px; }
 .t-brand img { height: 52px; max-width: 100%; object-fit: contain; }
 .t-nav { display: grid; gap: 2px; }
@@ -5035,7 +5036,8 @@ function arSummary(a) {
     $('maMenu').innerHTML = items.map(([k, l]) => `<button type="button" role="menuitem" data-maact="${k}" data-id="${r.id}">${ico(k)}${l}</button>`).join('') + (r.scope === 'district' ? '' : `<hr><button type="button" role="menuitem" class="danger" data-maact="del" data-id="${r.id}">${ico('del')}Delete…</button>`);
     const b = btn.getBoundingClientRect(); $('maMenu').hidden = false;
     const m = $('maMenu').getBoundingClientRect();
-    $('maMenu').style.top = Math.min(innerHeight - m.height - 8, b.bottom + 6) + 'px'; $('maMenu').style.left = Math.max(8, b.right - m.width) + 'px';
+    const z = parseFloat(getComputedStyle($('teacherView')).zoom) || 1;   // the teacher side is zoomed to 90%
+    $('maMenu').style.top = Math.min(innerHeight - m.height - 8, b.bottom + 6) / z + 'px'; $('maMenu').style.left = Math.max(8, b.right - m.width) / z + 'px';
     $('maMenu').querySelector('button').focus();
   }
   const closeMenu = () => { $('maMenu').hidden = true; document.querySelectorAll('.ma-more[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false')); };
