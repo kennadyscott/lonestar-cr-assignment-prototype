@@ -762,18 +762,19 @@
 .home-view[hidden] { display: none; }
 .home-view button { font-family: inherit; }
 .home-assignments, .home-enrichment { min-width: 0; }
-.home-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; background: #e6f2f7; border: 1px solid #d1e5ed; border-radius: 10px; }
-.home-tab { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 7px 8px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--navy); text-align: center; font-size: 13px; font-weight: 600; line-height: 1.35; transition: background .15s, box-shadow .15s; }
+.home-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; background: transparent; border: 0; border-radius: 0; }
+.home-tab { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 7px 13px; border: 1px solid #d4e2e8; border-radius: 999px; background: #fff; color: var(--navy); text-align: center; font-size: 12.5px; font-weight: 650; line-height: 1.35; transition: background .15s, box-shadow .15s, border-color .15s; }
 .home-tab svg { width: 16px; height: 16px; flex: none; }
-.home-tab[data-home-tab="past"] { color: #b83f32; }
-.home-tab:hover { background: #f6fbfd; }
-.home-tab[aria-selected="true"] { color: #fff; background: var(--navy); box-shadow: 0 1px 3px rgba(13,66,87,.1); }
+.home-tab[data-home-tab="past"] { color: #a44132; border-color: #efd4cf; background: #fff8f6; }
+.home-tab:hover { background: #f5fafc; border-color: #b8d1dc; }
+.home-tab[aria-pressed="true"] { color: #fff; background: var(--navy); border-color: var(--navy); box-shadow: 0 2px 5px rgba(13,66,87,.12); }
+.home-tab[data-home-tab="past"][aria-pressed="true"] { color: #fff; background: #a94435; border-color: #a94435; }
 .home-tab:focus-visible, .home-view a:focus-visible, .home-view button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 .home-tabs .home-tab:focus-visible { outline-width: 2px; outline-offset: 2px; }
-.home-assignment-panel { min-height: 320px; padding-top: 20px; }
+.home-assignment-panel { min-height: 320px; padding-top: 16px; }
 .home-empty { margin: 0; padding: 40px 20px; color: var(--muted); font-size: 15px; text-align: center; }
 .home-enrichment { display: grid; gap: 20px; }
-.home-quick { position: relative; isolation: isolate; overflow: hidden; min-height: 178px; padding: 23px 24px; border: 1px solid #096681; border-radius: var(--radius); background: linear-gradient(112deg, #0d4257 0%, #086c89 66%, #1b9dbd 100%); box-shadow: var(--shadow); color: #fff; }
+.home-quick { position: relative; isolation: isolate; overflow: hidden; min-height: 178px; padding: 23px 24px; border: 1px solid #146d83; border-radius: var(--radius); background: linear-gradient(112deg, #0d4257 0%, #096982 66%, #168ba8 100%); box-shadow: 0 7px 20px rgba(10,54,72,.09); color: #fff; }
 .home-quick::after { content: ''; position: absolute; z-index: -1; width: 240px; height: 240px; border: 36px solid rgba(255,255,255,.045); border-radius: 50%; right: -90px; top: -95px; }
 .home-quick-copy { position: relative; z-index: 1; width: 75%; }
 .home-quick .home-kicker { display: block; margin: 0 0 5px; color: #a2e5f5; font-size: 10px; font-weight: 800; letter-spacing: .13em; line-height: 1.6; text-transform: uppercase; }
@@ -782,13 +783,13 @@
 .home-quick-button:disabled { cursor: default; opacity: 1; }
 .home-quick-button svg { width: 19px; height: 19px; }
 .home-quick-art { position: absolute; width: 140px; height: 140px; right: 8px; bottom: 10px; opacity: .82; transform: rotate(-8deg); }
-.home-nook { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+.home-nook { overflow: hidden; border: 1px solid #d7e5ea; border-radius: var(--radius); background: #fff; box-shadow: 0 7px 20px rgba(10,54,72,.08); }
 .home-nook-head { position: relative; display: flex; align-items: center; gap: 14px; min-height: 92px; padding: 16px 20px 16px 108px; overflow: hidden; background: linear-gradient(105deg, #0d4257, #072a3d); }
 .home-nook-head::after { content: ''; position: absolute; right: -24px; top: -49px; width: 174px; height: 174px; border: 1px solid rgba(31,179,222,.18); border-radius: 50%; box-shadow: 0 0 0 18px rgba(31,179,222,.035), 0 0 0 37px rgba(31,179,222,.025); pointer-events: none; }
 .home-nook-luna { --luna-rest-angle: -9deg; position: absolute; width: 90px; height: 90px; object-fit: contain; left: 13px; bottom: -13px; transform: rotate(-9deg); }
 .home-nook-head h2 { position: relative; z-index: 1; margin: 0; color: #fff; font-size: clamp(18px, 1.6vw, 24px); font-weight: 800; letter-spacing: -.025em; line-height: 1.25; }
 .home-module-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 16px; }
-.home-module { min-width: 0; min-height: 219px; padding: 18px 11px 16px; display: flex; flex-direction: column; align-items: center; border: 1px solid #c9e7f1; border-radius: 10px; background: #eef9fd; text-align: center; }
+.home-module { min-width: 0; min-height: 219px; padding: 18px 11px 16px; display: flex; flex-direction: column; align-items: center; border: 1px solid #d4e6ec; border-radius: 11px; background: #f4fafc; text-align: center; }
 .home-module-badge { display: block; width: 68px; height: 68px; flex: none; margin: 0 0 12px; filter: drop-shadow(0 3px 2px rgba(121,81,11,.09)); }
 .home-module-number { display: block; margin-bottom: 4px; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #668290; line-height: 1.4; }
 .home-module h3 { margin: 0 0 16px; color: var(--navy); font-size: 13px; font-weight: 700; line-height: 1.4; }
@@ -826,8 +827,8 @@
 }
 @media (max-width: 520px) {
   .home-view { padding: 14px; gap: 18px; }
-  .home-tabs { gap: 4px; padding: 5px; }
-  .home-tab { flex-direction: column; min-height: 44px; gap: 3px; padding: 6px 4px; font-size: 11px; }
+  .home-tabs { gap: 6px; }
+  .home-tab { min-height: 36px; gap: 4px; padding: 6px 10px; font-size: 11px; }
   .home-quick { padding: 21px 18px; }
   .home-quick h2 { font-size: 22px; }
   .home-quick-art { width: 115px; right: -10px; opacity: .5; }
@@ -863,17 +864,28 @@
 
 /* Shared assignment rows retain the homepage's existing columns and tabs. */
 .home-assignments { container-type: inline-size; container-name: home-assignments; }
-.home-tab[data-home-tab="past"][aria-selected="true"] { color: #ffb4aa; }
-.home-assignment-list { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+.home-assignment-list { overflow: hidden; border: 1px solid #d9e5ea; border-radius: var(--radius); background: #fff; box-shadow: 0 7px 20px rgba(10,54,72,.075); }
 .home-assignment-row { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(100px, .85fr) minmax(110px, .9fr) 100px; gap: 18px; align-items: start; padding: 23px 20px; }
-.home-assignment-row + .home-assignment-row { border-top: 1px solid var(--border); }
+.home-assignment-row + .home-assignment-row { border-top: 1px solid #e5edf0; }
 .home-assignment-row dl { min-width: 0; margin: 0; }
-.home-assignment-row dt { margin: 0 0 4px; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+.home-assignment-row dt { margin: 0 0 4px; color: #738590; font-size: 11px; letter-spacing: .015em; line-height: 1.5; }
 .home-assignment-row dd { margin: 0; color: var(--text); font-size: 13.5px; font-weight: 600; line-height: 1.55; overflow-wrap: anywhere; }
 .home-assignment-row dd + dt { margin-top: 17px; }
 .home-assignment-row h2 { margin: 0; color: var(--navy); font-size: 17px; font-weight: 800; line-height: 1.4; letter-spacing: -.015em; }
 .home-assignment-row time { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.home-assignment-row .home-past-due { color: #b83f32; font-weight: 800; }
+.home-assignment-row .home-past-due { color: #a94435; font-weight: 800; }
+.home-assignment-row.is-feedback { border-left: 3px solid #f2a043; }
+.home-assignment-row.is-feedback::before { background: #f2a043; }
+.home-feedback-code { display: inline-flex; align-items: center; height: 24px; margin: 0; padding: 0 8px; border: 1px solid #d6e0e5; border-radius: 6px; background: #fff; color: #647681; font-size: 10px; font-weight: 700; }
+.home-feedback-head { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin: -4px 0 0; color: #6d7e88; font-size: 11.5px; }
+.home-feedback-label { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: #fff0dd; color: #92500f; font-weight: 750; }
+.home-feedback-label svg { width: 15px; height: 15px; }
+.home-feedback-notes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.home-feedback-notes p { margin: 0; padding: 10px 12px; border-radius: 9px; background: #e9f4ea; color: #315b39; font-size: 12px; line-height: 1.5; }
+.home-feedback-notes p:nth-child(2) { background: #fff1dd; color: #86500f; }
+.home-feedback-notes p:nth-child(3) { grid-column: 1 / -1; background: #f0edfc; color: #4f3c9b; }
+.home-due-badge { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px; border: 1px solid #f0d0cb; border-radius: 999px; background: #fff4f1; color: #a94435; font-size: 10.5px; font-weight: 800; letter-spacing: .015em; }
+.home-due-badge svg { width: 13px; height: 13px; }
 .home-row-teacher { display: flex; align-items: center; gap: 7px; }
 .home-row-avatar { display: grid; place-items: center; flex: none; width: 27px; height: 27px; border: 1px solid #c8d9e2; border-radius: 50%; background: var(--cyan-softer); color: var(--navy); font-size: 10px; font-weight: 700; }
 .home-row-action { display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--navy); font-size: 12.5px; font-weight: 600; line-height: 1.4; }
@@ -2532,21 +2544,17 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 
 <main id="homeView" class="home-view" hidden aria-label="Student homepage">
   <section class="home-assignments" aria-label="My assignments">
-    <div id="homeTabs" class="home-tabs" role="tablist" aria-label="Assignment status">
-      <button id="home-tab-active" class="home-tab" type="button" data-home-tab="active" role="tab" aria-selected="true" aria-controls="homeAssignments" tabindex="0">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 10h6M9 14h6M9 18h4" stroke-linecap="round"/></svg>
-        <span>Active Assignments</span>
-      </button>
-      <button id="home-tab-past" class="home-tab" type="button" data-home-tab="past" role="tab" aria-selected="false" aria-controls="homeAssignments" tabindex="-1">
+    <div id="homeTabs" class="home-tabs" role="group" aria-label="Filter assignments">
+      <button id="home-filter-all" class="home-tab" type="button" data-home-tab="all" aria-pressed="true" aria-controls="homeAssignments">All</button>
+      <button id="home-filter-scr" class="home-tab" type="button" data-home-tab="scr" aria-pressed="false" aria-controls="homeAssignments">SCR</button>
+      <button id="home-filter-ecr" class="home-tab" type="button" data-home-tab="ecr" aria-pressed="false" aria-controls="homeAssignments">ECR</button>
+      <button id="home-filter-past" class="home-tab" type="button" data-home-tab="past" aria-pressed="false" aria-controls="homeAssignments">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v1" stroke-linecap="round"/></svg>
-        <span>Past Due Assignments</span>
+        <span>Past due</span>
       </button>
-      <button id="home-tab-completed" class="home-tab" type="button" data-home-tab="completed" role="tab" aria-selected="false" aria-controls="homeAssignments" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2m-7 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Completed Assignments</span>
-      </button>
+      <button id="home-filter-completed" class="home-tab" type="button" data-home-tab="completed" aria-pressed="false" aria-controls="homeAssignments">Completed</button>
     </div>
-    <div id="homeAssignments" class="home-assignment-panel" role="tabpanel" aria-labelledby="home-tab-active" tabindex="0">
+    <div id="homeAssignments" class="home-assignment-panel" role="region" aria-label="All assignments" tabindex="0">
       <p class="home-empty">No Active Assignment</p>
     </div>
   </section>
@@ -4750,7 +4758,7 @@ $('scrPassage').innerHTML = paras(SCR.paragraphs.map(esc));
 const draftIdentity = JSON.stringify({ passages: assignment.passages, questions: questionSet, prompt: LSCR?.prompt });
 const draftHash = [...draftIdentity].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261).toString(36);
 const DRAFT_KEY = `lscr-prototype-draft-v1-${draftHash}`;
-let savedDraft = null, homeTab = 'active';
+let savedDraft = null, homeFilter = 'all';
 const wholeNumber = (n, max, fallback = 0) => Number.isInteger(n) && n >= 0 && n <= max ? n : fallback;
 
 function flushDraftInputs() {
@@ -4877,24 +4885,30 @@ function homeScoreIcon(score) {
 // The state's own names for SCR and ECR (CMS → State Overview → State Naming). The prototype student is in Texas.
 const HOME_STATE = { name: 'Texas', SCR: 'SCR', ECR: 'ECR' };
 const HOME_TYPE_PLAIN = { SCR: 'Short Response', ECR: 'Extended Response' };
-function homeTypeRow(kind) {
+function homeTypeRow(kind, extra = '') {
   if (!HOME_TYPE_PLAIN[kind]) return '';
   const icon = kind === 'SCR' ? '<path d="M5 9h14M5 14h8"/>' : '<path d="M5 6h14M5 10h14M5 14h14M5 18h9"/>';
   const label = HOME_STATE[kind], same = label.toLowerCase() === HOME_TYPE_PLAIN[kind].toLowerCase();
-  return `<div class="home-type-row"><span class="home-type-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">${icon}</svg>${HOME_TYPE_PLAIN[kind]}</span>${same ? '' : `<span class="home-type-state" title="${esc(HOME_STATE.name)} calls this ${esc(label)}">${esc(label)}</span>`}</div>`;
+  return `<div class="home-type-row"><span class="home-type-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">${icon}</svg>${HOME_TYPE_PLAIN[kind]}</span>${same ? '' : `<span class="home-type-state" title="${esc(HOME_STATE.name)} calls this ${esc(label)}">${esc(label)}</span>`}${extra}</div>`;
 }
 const homeTypeClass = kind => (kind === 'SCR' ? ' is-scr' : kind === 'ECR' ? ' is-ecr' : '');
 function homeAssignmentRow(row, options = {}) {
   const kind = options.kind || row.kind;
-  return `<article class="home-assignment-row${homeTypeClass(kind)}" aria-labelledby="home-title-${row.id}">
-    ${homeTypeRow(kind)}
+  const pastDue = !row.isCompleted && row.due && row.due < homeTodayISO();
+  return `<article class="home-assignment-row${homeTypeClass(kind)}${pastDue ? ' is-past-due' : ''}${options.feedback ? ' is-feedback' : ''}" aria-labelledby="home-title-${row.id}">
+    ${homeTypeRow(kind, options.feedback ? '<span class="home-feedback-code">TDW</span>' : '')}
+    ${options.feedback ? `<div class="home-feedback-head"><span class="home-feedback-label">${homeChatIcon()}Feedback from Stacey Alabama</span><span>Sent back to make it stronger · try 2</span></div>` : ''}
     <dl class="home-assignment-main"><dt>Title</dt><dd><h2 id="home-title-${row.id}">${kind ? `<span class="visually-hidden">${HOME_TYPE_PLAIN[kind]}: </span>` : ''}${esc(row.title)}</h2></dd><dt>Prompt Type</dt><dd>${esc(row.type)}</dd></dl>
-    <dl><dt>Date Assigned</dt><dd>${homeDateHtml(row.assigned)}</dd><dt>${row.isCompleted ? 'Completed On' : 'Date Due'}</dt><dd>${homeDateHtml(row.isCompleted ? row.completed : row.due)}</dd></dl>
-    <dl><dt># of Questions</dt><dd>${row.questions}</dd><dt>Teacher</dt><dd class="home-row-teacher"><span class="home-row-avatar" aria-hidden="true">KS</span><span>Kennady Scott</span></dd></dl>
+    <dl><dt>${options.feedback ? 'Sent back' : 'Date Assigned'}</dt><dd>${homeDateHtml(options.feedback ? row.sentBack : row.assigned)}</dd><dt>${row.isCompleted ? 'Completed On' : options.feedback ? 'Revise by' : 'Date Due'}</dt><dd class="${pastDue ? 'home-past-due' : ''}">${pastDue ? '<span class="home-due-badge">Past due</span> ' : ''}${homeDateHtml(row.isCompleted ? row.completed : options.feedback ? row.reviseBy : row.due)}</dd></dl>
+    <dl><dt>${options.feedback ? 'Your first score' : '# of Questions'}</dt><dd>${options.feedback ? '5 of 10' : row.questions}</dd><dt>Teacher</dt><dd class="home-row-teacher"><span class="home-row-avatar" aria-hidden="true">${options.feedback ? 'SA' : 'KS'}</span><span>${options.feedback ? 'Stacey Alabama' : 'Kennady Scott'}</span></dd></dl>
     <button type="button" class="home-row-action" ${options.buttonId ? `id="${options.buttonId}"` : ''} aria-label="${esc(options.action)} ${esc(row.title)}${row.score !== undefined ? `, score ${row.score}%` : ''}" ${options.disabled ? 'disabled' : ''}>${options.icon || homePlayIcon()}<span>${esc(options.action)}</span></button>
+    ${options.feedback ? `<div class="home-feedback-notes"><p><strong>Glow</strong> · Your claim is precise and arguable.</p><p><strong>Grow</strong> · Write a conclusion that follows from your argument.</p><p><strong>Encouragement</strong> · I can see your growth as a writer.</p></div>` : ''}
     ${options.detail ? options.collapseDetails ? `<details class="home-progress-details"><summary>Progress details</summary><div class="home-row-detail">${options.detail}</div></details>` : `<div class="home-row-detail">${options.detail}</div>` : ''}
   </article>`;
 }
+function homeTodayISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function homeChatIcon() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.6A7.4 7.4 0 1 1 20 11.5Z"/></svg>'; }
+function homeEditIcon() { return '<span class="home-row-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 5 5M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11Z"/></svg></span>'; }
 const HOME_COMPLETED_ASSIGNMENTS = [
   { id: 'canned-milk', title: 'The Amazing Invention of the Canned Milk', type: 'Informational Passage', kind: 'ECR', assigned: '2026-09-14', completed: '2026-09-14', questions: 1, score: 100 },
   { id: 'kind-act', title: 'A Kind Act', type: 'Reading Comprehension and Analysis', kind: 'SCR', assigned: '2026-09-11', completed: '2026-09-14', questions: 4, score: 50 },
@@ -4908,30 +4922,20 @@ const HOME_PAST_ASSIGNMENTS = [
   { id: 'magnets', title: 'The Amazing Power of Magnets', type: 'Argumentative Passage', kind: 'ECR', assigned: '2026-09-21', due: '2026-09-25', questions: 1 },
   { id: 'sounds', title: 'The Sounds of a Busy Day', type: 'Argumentative Passage', kind: 'ECR', assigned: '2026-09-24', due: '2026-09-25', questions: 1 }
 ];
-function renderPastAssignments() {
-  const dateLabel = iso => { const [year, month, day] = iso.split('-'); return `${month}-${day}-${year}`; };
-  $('homeAssignments').innerHTML = `<div class="home-assignment-list">${HOME_PAST_ASSIGNMENTS.map(row => {
-    // Only resume a matching local assignment; never open unrelated content or reset a draft.
-    const canResume = row.id === 'sounds' && !LSCR && ptype === 'arg' && mode === 'ecr';
-    return `<article class="home-assignment-row${homeTypeClass(row.kind)}" aria-labelledby="home-past-title-${row.id}">
-      ${homeTypeRow(row.kind)}
-      <dl class="home-assignment-main"><dt>Title</dt><dd><h2 id="home-past-title-${row.id}"><span class="visually-hidden">${HOME_TYPE_PLAIN[row.kind]}: </span>${esc(row.title)}</h2></dd><dt>Prompt Type</dt><dd>${esc(row.type)}</dd></dl>
-      <dl><dt>Date Assigned</dt><dd><time datetime="${row.assigned}">${dateLabel(row.assigned)}</time></dd><dt>Date Due</dt><dd class="home-past-due"><time datetime="${row.due}">${dateLabel(row.due)}</time></dd></dl>
-      <dl><dt># of Questions</dt><dd>${row.questions}</dd><dt>Teacher</dt><dd class="home-row-teacher"><span class="home-row-avatar" aria-hidden="true">KS</span><span>Kennady Scott</span></dd></dl>
-      <button type="button" class="home-row-action" data-past-assignment="${row.id}" aria-label="Continue ${esc(row.title)}" ${canResume ? '' : 'disabled'}><span class="home-row-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.7c0-1.3 1.4-2.1 2.5-1.4l12 7.3a1.65 1.65 0 0 1 0 2.8l-12 7.3C7.4 21.4 6 20.6 6 19.3Z"/></svg></span><span>Continue</span></button>
-    </article>`;
-  }).join('')}</div>`;
-  $('homeAssignments').querySelector('[data-past-assignment="sounds"]').onclick = e => { if (!e.currentTarget.disabled) showAssignment(); };
-}
 function renderHome() {
-  document.querySelector('.home-assignments').dataset.currentTab = homeTab;
+  document.querySelector('.home-assignments').dataset.currentFilter = homeFilter;
   document.querySelectorAll('[data-home-tab]').forEach(b => {
-    const selected = b.dataset.homeTab === homeTab; b.setAttribute('aria-selected', selected); b.tabIndex = selected ? 0 : -1;
+    const selected = b.dataset.homeTab === homeFilter; b.setAttribute('aria-pressed', selected); b.tabIndex = selected ? 0 : -1;
   });
-  $('homeAssignments').setAttribute('aria-labelledby', `home-tab-${homeTab}`);
-  if (homeTab === 'past') { renderPastAssignments(); return; }
-  if (homeTab !== 'active') {
-    $('homeAssignments').innerHTML = `<div class="home-assignment-list">${HOME_COMPLETED_ASSIGNMENTS.map(row => homeAssignmentRow({ ...row, isCompleted: true }, { action: 'View Summary', icon: homeScoreIcon(row.score), disabled: true })).join('')}${scrComplete() ? scrHomeCard() : ''}</div>`;
+  const panel = $('homeAssignments'); panel.removeAttribute('aria-labelledby'); panel.setAttribute('aria-label', `${homeFilter === 'all' ? 'All' : homeFilter === 'past' ? 'Past due' : homeFilter.toUpperCase()} assignments`);
+  const staticRows = HOME_PAST_ASSIGNMENTS.map(row => {
+    const canResume = row.id === 'sounds' && !LSCR && ptype === 'arg' && mode === 'ecr';
+    return homeAssignmentRow(row, { kind: row.kind, buttonId: `resumePast-${row.id}`, action: 'Continue', disabled: !canResume, icon: homePlayIcon() });
+  });
+  const staticPastHtml = staticRows.join('');
+  const completedHtml = HOME_COMPLETED_ASSIGNMENTS.map(row => homeAssignmentRow({ ...row, isCompleted: true }, { action: 'View Summary', icon: homeScoreIcon(row.score), disabled: true }));
+  if (homeFilter === 'completed') {
+    panel.innerHTML = `<div class="home-assignment-list">${completedHtml.join('')}${scrComplete() ? scrHomeCard() : ''}</div>`;
     if ($('resumeScr')) $('resumeScr').onclick = () => showScr();
     return;
   }
@@ -4948,10 +4952,19 @@ function renderHome() {
       <div class="home-progress" aria-hidden="true">${assignment.steps.map((_, i) => `<span class="${savedDraft && !inQuestions() ? i < current ? 'done' : i === current ? 'current' : '' : ''}"></span>`).join('')}</div>
       <span class="home-saved">${esc(saved)}</span>`
   });
-  // Keep both prototype entry points available, including after an SCR preview is submitted.
-  $('homeAssignments').innerHTML = `<div class="home-assignment-list">${scrHomeCard(true)}${activeEcr}</div>`;
-  $('resumeAssignment').onclick = () => showAssignment();
+  const feedback = homeAssignmentRow({ id: 'feedback-sample', title: 'Testing Force, Mass, and Motion', type: 'Argumentative Prompt', kind: 'ECR', sentBack: '2026-12-07', reviseBy: '2026-12-14', questions: 1 }, { kind: 'ECR', buttonId: 'resumeFeedback', action: 'Read and revise', icon: homeEditIcon(), feedback: true, disabled: true });
+  let rows;
+  const overdueScr = !scrComplete() && '2026-10-14' < homeTodayISO();
+  const pastHtml = HOME_PAST_ASSIGNMENTS.map((row, i) => row.due < homeTodayISO() ? staticRows[i] : null).filter(Boolean);
+  if (homeFilter === 'scr') rows = [scrHomeCard(true), ...staticRows.filter((_, i) => HOME_PAST_ASSIGNMENTS[i].kind === 'SCR')];
+  else if (homeFilter === 'ecr') rows = [feedback, activeEcr, ...staticRows.filter((_, i) => HOME_PAST_ASSIGNMENTS[i].kind === 'ECR')];
+  else if (homeFilter === 'past') rows = [...(overdueScr ? [scrHomeCard(true)] : []), ...pastHtml];
+  else rows = [scrHomeCard(true), feedback, activeEcr, ...staticRows];
+  // In the past-due view, the current SCR sample appears as overdue while remaining active in All.
+  panel.innerHTML = `<div class="home-assignment-list">${rows.join('')}</div>`;
+  if ($('resumeAssignment')) $('resumeAssignment').onclick = () => showAssignment();
   if ($('resumeScr')) $('resumeScr').onclick = () => showScr();
+  HOME_PAST_ASSIGNMENTS.forEach(row => { const btn = $(`resumePast-${row.id}`); if (btn) btn.onclick = () => { if (!btn.disabled) showAssignment(); }; });
 }
 
 function setPageView(view) {
@@ -4967,10 +4980,10 @@ function setPageView(view) {
   window.scrollTo(0, 0);
 }
 function showHome(navigate = true) {
-  homeTab = 'active'; hidePop(); closeFeedback(); speakingKey = null; lastRange = null;
+  homeFilter = 'all'; hidePop(); closeFeedback(); speakingKey = null; lastRange = null;
   renderHome(); setPageView('home');
   if (navigate && location.hash !== '#home') history.pushState(null, '', '#home');
-  $('home-tab-active').focus({ preventScroll: true });
+  $('home-filter-all').focus({ preventScroll: true });
 }
 function showAssignment(navigate = true) {
   document.body.dataset.band = ecrBand; setPageView('assignment'); syncTaskControls('assignment');
@@ -4982,13 +4995,13 @@ $('saveExit').onclick = () => saveAndExit();
 $('homeButton').onclick = () => { if ($('homeView').hidden) saveAndExit(); else showHome(false); };
 $('homeTabs').addEventListener('click', e => {
   const button = e.target.closest('[data-home-tab]'); if (!button) return;
-  homeTab = button.dataset.homeTab; renderHome();
+  homeFilter = button.dataset.homeTab; renderHome();
 });
 $('homeTabs').addEventListener('keydown', e => {
   const tabs = [...document.querySelectorAll('[data-home-tab]')], index = tabs.indexOf(document.activeElement);
   if (index < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
   e.preventDefault(); const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (index + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-  homeTab = tabs[next].dataset.homeTab; renderHome(); tabs[next].focus();
+  homeFilter = tabs[next].dataset.homeTab; renderHome(); tabs[next].focus();
 });
 addEventListener('popstate', () => {
   if (!saveCurrentView()) { history.replaceState(null, '', document.body.dataset.view === 'scr' ? '#scr' : '#assignment'); return; }
