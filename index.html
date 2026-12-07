@@ -760,6 +760,7 @@
 /* Student homepage: shared assignment colors, type, and surfaces. */
 .home-view { width: 100%; max-width: 1600px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr); align-items: start; gap: 24px; }
 .home-view[hidden] { display: none; }
+body[data-view="home"] { background: #e8f4f9; }
 .home-view button { font-family: inherit; }
 .home-assignments, .home-enrichment { min-width: 0; }
 .home-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; background: transparent; border: 0; border-radius: 0; }
@@ -864,9 +865,8 @@
 
 /* Shared assignment rows retain the homepage's existing columns and tabs. */
 .home-assignments { container-type: inline-size; container-name: home-assignments; }
-.home-assignment-list { overflow: hidden; border: 1px solid #d9e5ea; border-radius: var(--radius); background: #fff; box-shadow: 0 7px 20px rgba(10,54,72,.075); }
-.home-assignment-row { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(100px, .85fr) minmax(110px, .9fr) 100px; gap: 18px; align-items: start; padding: 23px 20px; }
-.home-assignment-row + .home-assignment-row { border-top: 1px solid #e5edf0; }
+.home-assignment-list { display: grid; gap: 12px; overflow: visible; }
+.home-assignment-row { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(100px, .85fr) minmax(110px, .9fr) 100px; gap: 18px; align-items: start; padding: 23px 20px; border: 1px solid #d6e5ec; border-radius: 15px; background: #fff; box-shadow: 0 3px 12px rgba(10,54,72,.055); }
 .home-assignment-row dl { min-width: 0; margin: 0; }
 .home-assignment-row dt { margin: 0 0 4px; color: #738590; font-size: 11px; letter-spacing: .015em; line-height: 1.5; }
 .home-assignment-row dd { margin: 0; color: var(--text); font-size: 13.5px; font-weight: 600; line-height: 1.55; overflow-wrap: anywhere; }
@@ -2175,7 +2175,7 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
   <div class="t-main">
     <header class="t-top">
       <button class="t-round" id="tMenu" type="button" aria-label="Collapse menu" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
-      
+
       <div class="t-grow"></div>
       <button class="t-gc" type="button" data-ttoast="Connect Google Classroom imports your classes and students."><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-2.8-.4-4H24v7.5h11.9c-.5 3-2.3 5.6-5 7.3v6h8c4.7-4.3 7.1-10.7 7.1-16.8Z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.7-5.4l-8-6c-2 1.4-4.5 2.2-6.7 2.2-5.8 0-10.6-3.9-12.4-9.1H3.4v6.2C7 41.2 15 46 24 46Z"/><path fill="#FBBC05" d="M11.6 27.7a13 13 0 0 1 0-7.4v-6.2H3.4a22 22 0 0 0 0 19.8Z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l7-7C35 3.1 29.9 1 24 1 15 1 7 5.8 3.4 14.1l8.2 6.2C13.4 14.7 18.2 10.8 24 10.8Z"/></svg>Connect Google Classroom</button>
       <nav class="t-progs" aria-label="Your programs">
