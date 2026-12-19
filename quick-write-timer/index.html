@@ -1,58 +1,52 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Daily Quick Write timer: longer times and No timer (mockup)</title>
+<title>Daily Quick Write timer: new settings (mockup)</title>
 <style>
 html,body{margin:0;background:#0b3e55;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",sans-serif}
 #stage{position:relative;width:2000px;height:830px;background:url(settings-base.png) 0 0/2000px 830px no-repeat;transform-origin:0 0}
-.card{position:absolute;left:305px;top:548px;width:680px;height:262px;box-sizing:border-box;background:#fff;border:1px solid #d9dee2;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:20px 26px;color:#1d2a31}
-.lbl{font-size:15px;font-weight:600;margin-bottom:4px}
-.help{font-size:13px;color:#6b7a82;margin-bottom:16px}
-.row{display:flex;align-items:center;gap:18px}
-.slider{position:relative;width:420px;height:34px}
-.track{position:absolute;left:0;right:0;top:15px;height:6px;border-radius:3px;background:#efefef;border:1px solid #dcdcdc}
-.fill{position:absolute;left:0;top:15px;height:8px;border-radius:4px;background:#3061a0}
-.thumb{position:absolute;top:4px;transform:translateX(-50%);min-width:44px;height:24px;border-radius:12px;background:#f1faff;border:2px solid #3061a0;color:#3061a0;font-size:12.5px;font-weight:700;display:grid;place-items:center;padding:0 6px;box-sizing:border-box;cursor:grab;user-select:none}
-.ticks{position:relative;width:420px;height:16px;font-size:11.5px;color:#7d8b93}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-input[type=range]{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;margin:0}
-.off .fill,.off .thumb{background:#e4e8eb;border-color:#b9c3c9;color:#8a979e}.off .fill{background:#c9d1d6}
-.off input[type=range]{cursor:not-allowed}
-.toggle{display:flex;align-items:center;gap:12px;margin-top:18px;cursor:pointer;user-select:none}
-.sw{width:44px;height:24px;border-radius:12px;background:#c9d1d6;position:relative;flex:none;transition:background .15s}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
-.on .sw{background:#02354f}.on .sw::after{left:23px}
-.toggle b{font-size:14.5px}.toggle small{display:block;font-size:12.5px;color:#6b7a82;font-weight:400}
-.foot{position:absolute;left:26px;right:26px;bottom:18px;display:flex;align-items:center;gap:14px}
-.btn{background:#02354f;color:#fff;border:0;border-radius:6px;padding:11px 26px;font-size:15px;font-weight:600;cursor:pointer}
-.saved{font-size:13px;color:#2f8a57;font-weight:600;opacity:0;transition:opacity .2s}.saved.show{opacity:1}
-/* cover the old slider + button that sat where the card is */
+/* cover the old slider + Set Timer button */
 .cover{position:absolute;left:298px;top:545px;width:700px;height:285px;background:linear-gradient(90deg,rgb(229,244,246),rgb(236,246,249))}
-.note{position:fixed;left:12px;bottom:12px;width:230px;background:#fff8e6;border:1px solid #f0dca8;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#5e4510;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.note>b{display:block;margin-bottom:4px}.note ul{margin:4px 0 0;padding-left:16px}.note li{margin:2px 0}
+.card{position:absolute;left:305px;top:548px;width:680px;height:234px;box-sizing:border-box;background:#fff;border:1px solid #d9dee2;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:22px 26px;color:#1d2a31}
+.q{font-size:16px;font-weight:600;margin:0 0 4px}
+.help{font-size:13px;color:#6b7a82;margin:0 0 16px}
+.opts{display:flex;gap:8px;flex-wrap:nowrap}
+.opt{border:1.5px solid #cfd8de;background:#fff;color:#1d2a31;border-radius:10px;padding:10px 0;flex:1;min-width:0;text-align:center;font-size:15px;font-weight:600;cursor:pointer;position:relative;transition:border-color .12s,background .12s}
+.opt:hover{border-color:#3fb6dc}
+.opt.sel{background:#02354f;border-color:#02354f;color:#fff}
+.opt.none{flex:1.35}
+.opt small{display:block;font-size:10.5px;font-weight:600;color:#7d8b93;margin-top:1px}.opt.sel small{color:#9fd8ec}
+.preview{flex:1;display:flex;align-items:center;gap:12px;background:#eef8fc;border:1px solid #cdeaf5;border-radius:10px;padding:11px 14px;font-size:14px;color:#0b4f6c}
+.clock{width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #4fc3e6;display:grid;place-items:center;font-size:11px;font-weight:800;color:#0b4f6c;flex:none}
+.preview.off .clock{border-color:#b9c3c9;color:#8a979e}
+.foot{display:flex;align-items:center;gap:14px;margin-top:18px}
+.btn{background:#02354f;color:#fff;border:0;border-radius:6px;padding:11px 30px;font-size:15px;font-weight:600;cursor:pointer}
+.btn:disabled{background:#b9c3c9;cursor:default}
+.saved{position:absolute;right:28px;top:24px;font-size:13.5px;color:#2f8a57;font-weight:600}
+.note{position:fixed;left:12px;bottom:12px;width:232px;background:#fff8e6;border:1px solid #f0dca8;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#5e4510;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.note>b{display:block;margin-bottom:4px}.note ul{margin:4px 0 0;padding-left:16px}.note li{margin:3px 0}
 </style></head><body>
 <div id="stage">
  <div class="cover"></div>
  <div class="card">
-  <div class="lbl">Time limit</div>
-  <div class="help">Applies to the Daily Quick Write for all your students.</div>
-  <div id="timed">
-   <div class="slider"><div class="track"></div><div class="fill" id="fill"></div><div class="thumb" id="thumb">5:00</div>
-    <input type="range" id="rng" min="60" max="600" step="30" value="300" aria-label="Time limit"></div>
-   <div class="ticks"><span style="left:0">1 min</span><span id="t5">5 min</span><span style="left:100%">10 min</span></div>
-  </div>
-  <label class="toggle" id="tg"><span class="sw"></span><span><b>No timer</b><small>Students write until they're ready and choose Submit.</small></span></label>
-  <div class="foot"><button class="btn" id="set">Set Timer</button><span class="saved" id="saved"></span></div>
+  <p class="q">How long do students get for the Daily Quick Write?</p>
+  <p class="help">Applies to all your students.</p>
+  <div class="opts" id="opts"></div>
+  <div class="foot"><div class="preview" id="pv"><span class="clock" id="ck"></span><span id="pt"></span></div><button class="btn" id="save" disabled>Save</button></div>
+  <span class="saved" id="saved">✓ Saved</span>
  </div>
 </div>
 <div class="note"><b>Mockup · Daily Quick Write timer</b>Only the Daily Quick Write Settings area is new; the rest is the real Settings page.
- <ul><li>Slider now goes to <b>10 min</b> (was 5).</li><li>New <b>No timer</b> switch; the slider greys out when it's on.</li><li>Default stays 5:00.</li></ul></div>
+ <ul><li>One tap instead of a slider.</li><li>New: <b>No timer</b>, <b>7 min</b>, <b>10 min</b> (was 1–5 min).</li><li>The blue line says what students will see.</li><li>Default stays 5 min.</li></ul></div>
 <script>
-const $=i=>document.getElementById(i),rng=$("rng");let off=false;
-const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
-function draw(){const pct=(rng.value-60)/540*100;$("fill").style.width=pct+"%";$("thumb").style.left=pct+"%";$("thumb").textContent=off?"Off":fmt(+rng.value);
- $("timed").classList.toggle("off",off);rng.disabled=off;$("tg").classList.toggle("on",off)}
-$("t5").style.left=((300-60)/540*100)+"%";
-rng.oninput=draw;$("tg").onclick=e=>{e.preventDefault();off=!off;draw()};
-$("set").onclick=()=>{const s=$("saved");s.textContent="✓ Saved: "+(off?"No timer":fmt(+rng.value)+" per Quick Write");s.classList.add("show");setTimeout(()=>s.classList.remove("show"),2200)};
+const OPTS=[[0,"No timer"],[60,"1 min"],[120,"2 min"],[180,"3 min"],[300,"5 min"],[420,"7 min"],[600,"10 min"]];
+const $=i=>document.getElementById(i);let saved=300,cur=300;
+function draw(){
+ $("opts").innerHTML=OPTS.map(([v,l])=>`<button class="opt${v===0?" none":""}${v===cur?" sel":""}" data-v="${v}">${l}${v===300?"<small>default</small>":""}</button>`).join("");
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{cur=+b.dataset.v;draw()});
+ const off=cur===0;$("pv").classList.toggle("off",off);$("ck").textContent=off?"—":(cur/60)+":00";
+ $("pt").innerHTML=off?"Students see <b>no countdown</b>. They write until they're ready and choose <b>Submit</b>.":`Students see a <b>${cur/60}:00</b> countdown while they write.`;
+ $("save").disabled=cur===saved;$("saved").style.visibility=cur===saved?"visible":"hidden"}
+$("save").onclick=()=>{saved=cur;draw()};
 function fit(){const k=Math.min(1,innerWidth/2000);$("stage").style.transform="scale("+k+")";document.body.style.height=(830*k)+"px"}
 addEventListener("resize",fit);fit();draw();
 </script></body></html>
