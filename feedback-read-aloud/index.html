@@ -31,6 +31,8 @@ button{font:inherit;color:inherit}
 [data-task=ecr] .scr-only,[data-task=scr] .ecr-only{display:none!important}
 .modal{width:min(1300px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .modal.scr-only{width:min(900px,100%)}
+/* Shown at 85% (Kennady: 100% is a little too intense). */
+.modal{zoom:.85}
 .e-top,.s-top{position:sticky;top:0;z-index:2}
 /* the speaker button, the same everywhere */
 .say{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #cfe3ec;background:#eef7fb;color:var(--deep);cursor:pointer;vertical-align:middle}
