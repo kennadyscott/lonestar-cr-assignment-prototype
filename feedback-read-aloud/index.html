@@ -266,8 +266,15 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
     <li>Click: reads only that part, with the same word highlighting the app uses for read aloud today. The part being read gets a yellow outline and the button turns dark.</li>
     <li>Click again: stops. Clicking another speaker stops the first, so only one part reads at a time.</li>
     <li>Closing the pop-up (×, Done) or moving to another question stops the voice.</li>
-    <li><b>Voice:</b> please don't use the browser's built-in voice (today's Microsoft Zira sounds robotic). ClearK12 already has an Azure function, <code>ck12-text-speech-function</code>, that uses Microsoft's neural voice <b>en-US-LunaNeural</b>, saves an MP3, and reports each word's timing (WordBoundary) for highlighting. Use it for the feedback speakers only (Kennady's call: read aloud elsewhere keeps the browser voice for now), and keep each MP3 so the same feedback isn't voiced twice. It only voices our text; nothing analyzes student writing.</li>
-    <li>The mockup can't call that service, so it uses the best voice your browser has; pick another under Voice in the yellow bar.</li>
+    <li><b>Voice (free, decided 12-19):</b> keep the browser's built-in speech, but <b>pick the most natural English voice the device has</b> instead of the default (today's Microsoft Zira sounds robotic). No paid voice service.
+      <ul>
+        <li>Rank the device's English voices and use the first: names containing <code>Natural</code> or <code>Neural</code> (Edge: Aria, Jenny, Ava…), then <code>Premium</code> or <code>Enhanced</code> (Mac/iPad), then <code>Google US English</code> (Chrome and Chromebooks), then Samantha / Ava / Allison / Jenny / Aria, then anything else. Prefer en-US over other English.</li>
+        <li>Skip the Mac novelty voices (Albert, Bad News, Bells, Bubbles, Zarvox and similar) and the old robotic ones (Fred, Ralph, Kathy…).</li>
+        <li>Voices load late in some browsers: re-rank on the <code>voiceschanged</code> event.</li>
+        <li>Rate 0.95, language en-US. The mockup's <code>score()</code> and <code>englishVoices()</code> functions do exactly this; copy them.</li>
+        <li>Use the same picker for every read-aloud speaker in the app, not just feedback, so students hear one voice everywhere.</li>
+      </ul></li>
+    <li>The Voice menu in the yellow bar is for trying voices in the mockup; students don't get a voice menu.</li>
     <li>Each button has a name for screen readers, e.g. "Read aloud: Purpose feedback".</li>
   </ul>
   <h3>5. Design B (JV's design, high-tech finish)</h3>
