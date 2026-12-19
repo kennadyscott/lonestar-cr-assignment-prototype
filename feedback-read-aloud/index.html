@@ -286,8 +286,6 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
 <div class="proto" role="toolbar" aria-label="Prototype controls">
   <strong>Prototype controls</strong>
   <div class="seg" role="group" aria-label="Task"><span>TASK</span><button type="button" data-task="ecr" aria-pressed="true">ECR</button><button type="button" data-task="scr" aria-pressed="false">SCR</button></div>
-  <div class="seg" role="group" aria-label="Design"><span>DESIGN</span><button type="button" data-design="a" aria-pressed="false">A · today</button><button type="button" data-design="b" aria-pressed="true">B · refined</button><button type="button" data-design="c" aria-pressed="false">C · new idea</button></div>
-  <div class="seg c-ctl" role="group" aria-label="Skills per area (Design C)"><span>SKILLS (C)</span><button type="button" data-set="two" aria-pressed="true">2 per area</button><button type="button" data-set="five" aria-pressed="false">Up to 5</button></div>
   <label class="voice">Voice <select id="voice" aria-label="Voice"><option>Loading voices…</option></select></label>
   <span>Click any speaker to hear just that part.</span>
   <button class="notes-btn" type="button" id="notesBtn" aria-expanded="false" aria-controls="drawer">Notes for dev</button>
@@ -387,7 +385,7 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
 <aside class="drawer" id="drawer" aria-labelledby="dTitle" aria-hidden="true">
   <button class="close" type="button" id="closeNotes" aria-label="Close notes">×</button>
   <h2 id="dTitle">Read feedback aloud, one part at a time (ECR and SCR)</h2>
-  <p>From Kennady Scott, for the dev team. Students should be able to hear their feedback, but not all at once: each piece of feedback gets its own speaker button, and the student chooses what to hear. Switch between ECR and SCR in the yellow bar and try the speakers.</p>
+  <p>From Kennady Scott, for the dev team. Students should be able to hear their feedback, but not all at once: each piece of feedback gets its own speaker button, and the student chooses what to hear. Switch between ECR and SCR in the yellow bar and try the speakers. The pop-up design does not change: only the speakers are new.</p>
   <h3>1. What's there today</h3>
   <ul>
     <li><b>ECR</b> (<code>studentecrsummaryfeedbackmodal.tsx</code>, <code>ecrfeedbackpanel.tsx</code>): a speaker on the selected trait's feedback card only. The summary speaker is commented out.</li>
@@ -425,25 +423,7 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
     <li>The Voice menu in the yellow bar is for trying voices in the mockup; students don't get a voice menu.</li>
     <li>Each button has a name for screen readers, e.g. "Read aloud: Purpose feedback".</li>
   </ul>
-  <h3>5. Design B (JV's design, high-tech finish)</h3>
-  <ul>
-    <li><b>Same elements and wording as today:</b> the headers, score ring, 1–8 boxes, trait cards, "!" feedback cards, letter tiles and buttons all stay. Switch DESIGN in the yellow bar to compare.</li>
-    <li><b>Red a hair softer:</b> <code>#d4574b</code> instead of <code>#d9473a</code>.</li>
-    <li><b>Headers:</b> a deeper gradient with a faint grid, a thin glowing edge along the bottom and a slow sheen across category headers.</li>
-    <li><b>Depth:</b> layered soft shadows on cards, trait tiles, buttons and the score ring (with a thin glow ring); a faint dot grid behind the content.</li>
-    <li><b>Details:</b> glassy number tiles joined by a red-to-green line, gradient "Not yet" pills and "!" circles, tabular numbers, a gradient Done button.</li>
-    <li><b>Speakers:</b> glassy buttons that pulse while they read; the part being read glows.</li>
-    <li><b>Motion:</b> the pop-up eases in; all motion is off when the device asks for reduced motion.</li>
-  </ul>
-  <h3>5b. Design C (a new idea, for discussion)</h3>
-  <ul>
-    <li><b>Same content and speakers, new layout.</b> Nothing is added or removed: every score, piece of feedback and speaker from today is still there.</li>
-    <li><b>ECR:</b> a dark "console" band at the top holds an 8-segment score gauge, the question and the result. The three skill areas sit side by side as cards, each with a points bar, a tab per skill and one "Next step" card.</li>
-    <li><b>Up to 5 skills in an area:</b> with more than 3 skills the tabs wrap into a grid (2–3 per row) and the card adds "2 of 5 skills got it". Each tab carries its status dot (green got it, amber almost, red not yet), and the card under it takes that colour: "Nice work", "Almost there" or "Next step". The card opens on the first skill that isn't got it. Try SKILLS (C) → Up to 5 in the yellow bar.</li>
-    <li><b>SCR:</b> the rubric score as a 2-segment gauge and TIDE as four letter tiles in the top band; "Our feedback to you" as a coach card; the four toggles as tabs with icons; the Writing Strategy rows as a T → I → D → E path.</li>
-    <li>Same red, amber and green status colours; motion off for reduced motion; cards stack on small screens.</li>
-  </ul>
-  <h3>6. Who gets it</h3>
+  <h3>5. Who gets it</h3>
   <ul>
     <li>Today the ECR feedback speakers show for every student. Keep it that way for SCR and the new ECR speakers, unless Kennady decides to tie them to the Read aloud accommodation.</li>
   </ul>
@@ -552,7 +532,7 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
   // Design A (today), B (refined) or C (new idea); ?d=c opens C.
   const setDesign = (d) => { document.body.dataset.design = d; document.querySelectorAll('button[data-design]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.design === d)); };
   document.querySelectorAll('button[data-design]').forEach((b) => b.onclick = () => setDesign(b.dataset.design));
-  setDesign(['a', 'b', 'c'].includes(new URLSearchParams(location.search).get('d')) ? new URLSearchParams(location.search).get('d') : 'b');
+  setDesign('a'); // Today's design only; the design options are parked.
   // Prototype switch and notes.
   const frame = $('frame');
   const setBar = () => document.body.style.setProperty('--bar', document.querySelector('.proto').offsetHeight + 'px');
