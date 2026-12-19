@@ -74,6 +74,7 @@ mark.word{background:#c4f5ff;color:inherit;border-radius:3px}
 .fb .bang{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:20px;flex:none}
 .fb div{flex:1}.fb b{display:block;font-size:16px}.fb p{margin:2px 0 0;color:var(--red)}
 .e-foot{position:sticky;bottom:0;display:flex;align-items:center;gap:22px;padding:12px 40px;background:#fff;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:22px}
 .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
 .done{margin-left:auto;height:50px;padding:0 40px;border:0;border-radius:10px;background:linear-gradient(100deg,#0f6f86,#2a9bb8);color:#fff;font-weight:800;font-size:18px;cursor:pointer}
 /* SCR */
@@ -81,65 +82,32 @@ mark.word{background:#c4f5ff;color:inherit;border-radius:3px}
 .s-top h2{margin:0;font-size:24px}
 .strat-h,.ours h3{text-transform:uppercase}.score .tide{color:var(--red)}
 [data-design=a] .b-only,[data-design=b] .a-only{display:none!important}
-/* ===== Design B: calmer. Same content, layout and speakers. No alarm red; one teal accent; next steps in a warm, soft tone. ===== */
-[data-design=b]{--soft:#fbf6ec;--soft-line:#f0dfbf;--soft-ink:#8a5a12;--teal-soft:#eaf6f9}
-[data-design=b] .modal{border-radius:20px;box-shadow:0 24px 50px rgba(0,0,0,.28)}
-[data-design=b] .e-top,[data-design=b] .s-top{background:#fff;color:var(--navy);border-bottom:1px solid var(--line);text-align:left;padding:16px 26px}
-[data-design=b] .e-top .x{border-color:var(--line);background:#f3f6f8;color:var(--navy)}
-[data-design=b] .s-top h2,[data-design=b] .e-top h2{font-size:20px}
-[data-design=b] .e-body{background:#fff;padding-top:22px}
-[data-design=b] .e-sum{grid-template-columns:180px minmax(0,1fr);align-items:start;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
-[data-design=b] .ring{gap:8px}
-[data-design=b] .ring .rl{font-size:12px;font-weight:700;color:var(--muted)}
-[data-design=b] .ring .r{width:96px;height:96px;box-shadow:none;border:8px solid #e8eff3}
-[data-design=b] .ring .r b{font-size:34px}
-[data-design=b] .view{height:36px;border:1px solid #cdd9e0;font-weight:700;font-size:13.5px}
-[data-design=b] .q{text-align:left;font-weight:600;font-size:16px;color:var(--navy)}
-[data-design=b] .sum-row{justify-content:flex-start}
-[data-design=b] .level{height:30px;background:var(--soft);color:var(--soft-ink);font-size:14px}
-[data-design=b] .ldot,[data-design=b] .cdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e0a13a}
-[data-design=b] .scale,[data-design=b] .scale-l{display:none}
-[data-design=b] .meter{display:grid!important;grid-template-columns:repeat(8,1fr);gap:4px;max-width:420px;margin-top:14px}
-[data-design=b] .meter i{height:8px;border-radius:9px;background:#e6edf1}
-[data-design=b] .meter-l{display:flex!important;justify-content:space-between;max-width:420px;margin-top:5px;font-size:12.5px;color:var(--muted);font-weight:600}
-[data-design=b] .cat{border:1px solid var(--line);box-shadow:none}
-[data-design=b] .cat-h{background:var(--teal-soft);color:var(--navy);padding:10px 16px}
-[data-design=b] .cat-h h3{font-size:16px}
-[data-design=b] .cat-h .pts{font-weight:700;font-size:14px;color:var(--muted)}
-[data-design=b] .cat-h .bar{width:120px;height:6px;background:#d6e6ee}
-[data-design=b] .cat-h .say{background:#fff;border-color:#cfe3ec;color:var(--deep)}
-[data-design=b] .cat-h .say[aria-pressed=true]{background:var(--deep);color:#fff}
-[data-design=b] .trait{width:auto;min-width:170px;grid-auto-flow:column;gap:10px;padding:8px 14px;font-weight:600}
-[data-design=b] .trait[aria-pressed=true]{border:2px solid var(--deep);background:#fff}
-[data-design=b] .chip{background:none;color:var(--soft-ink);padding:0;font-weight:700}
-[data-design=b] .fb{border-color:var(--soft-line);background:var(--soft)}
-[data-design=b] .fb .bang{background:#fff;color:#c98714;border:1px solid var(--soft-line)}
+/* ===== Design B: JV's design, softened. Same headers, ring, boxes, cards, tiles and layout; only the harsh red is toned down. ===== */
+[data-design=b]{--coral:#e9806f;--coral-bg:#fdf1ee;--coral-line:#f5cfc6;--coral-ink:#a5432f}
+/* keep JV's pieces that design B had swapped out */
+[data-design=b] .level .a-only,[data-design=b] .ic.a-only,[data-design=b] .pill.a-only,[data-design=b] .chip .a-only,[data-design=b] .view .a-only,[data-design=b] .toggles .a-only,[data-design=b] .pts .a-only,[data-design=b] .miss.a-only{display:inline-grid!important}
+[data-design=b] .level .a-only,[data-design=b] .chip .a-only,[data-design=b] .view .a-only,[data-design=b] .toggles .a-only,[data-design=b] .pts .a-only{display:inline!important}
+[data-design=b] .ldot,[data-design=b] .cdot,[data-design=b] .rl,[data-design=b] .meter,[data-design=b] .meter-l,[data-design=b] .pts .b-only,[data-design=b] .fb b .b-only,[data-design=b] .anchor .st{display:none!important}
+/* 1. "Not yet": a soft pill instead of solid red */
+[data-design=b] .chip{background:var(--coral-bg);color:var(--coral-ink);border:1px solid var(--coral-line)}
+[data-design=b] .trait[aria-pressed=true]{border:2px solid var(--coral-line);background:#fffaf8}
+/* 2. Feedback card: dark text, a light-bulb "next step" icon in a soft circle */
+[data-design=b] .fb{border-color:var(--coral-line);background:#fffaf8}
+[data-design=b] .fb .bang{background:#fff;color:var(--coral);border:2px solid var(--coral-line)}
 [data-design=b] .fb .bang svg{width:20px;height:20px}
-[data-design=b] .fb b{color:var(--navy);font-size:15px}
-[data-design=b] .fb b span{color:#b07214;font-weight:700}
+[data-design=b] .fb b{color:var(--navy)}
 [data-design=b] .fb p{color:var(--ink)}
-[data-design=b] .e-foot{font-size:13px;color:var(--muted)}
-[data-design=b] .legend{display:flex;gap:18px}
-[data-design=b] .dot{width:10px;height:10px}[data-design=b] .dot.nd{background:#e0a13a!important}
-[data-design=a] .dot.nd{background:var(--red)}
-[data-design=b] .done{height:46px;background:var(--deep);font-size:16px;border-radius:10px}
-[data-design=b] .s-body{padding-top:18px}
-[data-design=b] .qno{margin:0 0 16px;background:none;padding:0;color:var(--muted);font-size:13px;font-weight:700}
-[data-design=b] .scores{justify-content:flex-start;gap:14px}
-[data-design=b] .score{gap:12px;padding:10px 16px;border:1px solid var(--line);border-radius:12px}
-[data-design=b] .score b{font-size:13px;text-transform:none;text-align:left;color:var(--muted)}
+/* 3. Level badge and legend: same shape, softer colour */
+[data-design=b] .level{background:var(--coral-bg);color:var(--coral-ink)}
+[data-design=b] .dot.nd{background:var(--coral)!important}
+/* 4. Each category's points once: keep the white pill, drop the repeated number */
+[data-design=b] .cat-h > .pts{display:none}
+/* 5. SCR: navy numbers in the rings, softer × on strategy rows, lighter shadows */
+[data-design=b] .score .r{color:var(--navy)}
 [data-design=b] .score .tide{color:var(--muted)}
-[data-design=b] .score .r{width:64px;height:64px;border-width:6px;border-color:#e6edf1;color:var(--navy);font-size:19px}
-[data-design=b] .ours{border:1px solid var(--line);border-left:5px solid #2a9bb8;background:#fff}
-[data-design=b] .ours div{text-align:left}
-[data-design=b] .ours h3{font-size:18px;text-transform:none;color:var(--navy)}
-[data-design=b] .ours p{font-size:15px;line-height:1.6}
-[data-design=b] .toggles button{height:36px;border-color:#d5e0e6;font-size:13.5px;font-weight:600}
-[data-design=b] .strat-h{text-align:left;text-transform:none;font-size:16px;color:var(--navy);margin-top:20px}
-[data-design=b] .anchor{border:1px solid var(--line);background:#fff;box-shadow:none;padding:12px 14px}
-[data-design=b] .anchor b{text-transform:none;font-size:14.5px}
-[data-design=b] .anchor p{color:var(--ink);font-size:14px}
-[data-design=b] .anchor .st{flex:none;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--soft-ink);font-size:12px;font-weight:700}
+[data-design=b] .anchor{box-shadow:0 2px 0 #d4e0e7}
+[data-design=b] .anchor p{color:var(--ink)}
+[data-design=b] .anchor .miss{background:var(--coral-bg);color:var(--coral-ink);border:1px solid var(--coral-line)}
 .s-body{padding:16px 36px 28px}
 .qno{display:block;width:max-content;margin:0 auto 14px;padding:6px 14px;border-radius:999px;background:#eef2f4;font-size:15px}
 .scores{display:flex;justify-content:center;align-items:center;gap:26px;flex-wrap:wrap}
@@ -264,15 +232,14 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
     <li>Same voice and settings as today's feedback audio (en-US, Microsoft Zira where available).</li>
     <li>Each button has a name for screen readers, e.g. "Read aloud: Purpose feedback".</li>
   </ul>
-  <h3>5. Design B (refined look)</h3>
+  <h3>5. Design B (JV's design, softened)</h3>
   <ul>
-    <li><b>Same content, layout and speakers;</b> only the styling changes. Switch DESIGN in the yellow bar to compare with today.</li>
-    <li><b>No alarm red.</b> "Not yet", the level and the feedback cards use a warm, soft amber; red is gone.</li>
-    <li><b>Feedback cards read as next steps:</b> a light-bulb icon and "Next step · Purpose" replace the red "!", and the text is dark, not red.</li>
-    <li><b>Light headers:</b> white title bar and pale teal category headers replace the dark gradients.</li>
-    <li><b>Each score shown once:</b> "0 of 3 points" (no second 0/3 pill); the 1–8 boxes become a slim 8-part meter.</li>
-    <li><b>Sentence case:</b> "Our feedback to you", "Writing strategy", no emoji on buttons.</li>
-    <li><b>SCR Writing Strategy:</b> a small "Not yet" tag replaces the red ×.</li>
+    <li><b>Same design as today:</b> the dark teal headers, score ring, 1–8 boxes, trait cards, letter tiles and buttons all stay. Switch DESIGN in the yellow bar to compare.</li>
+    <li><b>"Not yet"</b> is a soft coral pill (light background, darker text) instead of solid red.</li>
+    <li><b>Feedback cards:</b> dark text instead of red, and a light-bulb in a soft circle instead of the red "!".</li>
+    <li><b>Level badge and legend dot:</b> softer coral.</li>
+    <li><b>Category headers:</b> the points show once (the white pill); the repeated number beside the bar is dropped.</li>
+    <li><b>SCR:</b> scores in navy instead of red, a soft × on Writing Strategy rows, lighter card shadows.</li>
   </ul>
   <h3>6. Who gets it</h3>
   <ul>
