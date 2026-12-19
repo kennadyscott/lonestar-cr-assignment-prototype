@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settings page redesign (mockup)</title>
+<style>
+html,body{margin:0;background:#0b3e55;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",sans-serif}
+#stage{position:relative;width:2000px;height:830px;background:url(settings-base.png) 0 0/2000px 830px no-repeat;transform-origin:0 0;overflow:hidden}
+/* new content area (sidebar + top bar above stay real) */
+.page{position:absolute;left:279px;top:117px;right:0;bottom:0;background:linear-gradient(135deg,#e4f3f5 0%,#eef7fa 60%,#f2f8fb 100%);padding:18px 26px 0 26px;box-sizing:border-box;color:#1d2a31}
+h1{margin:0;font-size:28px;font-weight:500}
+.sub{margin:4px 0 16px;color:#5f6f78;font-size:14.5px}
+.grid{display:grid;grid-template-columns:560px 1fr;gap:20px}
+.col{display:flex;flex-direction:column;gap:20px}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(10,40,60,.08),0 6px 18px rgba(10,40,60,.05);padding:20px 22px;position:relative}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ch h2{margin:0;font-size:17px;font-weight:700}
+.ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:16px;flex:none}
+.ch .right{margin-left:auto}
+.ghost{background:#fff;border:1.5px solid #cfd8de;border-radius:9px;padding:7px 14px;font-weight:600;font-size:13.5px;color:#02354f;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.ghost:hover{border-color:#3fb6dc}
+/* profile */
+.prof{display:flex;gap:18px;align-items:center}
+.av{width:72px;height:72px;border-radius:50%;background:#1c7cf2;color:#fff;font-size:30px;font-weight:600;display:grid;place-items:center;flex:none;position:relative}
+.av span{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);display:grid;place-items:center;font-size:12px;color:#02354f}
+.pname{font-size:20px;font-weight:700}
+.prow{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;margin:8px 0 0;font-size:14px}.prow dt{color:#6b7a82}.prow dd{margin:0;font-weight:600}
+.school{display:inline-flex;margin-top:10px;background:#eef8fc;color:#0b4f6c;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600}
+/* subscription */
+.subrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #edf1f4;font-size:14px}.subrow:first-of-type{border-top:0}
+.subrow span{color:#6b7a82}.pill{border-radius:999px;padding:3px 10px;font-weight:700;font-size:12.5px;background:#e5f6ee;color:#1f8a57!important}
+.ph{color:#9aa6ae;font-style:italic;font-size:12.5px;margin-top:6px}
+/* quick write */
+.q{font-size:14.5px;color:#3b4a52;margin:-6px 0 12px}
+.opts{display:flex;gap:8px}
+.opt{flex:1;border:1.5px solid #cfd8de;background:#fff;color:#1d2a31;border-radius:10px;padding:10px 0;text-align:center;font-size:15px;font-weight:600;cursor:pointer}
+.opt:hover{border-color:#3fb6dc}.opt.sel{background:#02354f;border-color:#02354f;color:#fff}.opt.none{flex:1.4}
+.opt small{display:block;font-size:10.5px;color:#7d8b93;margin-top:1px}.opt.sel small{color:#9fd8ec}
+.foot{display:flex;align-items:center;gap:12px;margin-top:14px}
+.preview{flex:1;display:flex;align-items:center;gap:12px;background:#eef8fc;border:1px solid #cdeaf5;border-radius:10px;padding:10px 14px;font-size:14px;color:#0b4f6c}
+.clock{width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid #4fc3e6;display:grid;place-items:center;font-size:10.5px;font-weight:800;flex:none}
+.preview.off .clock{border-color:#b9c3c9;color:#8a979e}
+.btn{background:#02354f;color:#fff;border:0;border-radius:9px;padding:11px 28px;font-size:15px;font-weight:600;cursor:pointer}.btn:disabled{background:#b9c3c9;cursor:default}
+.saved{font-size:13px;color:#2f8a57;font-weight:600}
+/* strategy anchor */
+.lock{display:inline-flex;align-items:center;gap:6px;background:#f3f5f7;color:#5f6f78;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600}
+.race{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start;border:1px solid #e6ecf0;border-radius:12px;padding:11px 12px}
+.L{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;flex:none}
+.step b{display:block;font-size:14px}.step p{margin:2px 0 0;font-size:12.8px;color:#4d5d66;line-height:1.35}
+.anote{font-size:12.5px;color:#6b7a82;margin-top:12px}
+.note{position:fixed;left:12px;bottom:12px;width:232px;background:#fff8e6;border:1px solid #f0dca8;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#5e4510;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:5}
+.note>b{display:block;margin-bottom:4px}.note ul{margin:4px 0 0;padding-left:16px}.note li{margin:3px 0}
+</style></head><body>
+<div id="stage"><div class="page">
+ <h1>Settings</h1><p class="sub">Your profile, your class settings, and your school's writing strategy.</p>
+ <div class="grid">
+  <div class="col">
+   <section class="card">
+    <div class="ch"><span class="ico" style="background:#e8f1fe;color:#1c7cf2">👤</span><h2>My Profile</h2><button class="ghost right">✎ Edit</button></div>
+    <div class="prof"><div class="av">K<span>✎</span></div>
+     <div><div class="pname">Stacey Kentucky</div>
+      <dl class="prow"><dt>Email</dt><dd>staceyky@stacey.com</dd><dt>Username</dt><dd>Same as email</dd></dl>
+      <span class="school">🏫 KY Wildcats · Teacher</span></div></div>
+   </section>
+   <section class="card">
+    <div class="ch"><span class="ico" style="background:#e5f6ee;color:#1f8a57">★</span><h2>My Subscription</h2></div>
+    <div class="subrow"><span>Plan</span><b>Crystal Writing</b></div>
+    <div class="subrow"><span>Status</span><span class="pill">Active</span></div>
+    <div class="subrow"><span>Renews</span><b>—</b></div>
+    <div class="ph">Placeholder: show today's My Subscription details here.</div>
+   </section>
+  </div>
+  <div class="col">
+   <section class="card">
+    <div class="ch"><span class="ico" style="background:#eef8fc;color:#0b4f6c">⏱</span><h2>Daily Quick Write</h2><span class="saved right" id="saved">✓ Saved</span></div>
+    <p class="q">How long do students get? Applies to all your students.</p>
+    <div class="opts" id="opts"></div>
+    <div class="foot"><div class="preview" id="pv"><span class="clock" id="ck"></span><span id="pt"></span></div><button class="btn" id="save" disabled>Save</button></div>
+   </section>
+   <section class="card">
+    <div class="ch"><span class="ico" style="background:#fdeef8;color:#c2459c">✦</span><h2>Strategy Anchor · RACE</h2><span class="lock right">🔒 Set by your school</span></div>
+    <div class="race">
+     <div class="step"><span class="L" style="background:#d45bb0">R</span><div><b style="color:#c2459c">Restate the question</b><p>Restate or reword the question and turn it into a statement.</p></div></div>
+     <div class="step"><span class="L" style="background:#2fa8dc">A</span><div><b style="color:#1d8fc2">Answer the question</b><p>Answer all parts of the question. This should be in your first sentence.</p></div></div>
+     <div class="step"><span class="L" style="background:#6cc04a">C</span><div><b style="color:#4c9e2c">Cite evidence from the text</b><p>Use evidence or examples from the text that support your answer.</p></div></div>
+     <div class="step"><span class="L" style="background:#ec9a62">E</span><div><b style="color:#d2793c">Explain</b><p>Explain how the evidence or examples from the text support your answer.</p></div></div>
+    </div>
+    <div class="anote">To change the strategy anchor, contact your school or district administrator.</div>
+   </section>
+  </div>
+ </div>
+</div></div>
+<div class="note"><b>Mockup · Settings redesign</b>The sidebar and top bar are the real app; the page content is new.
+ <ul><li>Cards with clear titles instead of loose sections.</li><li><b>Daily Quick Write</b>: one tap; adds No timer, 7 and 10 min.</li><li>Strategy Anchor shown on one card, marked <b>Set by your school</b>.</li><li>Subscription is a placeholder.</li></ul></div>
+<script>
+const OPTS=[[0,"No timer"],[60,"1 min"],[120,"2 min"],[180,"3 min"],[300,"5 min"],[420,"7 min"],[600,"10 min"]];
+const $=i=>document.getElementById(i);let saved=300,cur=300;
+function draw(){
+ $("opts").innerHTML=OPTS.map(([v,l])=>`<button class="opt${v===0?" none":""}${v===cur?" sel":""}" data-v="${v}">${l}${v===300?"<small>default</small>":""}</button>`).join("");
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{cur=+b.dataset.v;draw()});
+ const off=cur===0;$("pv").classList.toggle("off",off);$("ck").textContent=off?"—":(cur/60)+":00";
+ $("pt").innerHTML=off?"Students see <b>no countdown</b>. They write until they're ready and choose <b>Submit</b>.":`Students see a <b>${cur/60}:00</b> countdown while they write.`;
+ $("save").disabled=cur===saved;$("saved").style.visibility=cur===saved?"visible":"hidden"}
+$("save").onclick=()=>{saved=cur;draw()};
+function fit(){const k=Math.min(1,innerWidth/2000);$("stage").style.transform="scale("+k+")";document.body.style.height=(830*k)+"px"}
+addEventListener("resize",fit);fit();draw();
+</script></body></html>
