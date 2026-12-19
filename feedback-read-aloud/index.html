@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback Read Aloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the shipped feedback pop-ups, with one change for dev.
+   IDEA: a speaker on every piece of feedback, so a student hears one part at a time, not the whole report.
+   PICTURE: the ECR "Extended Writing Feedback" and SCR "Your Writing Feedback" pop-ups at real size over a dimmed assignment.
+   COLOUR and TYPE: the app's teal and navy, its red / amber / green status colours; Manrope.
+   LAYOUT: prototype bar, the pop-up, notes for dev in a drawer. */
+:root{color-scheme:light;--ink:#14344a;--navy:#0d3a52;--deep:#0b4256;--teal:#0f6f86;--muted:#6b7f8c;--line:#e1e9ee;--red:#d9473a;--red-bg:#fdeeec;--amber:#e39a20;--green:#2a9a5a}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;background:#eaf2f6;color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+button{font:inherit;color:inherit}
+.proto{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:7px 16px;background:#fff8e6;border-bottom:1px solid #f0dcb8;font-size:13px}
+.proto strong{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a6a1c}
+.seg{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid #f0dcb8;border-radius:999px;padding:3px}
+.seg span{font-size:10px;font-weight:800;letter-spacing:.07em;color:#6b7f8c;padding:0 6px 0 8px}
+.seg button{height:28px;padding:0 14px;border:0;border-radius:999px;background:none;font-weight:700;font-size:12.5px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#0b2f45;color:#fff}
+.notes-btn{margin-left:auto;height:32px;padding:0 14px;border:0;border-radius:999px;background:#f2a33a;color:#2b1a02;font-weight:800;cursor:pointer}
+.proto{position:fixed;left:0;right:0}
+/* The platform behind the pop-up: the assignment screen (SCR or ECR), dimmed and not clickable. */
+.frame{position:fixed;left:0;right:0;bottom:0;top:var(--bar,46px);width:100%;height:calc(100% - var(--bar,46px));border:0;pointer-events:none}
+.stage{position:fixed;left:0;right:0;bottom:0;top:var(--bar,46px);z-index:5;display:grid;place-items:center;padding:24px 16px;background:rgba(10,28,40,.55)}
+[data-task=ecr] .scr-only,[data-task=scr] .ecr-only{display:none!important}
+.modal{width:min(1300px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.modal.scr-only{width:min(900px,100%)}
+.e-top,.s-top{position:sticky;top:0;z-index:2}
+/* the speaker button, the same everywhere */
+.say{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #cfe3ec;background:#eef7fb;color:var(--deep);cursor:pointer;vertical-align:middle}
+.say svg{width:17px;height:17px}
+.say:hover{background:#dff0f7}
+.say[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.say:focus-visible{outline:3px solid #2cb7e0;outline-offset:2px}
+.reading{outline:3px solid #ffd45a;outline-offset:3px;border-radius:10px}
+mark.word{background:#c4f5ff;color:inherit;border-radius:3px}
+/* ECR */
+.e-top{display:flex;align-items:center;gap:12px;padding:14px 22px;background:linear-gradient(100deg,#0b4256,#0f6f86);color:#fff}
+.e-top h2{margin:0;font-size:20px;flex:1}
+.e-top .x{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer}
+.e-body{padding:20px 40px 0;background:#f7fbfd}
+.e-sum{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:center;margin-bottom:16px}
+.ring{display:grid;justify-items:center;gap:12px}
+.ring .r{display:grid;place-items:center;width:118px;height:118px;border-radius:50%;background:#fff;box-shadow:0 0 0 12px #e9f2f6}
+.ring .r b{font-size:44px;line-height:1}.ring .r b small{font-size:22px;color:var(--muted)}
+.view{height:40px;padding:0 18px;border:2px solid var(--deep);border-radius:9px;background:#fff;font-weight:800;color:var(--deep);cursor:pointer}
+.sum-row{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.q{margin:0 0 10px;text-align:center;font-weight:700;font-size:15.5px}
+.level{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 16px;border-radius:999px;background:var(--red-bg);color:var(--red);font-weight:700}
+.scale{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.scale span{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:9px;background:#fff;font-weight:700}
+.scale-l{display:flex;justify-content:space-between;width:min(500px,100%);margin:4px auto 0;font-size:13px;color:var(--muted);font-weight:600}
+.cat{border-radius:16px;overflow:hidden;background:#fff;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.cat-h{display:flex;align-items:center;gap:12px;padding:10px 16px;background:linear-gradient(100deg,#0b4256,#0f6f86);color:#fff}
+.cat-h .ic{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#bfe9f5;color:var(--deep)}
+.cat-h h3{margin:0;font-size:17px;flex:1}
+.cat-h .pts{font-weight:800}
+.cat-h .bar{width:180px;height:8px;border-radius:9px;background:rgba(255,255,255,.3)}
+.cat-h .pill{padding:4px 14px;border-radius:999px;background:#fff;color:var(--deep);font-weight:800}
+.cat-h .say{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);color:#fff}
+.cat-h .say[aria-pressed=true]{background:#fff;color:var(--deep)}
+.cat-b{padding:12px 20px 16px}
+.traits{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.trait{display:grid;justify-items:center;gap:4px;width:260px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-weight:700;font-size:14px}
+.trait[aria-pressed=true]{border:2px solid #f2a99f;background:#fff6f4}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:1px 10px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;font-weight:700}
+.fb{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid #f2b8ae;border-radius:12px;background:#fff7f5}
+.fb .bang{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:20px;flex:none}
+.fb div{flex:1}.fb b{display:block;font-size:16px}.fb p{margin:2px 0 0;color:var(--red)}
+.e-foot{position:sticky;bottom:0;display:flex;align-items:center;gap:22px;padding:12px 40px;background:#fff;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.done{margin-left:auto;height:50px;padding:0 40px;border:0;border-radius:10px;background:linear-gradient(100deg,#0f6f86,#2a9bb8);color:#fff;font-weight:800;font-size:18px;cursor:pointer}
+/* SCR */
+.s-top{padding:14px 22px;background:#0b4256;color:#fff;text-align:center}
+.s-top h2{margin:0;font-size:24px}
+.strat-h,.ours h3{text-transform:uppercase}.score .tide{color:var(--red)}
+[data-design=a] .b-only,[data-design=b] .a-only{display:none!important}
+/* ===== Design B: calmer. Same content, layout and speakers. No alarm red; one teal accent; next steps in a warm, soft tone. ===== */
+[data-design=b]{--soft:#fbf6ec;--soft-line:#f0dfbf;--soft-ink:#8a5a12;--teal-soft:#eaf6f9}
+[data-design=b] .modal{border-radius:20px;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+[data-design=b] .e-top,[data-design=b] .s-top{background:#fff;color:var(--navy);border-bottom:1px solid var(--line);text-align:left;padding:16px 26px}
+[data-design=b] .e-top .x{border-color:var(--line);background:#f3f6f8;color:var(--navy)}
+[data-design=b] .s-top h2,[data-design=b] .e-top h2{font-size:20px}
+[data-design=b] .e-body{background:#fff;padding-top:22px}
+[data-design=b] .e-sum{grid-template-columns:180px minmax(0,1fr);align-items:start;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+[data-design=b] .ring{gap:8px}
+[data-design=b] .ring .rl{font-size:12px;font-weight:700;color:var(--muted)}
+[data-design=b] .ring .r{width:96px;height:96px;box-shadow:none;border:8px solid #e8eff3}
+[data-design=b] .ring .r b{font-size:34px}
+[data-design=b] .view{height:36px;border:1px solid #cdd9e0;font-weight:700;font-size:13.5px}
+[data-design=b] .q{text-align:left;font-weight:600;font-size:16px;color:var(--navy)}
+[data-design=b] .sum-row{justify-content:flex-start}
+[data-design=b] .level{height:30px;background:var(--soft);color:var(--soft-ink);font-size:14px}
+[data-design=b] .ldot,[data-design=b] .cdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e0a13a}
+[data-design=b] .scale,[data-design=b] .scale-l{display:none}
+[data-design=b] .meter{display:grid!important;grid-template-columns:repeat(8,1fr);gap:4px;max-width:420px;margin-top:14px}
+[data-design=b] .meter i{height:8px;border-radius:9px;background:#e6edf1}
+[data-design=b] .meter-l{display:flex!important;justify-content:space-between;max-width:420px;margin-top:5px;font-size:12.5px;color:var(--muted);font-weight:600}
+[data-design=b] .cat{border:1px solid var(--line);box-shadow:none}
+[data-design=b] .cat-h{background:var(--teal-soft);color:var(--navy);padding:10px 16px}
+[data-design=b] .cat-h h3{font-size:16px}
+[data-design=b] .cat-h .pts{font-weight:700;font-size:14px;color:var(--muted)}
+[data-design=b] .cat-h .bar{width:120px;height:6px;background:#d6e6ee}
+[data-design=b] .cat-h .say{background:#fff;border-color:#cfe3ec;color:var(--deep)}
+[data-design=b] .cat-h .say[aria-pressed=true]{background:var(--deep);color:#fff}
+[data-design=b] .trait{width:auto;min-width:170px;grid-auto-flow:column;gap:10px;padding:8px 14px;font-weight:600}
+[data-design=b] .trait[aria-pressed=true]{border:2px solid var(--deep);background:#fff}
+[data-design=b] .chip{background:none;color:var(--soft-ink);padding:0;font-weight:700}
+[data-design=b] .fb{border-color:var(--soft-line);background:var(--soft)}
+[data-design=b] .fb .bang{background:#fff;color:#c98714;border:1px solid var(--soft-line)}
+[data-design=b] .fb .bang svg{width:20px;height:20px}
+[data-design=b] .fb b{color:var(--navy);font-size:15px}
+[data-design=b] .fb b span{color:#b07214;font-weight:700}
+[data-design=b] .fb p{color:var(--ink)}
+[data-design=b] .e-foot{font-size:13px;color:var(--muted)}
+[data-design=b] .legend{display:flex;gap:18px}
+[data-design=b] .dot{width:10px;height:10px}[data-design=b] .dot.nd{background:#e0a13a!important}
+[data-design=a] .dot.nd{background:var(--red)}
+[data-design=b] .done{height:46px;background:var(--deep);font-size:16px;border-radius:10px}
+[data-design=b] .s-body{padding-top:18px}
+[data-design=b] .qno{margin:0 0 16px;background:none;padding:0;color:var(--muted);font-size:13px;font-weight:700}
+[data-design=b] .scores{justify-content:flex-start;gap:14px}
+[data-design=b] .score{gap:12px;padding:10px 16px;border:1px solid var(--line);border-radius:12px}
+[data-design=b] .score b{font-size:13px;text-transform:none;text-align:left;color:var(--muted)}
+[data-design=b] .score .tide{color:var(--muted)}
+[data-design=b] .score .r{width:64px;height:64px;border-width:6px;border-color:#e6edf1;color:var(--navy);font-size:19px}
+[data-design=b] .ours{border:1px solid var(--line);border-left:5px solid #2a9bb8;background:#fff}
+[data-design=b] .ours div{text-align:left}
+[data-design=b] .ours h3{font-size:18px;text-transform:none;color:var(--navy)}
+[data-design=b] .ours p{font-size:15px;line-height:1.6}
+[data-design=b] .toggles button{height:36px;border-color:#d5e0e6;font-size:13.5px;font-weight:600}
+[data-design=b] .strat-h{text-align:left;text-transform:none;font-size:16px;color:var(--navy);margin-top:20px}
+[data-design=b] .anchor{border:1px solid var(--line);background:#fff;box-shadow:none;padding:12px 14px}
+[data-design=b] .anchor b{text-transform:none;font-size:14.5px}
+[data-design=b] .anchor p{color:var(--ink);font-size:14px}
+[data-design=b] .anchor .st{flex:none;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--soft-ink);font-size:12px;font-weight:700}
+.s-body{padding:16px 36px 28px}
+.qno{display:block;width:max-content;margin:0 auto 14px;padding:6px 14px;border-radius:999px;background:#eef2f4;font-size:15px}
+.scores{display:flex;justify-content:center;align-items:center;gap:26px;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:14px}
+.score b{font-size:18px;text-transform:uppercase;text-align:center;line-height:1.3}
+.score .r{display:grid;place-items:center;width:110px;height:110px;border-radius:50%;border:12px solid #f2dfe0;color:var(--red);font-size:30px;font-weight:800}
+.score .r.t{border-color:#f6e8d6}
+.ours{display:flex;gap:14px;align-items:flex-start;margin:18px 0 14px;padding:18px 20px;border:2px solid var(--deep);border-radius:12px;background:#f2f9fc}
+.ours div{flex:1;text-align:center}
+.ours h3{margin:0 0 6px;font-size:24px;color:var(--deep)}
+.ours p{margin:0;font-size:14.5px}
+.toggles{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.toggles button{height:38px;padding:0 16px;border:1px solid #c9d3d9;border-radius:999px;background:#fff;cursor:pointer;font-size:14px}
+.toggles button[aria-expanded=true]{background:#eef6fa;border-color:var(--deep)}
+.panel{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:#fafcfd;font-size:14px}
+.panel p{margin:0;flex:1}.panel[hidden]{display:none}
+.panel.mine{background:#fff;color:#55656f}
+.strat-h{margin:16px 0 10px;text-align:center;font-weight:700;letter-spacing:.04em}
+.anchor{display:flex;align-items:center;gap:14px;margin-bottom:10px;padding:12px 16px;border:1px solid var(--deep);border-radius:12px;background:#f2f8fa;box-shadow:3px 3px 2px #b4c7d5}
+.anchor .k{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;color:#fff;font-weight:800;font-size:18px;flex:none}
+.anchor div{flex:1}.anchor b{display:block;font-size:13px;text-transform:uppercase}.anchor p{margin:2px 0 0;font-size:13.5px;color:#555}
+.anchor .miss{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#c0392b;color:#fff;font-weight:800;flex:none}
+/* notes */
+.drawer{position:fixed;inset:0 0 0 auto;z-index:30;width:min(540px,100%);background:#fff;box-shadow:-12px 0 32px rgba(0,0,0,.25);transform:translateX(100%);transition:transform .25s;overflow-y:auto;padding:24px 26px 40px}
+.drawer.open{transform:none}
+.drawer h2{margin:0 0 6px;font-size:22px;line-height:1.15;color:var(--navy)}
+.drawer h3{margin:20px 0 6px;font-size:15px;color:var(--navy)}
+.drawer p,.drawer li{font-size:14.5px;color:#2c4556}
+.drawer ul{margin:0;padding-left:18px}.drawer li{margin:5px 0}
+.drawer .close{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:#eef4f7;font-size:20px;cursor:pointer}
+code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
+.scrim{position:fixed;inset:0;z-index:25;background:rgba(10,30,45,.3);display:none}.scrim.open{display:block}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+@media(max-width:760px){.stage{padding:10px}.e-body,.s-body{padding-left:16px;padding-right:16px}.e-sum{grid-template-columns:minmax(0,1fr)}.cat-h .bar{display:none}.trait{width:100%}.e-foot{padding:12px 16px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="proto" role="toolbar" aria-label="Prototype controls">
+  <strong>Prototype controls</strong>
+  <div class="seg" role="group" aria-label="Task"><span>TASK</span><button type="button" data-task="ecr" aria-pressed="true">ECR</button><button type="button" data-task="scr" aria-pressed="false">SCR</button></div>
+  <div class="seg" role="group" aria-label="Design"><span>DESIGN</span><button type="button" data-design="a" aria-pressed="false">A · today</button><button type="button" data-design="b" aria-pressed="true">B · refined</button></div>
+  <span>Click any speaker to hear just that part.</span>
+  <button class="notes-btn" type="button" id="notesBtn" aria-expanded="false" aria-controls="drawer">Notes for dev</button>
+</div>
+
+<iframe class="frame" id="frame" title="The assignment screen behind the feedback" tabindex="-1" aria-hidden="true" src="platform.html?t=ecr#ecr"></iframe>
+<div class="stage">
+  <!-- ECR: Extended Writing Feedback -->
+  <section class="modal ecr-only" aria-labelledby="eTitle">
+    <header class="e-top"><span aria-hidden="true">✪</span><h2 id="eTitle">Extended Writing Feedback</h2><button class="x" type="button" aria-label="Close">×</button></header>
+    <div class="e-body">
+      <div class="e-sum">
+        <div class="ring"><small class="b-only rl">Your score</small><div class="r"><b>0<small>/8</small></b></div><button class="view" type="button"><span class="a-only">👁 </span>View my answer</button></div>
+        <div>
+          <p class="q" data-read="The question. Explain how physical geography helped determine the economic activities of the New England colonies and the Southern colonies.">Explain how physical geography helped determine the economic activities of the New England colonies and the Southern colonies. <span data-say></span></p>
+          <div class="sum-row"><span class="level" data-read="Your score is 0 out of 8. Not met expectations."><span class="a-only">★ </span><i class="b-only ldot"></i>Not met expectations</span><span data-say data-for="prev"></span></div>
+          <div class="scale" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+          <div class="scale-l" aria-hidden="true"><span>Not met expectations</span><span>Met expectations</span></div>
+          <div class="meter b-only" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="meter-l b-only" aria-hidden="true"><span>0 of 8 points</span><span>Met expectations at 6</span></div>
+        </div>
+      </div>
+      <div id="cats"></div>
+    </div>
+    <footer class="e-foot"><span class="legend"><span><i class="dot" style="background:var(--green)"></i>Got it</span><span><i class="dot" style="background:var(--amber)"></i>Almost</span><span><i class="dot nd"></i>Not yet</span></span><button class="done" type="button">Done ☆</button></footer>
+  </section>
+
+  <!-- SCR: Your Writing Feedback -->
+  <section class="modal scr-only" aria-labelledby="sTitle">
+    <header class="s-top"><h2 id="sTitle">Your Writing Feedback</h2></header>
+    <div class="s-body">
+      <span class="qno">Question No: 1</span>
+      <div class="scores" data-read="Your rubric score is 0 out of 2. Your TIDE score is 0 percent."><div class="score"><b>Rubric<br>score</b><span class="r">0/2</span></div><div class="score"><b class="tide">TIDE<br>score</b><span class="r t">0%</span></div><span data-say></span></div>
+      <div class="ours" data-read="Our feedback to you. Your response does not identify figurative language from the poem or explain its effect on the mood or tone. Choose an example, such as “The wind whispers secrets,” and explain how it makes the poem feel calm or magical.">
+        <div><h3>Our feedback to you</h3><p>Your response does not identify figurative language from the poem or explain its effect on the mood or tone. Choose an example, such as “The wind whispers secrets,” and explain how it makes the poem feel calm or magical.</p></div><span data-say></span></div>
+      <div class="toggles">
+        <button type="button" aria-expanded="false" data-panel="pQ"><span class="a-only">👁 </span>Question Prompt <span class="chev">▾</span></button>
+        <button type="button" aria-expanded="false" data-panel="pA"><span class="a-only">👁 </span>Your Answer <span class="chev">▾</span></button>
+        <button type="button" aria-expanded="false" data-panel="pR"><span class="a-only">👁 </span>Rubric <span class="chev">▾</span></button>
+        <button type="button" aria-expanded="false" data-panel="pM"><span class="a-only">✦ </span>View Model Example <span class="chev">▾</span></button>
+      </div>
+      <div class="panel" id="pQ" data-name="the question prompt" hidden><p>Choose one example of figurative language from the poem and explain how it helps create the mood or tone of the passage.</p><span data-say></span></div>
+      <div class="panel mine" id="pA" hidden><p><b>Your Answer:</b> the main idea is to eat bananas</p></div>
+      <div class="panel" id="pR" data-name="the rubric" hidden><p><b>2 points:</b> Identifies figurative language and clearly explains its effect on mood or tone, with evidence. <b>1 point:</b> Identifies figurative language with a partial explanation. <b>0 points:</b> Does not identify figurative language or explain its effect.</p><span data-say></span></div>
+      <div class="panel" id="pM" data-name="the model example" hidden><p><b>Model Example:</b> In line 1, the poet writes, “The wind whispers secrets, soft and low.” This is personification. It makes the wind sound gentle and friendly, which gives the poem a calm, peaceful mood.</p><span data-say></span></div>
+      <div class="strat-h">Writing strategy</div>
+      <div id="anchors"></div>
+    </div>
+  </section>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-labelledby="dTitle" aria-hidden="true">
+  <button class="close" type="button" id="closeNotes" aria-label="Close notes">×</button>
+  <h2 id="dTitle">Read feedback aloud, one part at a time (ECR and SCR)</h2>
+  <p>From Kennady Scott, for the dev team. Students should be able to hear their feedback, but not all at once: each piece of feedback gets its own speaker button, and the student chooses what to hear. Switch between ECR and SCR in the yellow bar and try the speakers.</p>
+  <h3>1. What's there today</h3>
+  <ul>
+    <li><b>ECR</b> (<code>studentecrsummaryfeedbackmodal.tsx</code>, <code>ecrfeedbackpanel.tsx</code>): a speaker on the selected trait's feedback card only. The summary speaker is commented out.</li>
+    <li>The pop-ups are shown over the assignment screen, as in the app. Each pop-up scrolls inside itself; its title bar and the Done row stay put.</li>
+    <li><b>SCR</b> (<code>studentsummaryfeedbackmodal.tsx</code>): no audio.</li>
+  </ul>
+  <h3>2. Where the speakers go: ECR</h3>
+  <ul>
+    <li><b>The question:</b> reads the prompt question.</li>
+    <li><b>The overall result:</b> "Your score is 0 out of 8. Not met expectations."</li>
+    <li><b>Each category header:</b> the category, its points and each trait's status, e.g. "Purpose and Organization. 0 out of 3. Purpose: not yet. Organization: not yet."</li>
+    <li><b>The feedback card</b> (keep today's): the trait name, then its feedback. Picking another trait chip changes what it reads.</li>
+  </ul>
+  <h3>3. Where the speakers go: SCR</h3>
+  <ul>
+    <li><b>Scores:</b> "Your rubric score is 0 out of 2. Your TIDE score is 0 percent."</li>
+    <li><b>Our feedback to you:</b> the heading and the feedback.</li>
+    <li><b>Question Prompt, Rubric and Model Example</b> (when opened): each reads its own text.</li>
+    <li><b>Each Writing Strategy row:</b> the step, whether it was met, then its feedback, e.g. "Topic sentence. Not met yet. You wrote a complete statement…"</li>
+    <li><b>Not "Your Answer":</b> it's the student's own writing, so it gets no speaker.</li>
+  </ul>
+  <h3>4. How a speaker behaves</h3>
+  <ul>
+    <li>Click: reads only that part, with the same word highlighting the app uses for read aloud today. The part being read gets a yellow outline and the button turns dark.</li>
+    <li>Click again: stops. Clicking another speaker stops the first, so only one part reads at a time.</li>
+    <li>Closing the pop-up (×, Done) or moving to another question stops the voice.</li>
+    <li>Same voice and settings as today's feedback audio (en-US, Microsoft Zira where available).</li>
+    <li>Each button has a name for screen readers, e.g. "Read aloud: Purpose feedback".</li>
+  </ul>
+  <h3>5. Design B (refined look)</h3>
+  <ul>
+    <li><b>Same content, layout and speakers;</b> only the styling changes. Switch DESIGN in the yellow bar to compare with today.</li>
+    <li><b>No alarm red.</b> "Not yet", the level and the feedback cards use a warm, soft amber; red is gone.</li>
+    <li><b>Feedback cards read as next steps:</b> a light-bulb icon and "Next step · Purpose" replace the red "!", and the text is dark, not red.</li>
+    <li><b>Light headers:</b> white title bar and pale teal category headers replace the dark gradients.</li>
+    <li><b>Each score shown once:</b> "0 of 3 points" (no second 0/3 pill); the 1–8 boxes become a slim 8-part meter.</li>
+    <li><b>Sentence case:</b> "Our feedback to you", "Writing strategy", no emoji on buttons.</li>
+    <li><b>SCR Writing Strategy:</b> a small "Not yet" tag replaces the red ×.</li>
+  </ul>
+  <h3>6. Who gets it</h3>
+  <ul>
+    <li>Today the ECR feedback speakers show for every student. Keep it that way for SCR and the new ECR speakers, unless Kennady decides to tie them to the Read aloud accommodation.</li>
+  </ul>
+  <p style="margin-top:18px;font-size:13px;color:#6b7f8c">Mockup only: the rubric wording and the model example are sample text.</p>
+</aside>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  // ECR categories, as in the screenshot.
+  const CATS = [
+    { name: 'Purpose and Organization', pts: '0 / 3', traits: [['Purpose', 'Try to clearly explain how the land and climate affected what people did for work in each region.'], ['Organization', 'Group your ideas: one part about New England, one about the Southern colonies, then a conclusion.']] },
+    { name: 'Evidence and Elaboration', pts: '0 / 3', traits: [['Evidence', 'Add facts or examples from the passage to show how geography shaped jobs in New England and the Southern colonies.'], ['Elaboration', 'After each fact, explain how it shows the land shaped the work people did.']] },
+    { name: 'Language Usage and Conventions', pts: '0 / 2', traits: [['Language', 'Use words from the passages, like harbor, timber and plantation, to make your ideas clear.'], ['Conventions', 'Check spelling, capital letters and end marks in every sentence.']] },
+  ];
+  $('cats').innerHTML = CATS.map((c, ci) => `<article class="cat">
+    <div class="cat-h" data-read="${esc(c.name)}. ${c.pts.replace(' / ', ' out of ')}. ${c.traits.map(([t]) => t + ': not yet').join('. ')}."><span class="ic a-only">💡</span><h3>${esc(c.name)}</h3><span class="pts"><span class="a-only">${c.pts}</span><span class="b-only">${c.pts.replace(" / ", " of ")} points</span></span><span class="bar"></span><span class="pill a-only">${c.pts}</span><span data-say></span></div>
+    <div class="cat-b">
+      <div class="traits" role="group" aria-label="${esc(c.name)} traits">${c.traits.map(([t], ti) => `<button class="trait" type="button" data-cat="${ci}" data-trait="${ti}" aria-pressed="${ti === 0}">${esc(t)}<span class="chip"><span class="a-only">○ </span><i class="b-only cdot"></i>Not yet</span></button>`).join('')}</div>
+      <div class="fb" id="fb${ci}"></div>
+    </div></article>`).join('');
+  const showTrait = (ci, ti) => { const [t, f] = CATS[ci].traits[ti]; const box = $('fb' + ci); box.dataset.read = `${t}. ${f}`; box.innerHTML = `<span class="bang"><span class="a-only">!</span><svg class="b-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><div><b><span class="b-only">Next step · </span>${esc(t)}</b><p>${esc(f)}</p></div><span data-say></span>`; decorate(box); };
+  // SCR strategy rows (T I D E), as in the screenshot.
+  const ANCH = [['T', 'Topic sentence', '#e055b8', 'You wrote a complete statement, but it is about bananas rather than the poem. Start by naming one example of figurative language and answering how it affects the mood or tone.'],
+    ['I', 'Important evidence', '#3aa8dc', 'Your response does not include evidence from the poem or refer to the text. Choose a specific example and identify it as coming from the poem.'],
+    ['D', 'Detailed explanation', '#5cc46a', 'Your response does not explain how an example affects the poem’s mood or tone. After choosing evidence from the poem, explain what feeling it creates.'],
+    ['E', 'Ending', '#f08a4b', 'Your response does not include a concluding thought about the poem. After explaining the example’s effect, finish by restating the mood or tone it creates.']];
+  $('anchors').innerHTML = ANCH.map(([k, h, c, f]) => `<div class="anchor" data-read="${esc(h)}. Not met yet. ${esc(f)}"><span class="k" style="background:${c}">${k}</span><div><b style="color:${c}">${esc(h)}</b><p>${esc(f)}</p></div><span class="miss a-only" aria-label="Not met">×</span><span class="st b-only">Not yet</span><span data-say></span></div>`).join('');
+
+  // ---- Read aloud: one part at a time, with word highlighting.
+  const synth = window.speechSynthesis; let now = null;
+  const stop = () => { if (synth) synth.cancel(); if (now) { now.btn.setAttribute('aria-pressed', 'false'); now.el.classList.remove('reading'); now.el.querySelectorAll('mark.word').forEach((m) => m.replaceWith(m.textContent)); now.el.normalize(); } now = null; };
+  const textOf = (el) => el.dataset.read || (el.querySelector('p') || el).textContent.replace(/\s+/g, ' ').trim();
+  const nameOf = (el) => el.dataset.name || (el.dataset.read || textOf(el)).split('.')[0].slice(0, 60);
+  const speak = (btn, el) => {
+    const again = now && now.btn === btn; stop(); if (again || !synth) return;
+    const u = new SpeechSynthesisUtterance(textOf(el)); u.lang = 'en-US'; u.rate = 0.9;
+    const v = synth.getVoices().find((x) => x.name === 'Microsoft Zira - English (United States)') || synth.getVoices().find((x) => x.lang === 'en-US'); if (v) u.voice = v;
+    u.onend = u.onerror = () => { if (now && now.btn === btn) stop(); };
+    now = { btn, el }; btn.setAttribute('aria-pressed', 'true'); el.classList.add('reading'); synth.speak(u);
+  };
+  function decorate(root) {
+    root.querySelectorAll('[data-say]:not(.say)').forEach((s) => {
+      const el = s.dataset.for === 'prev' ? s.previousElementSibling : s.closest('[data-read]') || s.parentElement;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'say'; b.innerHTML = ICON; b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-label', 'Read aloud: ' + nameOf(el) + (el.classList.contains('fb') ? ' feedback' : '')); b.title = 'Read aloud';
+      b.onclick = (e) => { e.stopPropagation(); speak(b, el); }; s.replaceWith(b);
+    });
+  }
+  decorate(document);
+  CATS.forEach((_, ci) => showTrait(ci, 0));
+  document.querySelectorAll('.trait').forEach((t) => t.onclick = () => { stop(); const ci = +t.dataset.cat; document.querySelectorAll(`.trait[data-cat="${ci}"]`).forEach((x) => x.setAttribute('aria-pressed', x === t)); showTrait(ci, +t.dataset.trait); });
+  document.querySelectorAll('.toggles button').forEach((b) => b.onclick = () => { const p = $(b.dataset.panel), open = p.hidden; p.hidden = !open; b.setAttribute('aria-expanded', open); if (!open && now && p.contains(now.el)) stop(); });
+  document.querySelectorAll('.x, .done').forEach((b) => b.onclick = stop);
+  // Design A (today) or B (refined).
+  const setDesign = (d) => { document.body.dataset.design = d; document.querySelectorAll('button[data-design]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.design === d)); };
+  document.querySelectorAll('button[data-design]').forEach((b) => b.onclick = () => setDesign(b.dataset.design));
+  setDesign('b');
+  // Prototype switch and notes.
+  const frame = $('frame');
+  const setBar = () => document.body.style.setProperty('--bar', document.querySelector('.proto').offsetHeight + 'px');
+  setBar(); window.addEventListener('resize', setBar);
+  const setTask = (t) => { stop(); document.body.dataset.task = t; if (!frame.getAttribute('src').startsWith('platform.html?t=' + t)) frame.setAttribute('src', 'platform.html?t=' + t + '#' + t); document.querySelectorAll('.modal').forEach((m) => m.scrollTop = 0); document.querySelectorAll('button[data-task]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.task === t)); try { history.replaceState(null, '', '#' + t); } catch {} };
+  document.querySelectorAll('button[data-task]').forEach((b) => b.onclick = () => setTask(b.dataset.task));
+  setTask(location.hash === '#scr' ? 'scr' : 'ecr');
+  const notes = (open) => { $('drawer').classList.toggle('open', open); $('scrim').classList.toggle('open', open); $('drawer').setAttribute('aria-hidden', !open); $('notesBtn').setAttribute('aria-expanded', open); if (open) $('closeNotes').focus(); };
+  $('notesBtn').onclick = () => notes(true); $('closeNotes').onclick = () => notes(false); $('scrim').onclick = () => notes(false);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { notes(false); stop(); } });
+  window.addEventListener('pagehide', stop);
+}
+</script>
+</body>
+</html>
