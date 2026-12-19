@@ -83,33 +83,64 @@ mark.word{background:#c4f5ff;color:inherit;border-radius:3px}
 .s-top{padding:14px 22px;background:#0b4256;color:#fff;text-align:center}
 .s-top h2{margin:0;font-size:24px}
 .strat-h,.ours h3{text-transform:uppercase}.score .tide{color:var(--red)}
-[data-design=a] .b-only,[data-design=b] .a-only{display:none!important}
-/* ===== Design B: JV's design, softened. Same headers, ring, boxes, cards, tiles and layout; only the harsh red is toned down. ===== */
-[data-design=b]{--coral:#e9806f;--coral-bg:#fdf1ee;--coral-line:#f5cfc6;--coral-ink:#a5432f}
-/* keep JV's pieces that design B had swapped out */
-[data-design=b] .level .a-only,[data-design=b] .ic.a-only,[data-design=b] .pill.a-only,[data-design=b] .chip .a-only,[data-design=b] .view .a-only,[data-design=b] .toggles .a-only,[data-design=b] .pts .a-only,[data-design=b] .miss.a-only{display:inline-grid!important}
-[data-design=b] .level .a-only,[data-design=b] .chip .a-only,[data-design=b] .view .a-only,[data-design=b] .toggles .a-only,[data-design=b] .pts .a-only{display:inline!important}
-[data-design=b] .ldot,[data-design=b] .cdot,[data-design=b] .rl,[data-design=b] .meter,[data-design=b] .meter-l,[data-design=b] .pts .b-only,[data-design=b] .fb b .b-only,[data-design=b] .anchor .st{display:none!important}
-/* 1. "Not yet": a soft pill instead of solid red */
-[data-design=b] .chip{background:var(--coral-bg);color:var(--coral-ink);border:1px solid var(--coral-line)}
-[data-design=b] .trait[aria-pressed=true]{border:2px solid var(--coral-line);background:#fffaf8}
-/* 2. Feedback card: dark text, a light-bulb "next step" icon in a soft circle */
-[data-design=b] .fb{border-color:var(--coral-line);background:#fffaf8}
-[data-design=b] .fb .bang{background:#fff;color:var(--coral);border:2px solid var(--coral-line)}
-[data-design=b] .fb .bang svg{width:20px;height:20px}
-[data-design=b] .fb b{color:var(--navy)}
-[data-design=b] .fb p{color:var(--ink)}
-/* 3. Level badge and legend: same shape, softer colour */
-[data-design=b] .level{background:var(--coral-bg);color:var(--coral-ink)}
-[data-design=b] .dot.nd{background:var(--coral)!important}
-/* 4. Each category's points once: keep the white pill, drop the repeated number */
-[data-design=b] .cat-h > .pts{display:none}
-/* 5. SCR: navy numbers in the rings, softer × on strategy rows, lighter shadows */
-[data-design=b] .score .r{color:var(--navy)}
-[data-design=b] .score .tide{color:var(--muted)}
-[data-design=b] .anchor{box-shadow:0 2px 0 #d4e0e7}
-[data-design=b] .anchor p{color:var(--ink)}
-[data-design=b] .anchor .miss{background:var(--coral-bg);color:var(--coral-ink);border:1px solid var(--coral-line)}
+/* Both designs use JV's markup; design B only changes the finish. */
+.b-only{display:none!important}
+/* ===== Design B: JV's design with a more polished, high-tech finish. Same elements and wording; red a hair softer. ===== */
+[data-design=b]{--red:#d4574b;--red-bg:#fdefed;--glow:#4fd8f5}
+[data-design=b] .modal{border:1px solid rgba(255,255,255,.7);box-shadow:0 30px 80px rgba(3,30,45,.5),0 0 0 1px rgba(15,111,134,.18);background:#fff;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+/* headers: deep gradient, faint grid, a light edge along the bottom */
+[data-design=b] .e-top,[data-design=b] .s-top{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/22px 22px,radial-gradient(120% 160% at 0% 0%,#1692ae 0%,#0b4a62 48%,#072f42 100%);box-shadow:inset 0 -2px 0 rgba(79,216,245,.55),0 6px 18px rgba(7,47,66,.25)}
+[data-design=b] .e-top h2,[data-design=b] .s-top h2{letter-spacing:.01em;text-shadow:0 1px 12px rgba(79,216,245,.35)}
+[data-design=b] .e-top > span{color:var(--glow);filter:drop-shadow(0 0 6px rgba(79,216,245,.8))}
+[data-design=b] .e-top .x{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+/* body: a faint dot grid */
+[data-design=b] .e-body{background:radial-gradient(#dbe9ef 1px,transparent 1.2px) 0 0/18px 18px,#f6fafc}
+[data-design=b] .ring .r{background:radial-gradient(circle at 50% 35%,#fff 0%,#f0f8fb 100%);box-shadow:0 0 0 10px rgba(15,111,134,.07),0 0 0 11px rgba(79,216,245,.35),0 14px 34px rgba(11,66,86,.18),inset 0 0 0 1px #e3f1f7}
+[data-design=b] .ring .r b{font-variant-numeric:tabular-nums;letter-spacing:-.02em;background:linear-gradient(180deg,#0d3a52,#156c86);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-design=b] .view{border:1px solid #bfd6e0;background:rgba(255,255,255,.85);box-shadow:0 4px 12px rgba(11,66,86,.08)}
+[data-design=b] .level{border:1px solid #f2c6bf;box-shadow:0 0 0 4px rgba(212,87,75,.06),0 4px 12px rgba(212,87,75,.12)}
+[data-design=b] .scale{position:relative}
+[data-design=b] .scale::before{content:"";position:absolute;left:20px;right:20px;top:50%;height:2px;background:linear-gradient(90deg,#f0b4ab,#d9e7ee 45%,#9fdcc0);z-index:0}
+[data-design=b] .scale span{position:relative;z-index:1;border-color:#d9e7ee;background:linear-gradient(180deg,#fff,#f2f8fb);box-shadow:0 3px 8px rgba(11,66,86,.08);font-variant-numeric:tabular-nums;color:var(--navy)}
+/* category cards: depth, a lit header with a moving sheen */
+[data-design=b] .cat{border:1px solid #e1edf2;border-radius:18px;box-shadow:0 10px 28px rgba(11,66,86,.09)}
+[data-design=b] .cat-h{position:relative;overflow:hidden;background:linear-gradient(100deg,#0a3d52 0%,#0f6f86 60%,#1589a4 100%);box-shadow:inset 0 -1px 0 rgba(79,216,245,.45)}
+[data-design=b] .cat-h::after{content:"";position:absolute;inset:0 auto 0 -40%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-18deg);animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%,60%{left:-40%}100%{left:120%}}
+[data-design=b] .cat-h .ic{background:rgba(255,255,255,.14);border:1px solid rgba(191,241,255,.5);box-shadow:0 0 14px rgba(79,216,245,.55)}
+[data-design=b] .cat-h .bar{height:7px;background:rgba(255,255,255,.16);box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+[data-design=b] .cat-h .pts,[data-design=b] .cat-h .pill{font-variant-numeric:tabular-nums}
+[data-design=b] .cat-h .pill{box-shadow:0 0 0 3px rgba(255,255,255,.15),0 4px 10px rgba(0,0,0,.15)}
+[data-design=b] .cat-h .say{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}
+[data-design=b] .trait{border-color:#dde9ef;border-radius:12px;box-shadow:0 3px 10px rgba(11,66,86,.06);transition:transform .15s,box-shadow .15s}
+[data-design=b] .trait:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(11,66,86,.1)}
+[data-design=b] .trait[aria-pressed=true]{border:2px solid #efada4;box-shadow:0 0 0 4px rgba(212,87,75,.08),0 8px 18px rgba(212,87,75,.12)}
+[data-design=b] .chip{background:linear-gradient(180deg,#de6a5e,#cf5044);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 6px rgba(212,87,75,.3)}
+[data-design=b] .fb{border-color:#f3cdc7;border-left:4px solid var(--red);background:linear-gradient(90deg,#fff3f1,#fff 70%);box-shadow:0 6px 16px rgba(212,87,75,.08)}
+[data-design=b] .fb .bang{background:linear-gradient(180deg,#e2695c,#c94a3e);box-shadow:0 0 0 6px rgba(212,87,75,.12),0 6px 14px rgba(212,87,75,.35)}
+[data-design=b] .fb p{color:#b9463b}
+/* speakers: glassy, and they pulse while reading */
+[data-design=b] .say{background:linear-gradient(180deg,#fff,#eaf6fb);border-color:#c6e2ec;box-shadow:0 3px 8px rgba(11,66,86,.1)}
+[data-design=b] .say[aria-pressed=true]{background:linear-gradient(180deg,#139ab8,#0b4a62);border-color:transparent;animation:ping 1.4s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(79,216,245,.6)}100%{box-shadow:0 0 0 12px rgba(79,216,245,0)}}
+[data-design=b] .reading{outline-color:var(--glow);box-shadow:0 0 0 6px rgba(79,216,245,.18)}
+[data-design=b] .e-foot{background:rgba(255,255,255,.88);backdrop-filter:blur(8px);box-shadow:0 -8px 20px rgba(11,66,86,.06)}
+[data-design=b] .dot{box-shadow:0 0 8px currentColor}
+[data-design=b] .done{background:linear-gradient(100deg,#0f6f86,#1fa4c3);box-shadow:0 10px 24px rgba(15,111,134,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+/* SCR */
+[data-design=b] .s-body{background:radial-gradient(#dbe9ef 1px,transparent 1.2px) 0 0/18px 18px,#f6fafc}
+[data-design=b] .qno{background:#fff;border:1px solid #dbe8ee;box-shadow:0 3px 10px rgba(11,66,86,.07)}
+[data-design=b] .score .r{background:radial-gradient(circle at 50% 35%,#fff,#fbf4f3);box-shadow:0 12px 26px rgba(11,66,86,.12),0 0 0 1px rgba(212,87,75,.15)}
+[data-design=b] .score .r.t{background:radial-gradient(circle at 50% 35%,#fff,#fbf6ee)}
+[data-design=b] .ours{border:1px solid #bfdbe6;background:linear-gradient(180deg,#f2fafd,#fff);box-shadow:0 12px 28px rgba(11,66,86,.1),inset 0 3px 0 #2cb7e0}
+[data-design=b] .ours h3{letter-spacing:.03em;background:linear-gradient(90deg,#0b4256,#1693b0);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-design=b] .toggles button{border-color:#d3e3ea;background:linear-gradient(180deg,#fff,#f4f9fb);box-shadow:0 3px 8px rgba(11,66,86,.07)}
+[data-design=b] .strat-h{letter-spacing:.16em;font-size:13px;color:#2b5368}
+[data-design=b] .anchor{border:1px solid #d8e7ee;background:#fff;box-shadow:0 6px 16px rgba(11,66,86,.08)}
+[data-design=b] .anchor .k{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(11,66,86,.18)}
+[data-design=b] .anchor .miss{background:linear-gradient(180deg,#e2695c,#c94a3e);box-shadow:0 0 0 4px rgba(212,87,75,.12)}
+@media (prefers-reduced-motion:reduce){[data-design=b] .modal,[data-design=b] .cat-h::after,[data-design=b] .say[aria-pressed=true]{animation:none}}
 .s-body{padding:16px 36px 28px}
 .qno{display:block;width:max-content;margin:0 auto 14px;padding:6px 14px;border-radius:999px;background:#eef2f4;font-size:15px}
 .scores{display:flex;justify-content:center;align-items:center;gap:26px;flex-wrap:wrap}
@@ -234,14 +265,15 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
     <li>Same voice and settings as today's feedback audio (en-US, Microsoft Zira where available).</li>
     <li>Each button has a name for screen readers, e.g. "Read aloud: Purpose feedback".</li>
   </ul>
-  <h3>5. Design B (JV's design, softened)</h3>
+  <h3>5. Design B (JV's design, high-tech finish)</h3>
   <ul>
-    <li><b>Same design as today:</b> the dark teal headers, score ring, 1–8 boxes, trait cards, letter tiles and buttons all stay. Switch DESIGN in the yellow bar to compare.</li>
-    <li><b>"Not yet"</b> is a soft coral pill (light background, darker text) instead of solid red.</li>
-    <li><b>Feedback cards:</b> dark text instead of red, and a light-bulb in a soft circle instead of the red "!".</li>
-    <li><b>Level badge and legend dot:</b> softer coral.</li>
-    <li><b>Category headers:</b> the points show once (the white pill); the repeated number beside the bar is dropped.</li>
-    <li><b>SCR:</b> scores in navy instead of red, a soft × on Writing Strategy rows, lighter card shadows.</li>
+    <li><b>Same elements and wording as today:</b> the headers, score ring, 1–8 boxes, trait cards, "!" feedback cards, letter tiles and buttons all stay. Switch DESIGN in the yellow bar to compare.</li>
+    <li><b>Red a hair softer:</b> <code>#d4574b</code> instead of <code>#d9473a</code>.</li>
+    <li><b>Headers:</b> a deeper gradient with a faint grid, a thin glowing edge along the bottom and a slow sheen across category headers.</li>
+    <li><b>Depth:</b> layered soft shadows on cards, trait tiles, buttons and the score ring (with a thin glow ring); a faint dot grid behind the content.</li>
+    <li><b>Details:</b> glassy number tiles joined by a red-to-green line, gradient "Not yet" pills and "!" circles, tabular numbers, a gradient Done button.</li>
+    <li><b>Speakers:</b> glassy buttons that pulse while they read; the part being read glows.</li>
+    <li><b>Motion:</b> the pop-up eases in; all motion is off when the device asks for reduced motion.</li>
   </ul>
   <h3>6. Who gets it</h3>
   <ul>
