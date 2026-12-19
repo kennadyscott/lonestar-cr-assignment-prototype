@@ -1906,9 +1906,6 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 .cc-search svg { width: 20px; height: 20px; color: var(--muted); }
 .cc-search input { font-size: 16px; }
 .cc-search:focus-within { border-color: #1786c8; box-shadow: 0 0 0 4px rgba(23,134,200,.12); }
-.cc-tips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
-.cc-tips button { height: 28px; padding: 0 10px; border: 1px dashed #b9cdd8; border-radius: 999px; background: #fafcfd; color: var(--navy); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-.cc-tips button:hover { border-style: solid; background: #eef8fc; }
 .cc-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; }
 .cc-filters .ma-sel { width: auto; min-width: 210px; }
 .cc-unit { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: linear-gradient(90deg, #0d4257, #135a73); color: #fff; }
@@ -2520,7 +2517,6 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
       <section class="t2-card">
         <div class="cc-searchrow">
           <label class="ar-search cc-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4" stroke-linecap="round"/></svg><input id="ccSearch" type="search" placeholder="Search by unit, lesson, title, activity page, question or prompt…" aria-label="Search Curriculum Connect" autocomplete="off"></label>
-          <div class="cc-tips" id="ccTips"><span>Try:</span><button type="button" data-ccq="Lesson 4">Lesson 4</button><button type="button" data-ccq="9.4">9.4</button><button type="button" data-ccq="Aladdin">Aladdin</button><button type="button" data-ccq="Alice">Alice</button><button type="button" data-ccq="Sir Gus">Sir Gus</button></div>
           <div class="cc-filters">
             <div class="ds-fg"><span>Unit</span><select class="tp-in ma-sel" id="ccUnit" aria-label="Unit"><option value="1">Unit 1 · Classic Tales: The Wind in the Willows</option></select></div>
             <div class="ds-fg"><span>Lesson</span><select class="tp-in ma-sel" id="ccLesson" aria-label="Lesson"></select></div>
@@ -5994,7 +5990,6 @@ function arSummary(a) {
     const p = e.target.closest('[data-ccprev]'); if (p) { preview(byId(p.dataset.ccprev)); return; }
     const a = e.target.closest('[data-ccassign]'); if (a) { assign([byId(a.dataset.ccassign)]); return; }
     const l = e.target.closest('[data-ccles]'); if (l) { const rows = list().filter((x) => x.lesson === +l.dataset.ccles), all = rows.every((x) => sel.has(x.id)); rows.forEach((x) => (all ? sel.delete(x.id) : sel.add(x.id))); render(); return; }
-    const k = e.target.closest('[data-ccq]'); if (k) { q = k.dataset.ccq; $('ccSearch').value = q; render(); }
   });
   $('tpCurriculum').addEventListener('change', (e) => { const c = e.target.closest('[data-ccpick]'); if (c) { if (c.checked) sel.add(c.dataset.ccpick); else sel.delete(c.dataset.ccpick); render(); } });
   $('ccSearch').addEventListener('input', (e) => { q = e.target.value.trim(); render(); });
