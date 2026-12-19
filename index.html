@@ -1888,6 +1888,100 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
 .ds-dlg footer { margin-top: 0; }
 @media (max-width: 1100px) { .ds-head { display: none; } .ds-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 18px; } .ds-row .ds-t, .ds-row .ds-act { grid-column: 1 / -1; } .ds-row .ds-act { justify-content: flex-start; } }
 @media (max-width: 600px) { .ds-row { grid-template-columns: minmax(0, 1fr); } .ds-filters, .ds-bar, .ds-row { padding-left: 14px; padding-right: 14px; } }
+/* ---- Teacher: Curriculum Connect (Dec 19): district curriculum writing (Bluebonnet G3 Unit 1), search by unit, lesson, title or page; preview; assign ---- */
+.cc-proto { margin: -4px 0 16px; font-size: 13px; color: var(--muted); }
+.cc-proto b { color: var(--navy); }
+.cc-cur { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border: 1px solid var(--border); border-radius: 12px; background: #fff; font-size: 13.5px; color: var(--muted); }
+.cc-cur b { color: var(--navy); font-size: 14px; }
+.cc-cur i { width: 10px; height: 10px; border-radius: 50%; background: #2f9e63; }
+.cc-searchrow { padding: 20px 20px 14px; border-bottom: 1px solid var(--border); display: grid; gap: 14px; }
+.cc-search { width: 100%; height: 52px; padding: 0 16px; border-radius: 14px; border-width: 2px; }
+.cc-search svg { width: 20px; height: 20px; color: var(--muted); }
+.cc-search input { font-size: 16px; }
+.cc-search:focus-within { border-color: #1786c8; box-shadow: 0 0 0 4px rgba(23,134,200,.12); }
+.cc-tips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.cc-tips button { height: 28px; padding: 0 10px; border: 1px dashed #b9cdd8; border-radius: 999px; background: #fafcfd; color: var(--navy); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.cc-tips button:hover { border-style: solid; background: #eef8fc; }
+.cc-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; }
+.cc-filters .ma-sel { width: auto; min-width: 210px; }
+.cc-unit { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: linear-gradient(90deg, #0d4257, #135a73); color: #fff; }
+.cc-unit b { font-size: 16px; }
+.cc-unit small { display: block; color: #b7d6e2; font-size: 12.5px; margin-top: 2px; }
+.cc-unit .cc-ub { width: 44px; height: 44px; flex: none; border-radius: 12px; background: rgba(255,255,255,.14); display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+.cc-unit .t2-grow { flex: 1; }
+.cc-unit .cc-ucount { font-size: 12.5px; color: #d5e8ef; text-align: right; }
+.cc-les { display: flex; align-items: center; gap: 10px; padding: 12px 20px 8px; background: #f6f9fb; border-bottom: 1px solid #edf2f5; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cc-les b { color: var(--navy); letter-spacing: .02em; text-transform: none; font-size: 13.5px; }
+.cc-les .t2-grow { flex: 1; }
+.cc-les .t2-link { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
+.cc-none { padding: 10px 20px 12px 58px; border-bottom: 1px solid #edf2f5; font-size: 13px; color: #8aa0ad; }
+.cc-row { display: grid; grid-template-columns: 22px 70px minmax(0, 1fr) 210px 200px; gap: 14px; align-items: center; padding: 14px 20px; border-bottom: 1px solid #edf2f5; }
+.cc-row:hover { background: #fbfdfe; }
+.cc-row.cc-sel { background: #f1f9fd; }
+.cc-row > input { width: 18px; height: 18px; margin: 0; accent-color: #1786c8; cursor: pointer; }
+.cc-code { display: grid; justify-items: center; gap: 2px; padding: 7px 4px; border-radius: 10px; background: #eef2f5; color: var(--navy); text-align: center; }
+.cc-code b { font-size: 15px; line-height: 1.1; }
+.cc-code small { font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.cc-t { min-width: 0; }
+.cc-t > b { display: block; font-size: 15px; color: var(--navy); line-height: 1.3; }
+.cc-t > small { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.cc-t mark, .cc-hit mark { background: #ffe58a; color: inherit; border-radius: 3px; padding: 0 1px; }
+.cc-hit { margin-top: 6px; padding: 6px 10px; border-left: 3px solid #ffd23f; background: #fffbea; border-radius: 0 8px 8px 0; font-size: 12.5px; color: var(--text); }
+.cc-hit em { font-style: normal; font-weight: 800; color: var(--muted); }
+.cc-done { display: inline-flex; align-items: center; gap: 5px; color: #2f7a52; font-weight: 700; }
+.cc-done::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2f9e63; }
+.cc-ty { display: grid; gap: 4px; justify-items: start; }
+.cc-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.cc-badge.k-scr { background: #e1f4fb; color: #0a6a8a; }
+.cc-badge.k-ecr { background: #f1e8fd; color: #6a2fc0; }
+.cc-ty small { font-size: 12px; color: var(--muted); }
+.cc-act { display: flex; justify-content: flex-end; gap: 8px; }
+.cc-bar { position: sticky; bottom: 14px; z-index: 5; display: flex; align-items: center; gap: 14px; margin: 14px 20px; padding: 12px 14px 12px 20px; border-radius: 14px; background: var(--navy); color: #fff; box-shadow: 0 12px 30px rgba(9,43,63,.3); }
+.cc-bar[hidden] { display: none; }
+.cc-bar b { font-size: 15px; }
+.cc-bar .t2-grow { flex: 1; }
+.cc-bar .t2-link { color: #bfe3f1; }
+.cc-bar .t-btn { height: 42px; padding: 0 18px; background: #1fb3de; border-color: #1fb3de; color: #062a38; font-size: 14px; }
+/* Preview */
+.cc-dlg { width: min(1120px, calc(100% - 24px)); }
+.cc-dlg .t2-kind { width: auto; padding: 0 10px; }
+.cc-pv { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; border-bottom: 1px solid var(--border); }
+.cc-pv > section { padding: 20px 24px; min-width: 0; }
+.cc-pv > section + section { border-left: 1px solid var(--border); background: #fbfdfe; }
+.cc-pv h3 { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.cc-read { max-height: 440px; overflow: auto; padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; background: #fff; font-family: "Georgia", serif; font-size: 15.5px; line-height: 1.7; color: #1d2b33; }
+.cc-read h4 { margin: 0 0 12px; font-family: "Manrope", system-ui, sans-serif; font-size: 18px; color: var(--navy); }
+.cc-read p { position: relative; margin: 0 0 12px 30px; }
+.cc-read p i { position: absolute; left: -30px; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: #eef2f5; color: var(--muted); font: 800 11px/22px "Manrope", system-ui, sans-serif; font-style: normal; text-align: center; }
+.cc-more { margin-top: 4px; font-family: "Manrope", system-ui, sans-serif; font-size: 12.5px; color: var(--muted); }
+.cc-ra { display: grid; gap: 8px; padding: 18px 20px; border: 1px dashed #b9cdd8; border-radius: 14px; background: #fff; font-size: 14.5px; line-height: 1.55; }
+.cc-ra ul { margin: 4px 0 0; padding-left: 20px; }
+.cc-qs { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: q; }
+.cc-qs > li { counter-increment: q; display: grid; gap: 8px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: #fff; font-size: 15px; line-height: 1.5; }
+.cc-qs > li > b::before { content: counter(q) ". "; color: var(--muted); }
+.cc-qs .cc-box { height: 54px; border: 1px solid #d5e1e8; border-radius: 10px; background: repeating-linear-gradient(#fff 0 26px, #eef3f6 26px 27px); }
+.cc-ch { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cc-ch li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #e3ebf0; border-radius: 10px; font-size: 14px; }
+.cc-ch li::before { content: ""; width: 14px; height: 14px; flex: none; border: 2px solid #b9cdd8; border-radius: 50%; }
+.cc-key .cc-ch li.ok { border-color: #8fd0ae; background: #eefaf3; }
+.cc-key .cc-ch li.ok::after { content: "Answer"; margin-left: auto; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #2f7a52; }
+.cc-part { display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.cc-part:first-of-type { margin-top: 0; }
+.cc-part label { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; font-size: 12.5px; color: var(--navy); cursor: pointer; }
+.cc-prompt { padding: 16px 18px; border-radius: 14px; background: #f1e8fd; color: #3d1b70; font-size: 16px; font-weight: 700; line-height: 1.5; }
+.cc-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.cc-facts > div { padding: 18px 24px; min-width: 0; }
+.cc-facts > div + div { border-left: 1px solid var(--border); }
+.cc-facts h3 { margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.cc-facts p { margin: 0; font-size: 14px; line-height: 1.55; }
+.cc-facts ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; }
+.cc-dlg .tp-dlg-body.cc-flush { padding: 0; gap: 0; }
+.cc-alist { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cc-alist li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; background: #f6f9fb; font-size: 14px; }
+.cc-alist li b { color: var(--navy); }
+.cc-alist li .cc-badge { margin-left: auto; }
+.cc-note { margin: 0; padding: 10px 14px; border-radius: 10px; background: #eef8fc; font-size: 13.5px; line-height: 1.5; color: #134a60; }
+@media (max-width: 1100px) { .cc-row { grid-template-columns: 22px 70px minmax(0, 1fr); } .cc-ty { grid-column: 3; } .cc-act { grid-column: 3; justify-content: flex-start; } .cc-pv, .cc-facts { grid-template-columns: minmax(0, 1fr); } .cc-pv > section + section, .cc-facts > div + div { border-left: 0; border-top: 1px solid var(--border); } }
 /* ---- Teacher: CR Studio → SCR Designer (Dec 4; same pattern as the ECR Designer) ---- */
 .sd-row { grid-template-columns: minmax(240px, 2.3fr) 64px minmax(170px, 1.4fr) 90px 110px minmax(140px, 1.1fr) 250px; }
 .sd-std { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--text); min-width: 0; }
@@ -2166,6 +2260,7 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
       <div class="t-sub" id="tSubLang" hidden><button type="button" data-tpage="translations">Translations</button></div>
       <button type="button" aria-expanded="false" data-tsub="tSubStudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16Z" stroke-linejoin="round"/><path d="m13 7 4 4"/></svg><span class="t-label">CR Studio</span><svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="t-sub" id="tSubStudio" hidden><button type="button" data-tpage="scrdesigner">SCR Designer</button><button type="button" data-tpage="designer">ECR Designer</button></div>
+      <button type="button" data-tpage="curriculum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5C7 18 10 18.5 12 20c2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z" stroke-linejoin="round"/><path d="M12 6.5V20"/></svg><span class="t-label">Curriculum Connect</span></button>
       <button type="button" data-tpage="assignments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3" stroke-linecap="round"/></svg><span class="t-label">My Assignments</span></button>
       <button type="button" data-tpage="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" stroke-linecap="round"/></svg><span class="t-label">Crystal Reports</span></button>
     </div>
@@ -2408,6 +2503,33 @@ select.tp-in { appearance: none; padding-right: 32px; background: #fff url("data
         </section>
       </div>
     </div>
+    <div class="tp" id="tpCurriculum" hidden>
+      <header class="t2-head">
+        <span class="t2-head-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5C7 18 10 18.5 12 20c2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z" stroke-linejoin="round"/><path d="M12 6.5V20"/></svg></span>
+        <div class="t2-head-tx"><h1>Curriculum Connect</h1><p>Writing assignments from your district's reading curriculum, matched to each unit and lesson. Preview one, then assign it.</p></div>
+        <div class="t2-head-acts"><span class="cc-cur"><i aria-hidden="true"></i><span><b>Bluebonnet Learning</b> · Grade 3 ELA</span></span></div>
+      </header>
+      <p class="cc-proto"><b>Prototype:</b> Bluebonnet Learning Grade 3, Unit 1. Passages, questions and prompts come from the curriculum; classes and dates are sample data, and nothing is saved.</p>
+      <section class="t2-card">
+        <div class="cc-searchrow">
+          <label class="ar-search cc-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4" stroke-linecap="round"/></svg><input id="ccSearch" type="search" placeholder="Search by unit, lesson, title, activity page, question or prompt…" aria-label="Search Curriculum Connect" autocomplete="off"></label>
+          <div class="cc-tips" id="ccTips"><span>Try:</span><button type="button" data-ccq="Lesson 4">Lesson 4</button><button type="button" data-ccq="9.4">9.4</button><button type="button" data-ccq="Aladdin">Aladdin</button><button type="button" data-ccq="Alice">Alice</button><button type="button" data-ccq="Sir Gus">Sir Gus</button></div>
+          <div class="cc-filters">
+            <div class="ds-fg"><span>Unit</span><select class="tp-in ma-sel" id="ccUnit" aria-label="Unit"><option value="1">Unit 1 · Classic Tales: The Wind in the Willows</option></select></div>
+            <div class="ds-fg"><span>Lesson</span><select class="tp-in ma-sel" id="ccLesson" aria-label="Lesson"></select></div>
+            <div class="ds-fg"><span>Assignment type</span><div class="ma-types" role="group" aria-label="Assignment type" id="ccTypes"></div></div>
+          </div>
+        </div>
+        <div class="ds-bar"><span id="ccCount"></span><button class="t2-link" type="button" id="ccClear" hidden>Clear search and filters</button><span class="t2-grow"></span><span>Tick several to assign them together.</span></div>
+        <div id="ccList"></div>
+        <div class="cc-bar" id="ccBar" hidden><b id="ccBarN"></b><button class="t2-link" type="button" id="ccBarClear">Clear</button><span class="t2-grow"></span><button class="t-btn" type="button" id="ccBarGo">Assign</button></div>
+      </section>
+    </div>
+    <dialog class="tp-dlg cc-dlg" id="ccDlg" aria-labelledby="ccDlgT"><form id="ccDlgF" novalidate>
+      <header><span class="t2-kind" id="ccDlgK" aria-hidden="true"></span><div class="tp-dlg-tt"><h2 id="ccDlgT"></h2><p id="ccDlgS"></p></div><button class="tp-x" type="button" id="ccDlgX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg></button></header>
+      <div class="tp-dlg-body" id="ccDlgB"></div>
+      <footer id="ccDlgFoot"></footer>
+    </form></dialog>
     <div class="tp" id="tpResults" hidden>
       <div class="ar-crumb"><button class="t2-link" type="button" data-tpage="home">Home</button><span>/</span><button class="t2-link" type="button" data-tpage="assignments">My Assignments</button><span>/</span><span>Assignment Results</span></div>
       <section class="ar-hero" aria-labelledby="arTitle">
@@ -5694,6 +5816,144 @@ function arSummary(a) {
   window.renderTpScrDesigner = render;
 })();
 
+// ================= Teacher: Curriculum Connect (Dec 19; Bluebonnet Learning Grade 3 Unit 1; search, preview, assign; nothing is saved) =================
+(() => {
+  const DATA = {"lessons": {"1": "The River Bank, Part I", "2": "The River Bank, Part II", "3": "The Open Road", "4": "The Wild Wood", "5": "Mr. Badger", "6": "Dulce Domum, Part I", "7": "Dulce Domum, Part II", "8": "Mr. Toad", "9": "Toad's Adventures", "10": "The Further Adventures of Toad, Part I", "11": "The Further Adventures of Toad, Part II", "12": "The Return of Toad, Part I", "13": "The Return of Toad, Part II", "14": "Classic Tales Continued", "15": "Classic Tales Conclusion"}, "items": [{"id": "bb12", "code": "1.2", "title": "The Beginning", "lesson": 1, "type": "scr", "qs": ["Why are the people of King Alfred’s land happy with King Alfred as their king?", "Who helps King Alfred keep his lands peaceful and his people safe?", "What are some of Sir Gus’s fears?"], "std": "3.7.C", "src": "The Beginning", "paras": ["Long before you were born, in a place we can no longer find, there was a king. King Alfred was his name.", "King Alfred was in charge of a large land that stretched from the dark forests of the north to the sea in the south. The people of this land were very happy with him as their king. King Alfred liked to have fun. He liked parties and feasts. He was fair and kind, and he kept his people safe.", "King Alfred could not do this all by himself. He had twelve knights to help him keep his lands peaceful and his people safe. These brave knights—well, sometimes they were brave—helped to keep bad things from happening.", "The most well-known knight of all was Sir Gus the Fearless. The king himself had given Sir Gus the name “Fearless.” This was an odd name, for Sir Gus was not entirely fearless. In fact, he had a lot of fears."], "n": 9, "page": "1.1"}, {"id": "bb22", "code": "2.2", "title": "The Thief", "lesson": 2, "type": "scr", "qs": ["What is a thief?", "Sir Gus takes longer to get to the king than the other knights. Why?", "Why did Sir Gus fall off of his horse?", "Why is the king not mad when he finds Sir Gus sleeping in?"], "std": "3.7.C", "src": "The Thief", "paras": ["One dark and stormy night while King Alfred was sleeping, a thief crept into his bedroom and stole the king’s golden ring. The next morning, when the king woke up, he saw that his ring was gone!", "The king was very sad.", "“Someone stole my ring!” he cried in agony. “It was my father’s ring, and his father’s before him. It is a king’s ring. I must have it back!”", "King Alfred was so upset that morning that he could not eat his eels on toast."], "n": 18, "page": "2.1"}, {"id": "bb42", "code": "4.2", "title": "The Hungry Troll", "lesson": 4, "type": "ecrq", "wt": "Argumentative", "src": "The Hungry Troll", "paras": ["King Alfred was delighted when Sir Gus gave him his ring.", "“How did you find it so quickly?” he asked.", "Sir Gus shrugged and said, “It was nothing, sire— just a bit of good luck.”", "“I see you are not only brave and clever,” said the king. “You are modest as well!”"], "n": 21, "mc": [{"q": "When Sir Gus brings the king his ring, the king is…", "ch": ["delighted", "angry", "sad"], "a": "delighted"}, {"q": "What wakes King Alfred?", "ch": ["thunder", "the cries of a baby", "the cries of a troll"], "a": "the cries of a troll"}, {"q": "Sir Tom says that trolls are scared of…", "ch": ["water", "fire", "thunder"], "a": "fire"}, {"q": "Where does Sir Gus go when the rest of the knights ride off to find the troll?", "ch": ["Sir Gus goes to the shed to find a weapon.", "Sir Gus goes to the barn to find a horse.", "Sir Gus goes to the kitchen to find a snack."], "a": "Sir Gus goes to the kitchen to find a snack."}], "prompt": "Which Sir Gus story have you liked best so far? Why?", "std": "3.7.C", "page": "4.1"}, {"id": "bb52", "code": "5.2", "title": "Fire!", "lesson": 5, "type": "scr", "qs": ["Why was it not hard to find the troll?", "Sir Tom’s plan changed a bit when Sir Gus appeared. How did it change?", "Do you think that Sir Tom really thinks that Sir Gus is the bravest knight? Why or why not?", "What happened when Sir Gus fainted?"], "std": "3.7.C", "src": "Fire!", "paras": ["It was not hard to find the troll. Trolls cry when they are hungry. The knights simply followed the sound of loud sobs and eating.", "As nightfall neared, the knights arrived at the foot of a large hill. The troll had spent all day eating the rocks and plants on the hill. All that was left on the hill were some prickly plants and some old, dying trees.", "Near the top of the hill was a cave. Scary troll sounds were coming from inside the cave.", "The knights met in a grove at the foot of the hill. They knelt down and made a plan."], "n": 28, "page": "5.1"}, {"id": "bb78", "code": "7.8", "title": "Aladdin and the Wonderful Lamp, Part I", "lesson": 7, "type": "scr", "qs": ["How did the magician roll the stone back over the cave entrance?", "Would you have given the lamp to the magician? Why or why not?"], "std": "3.7.C", "src": "Aladdin and the Wonderful Lamp, Part I", "paras": ["There once was a poor boy whose name was Aladdin. His father was a tailor. When his father died, Aladdin’s mother had to work to earn a living.", "One day, a stranger greeted Aladdin.", "“Tell me, son,” said the stranger. “Are you the son of the tailor?”", "“Yes,” said Aladdin."], "n": 24, "page": "7.9"}, {"id": "bb84", "code": "8.4", "title": "Aladdin and the Wonderful Lamp, Part II", "lesson": 8, "type": "scr", "qs": ["How long did Aladdin sit in the dark cave?", "What was the one condition the Sultan demanded so Aladdin could marry his daughter?"], "std": "3.7.C", "src": "Aladdin and the Wonderful Lamp, Part II", "paras": ["Aladdin was trapped in the cave. “Uncle!” he called. “Help me!” But there was no reply. The magician had whisked himself back to north Africa. All he wanted was the lamp. If Aladdin would not help him get that, he cared nothing for Aladdin. For three days, Aladdin stayed in the pitch-black cave. At first, he shouted. Then, he wept.", "Finally, he put his hands together to pray. As he did so, he happened to rub the ring that the magician had placed on his finger. A genie rose before him."], "n": null, "page": "8.5"}, {"id": "bb94", "code": "9.4", "title": "Aladdin and the Wonderful Lamp, Part III", "lesson": 9, "type": "scr", "qs": ["How did the magician get the lamp away from Aladdin’s wife?", "What did the magician demand the genie do with Aladdin’s palace and all that it contained?", "Why do you think the Sultan was so angry when he heard his daughter was gone?", "What would your reaction have been if you were the Sultan?", "Describe the plan that Aladdin and his wife made to get the lamp back from the magician."], "std": "3.7.C", "src": "Aladdin and the Wonderful Lamp, Part III", "paras": ["Aladdin was delighted with his new life. He felt that everything was perfect. But danger lurked. The magician heard of Aladdin’s good fortune. “That lazy boy?” he said. “Married to the Sultan’s daughter? Surely this must be the magic of the lamp.” He whisked himself back to Persia. He dressed as a poor peddler and carried a few shiny lamps in a basket.", "As he walked by Aladdin’s palace, he shouted, “New lamps for old!” Aladdin was out hunting. His wife, the princess, heard the voice from the street. she thought."], "n": null, "page": "9.6"}, {"id": "bb111", "code": "11.1", "title": "Alice’s Adventures in Wonderland, Part I", "lesson": 11, "type": "scr", "qs": ["Describe what Alice saw as she fell down the hole.", "List the flavors Alice tasted when she drank from the bottle labeled ‘DRINK ME’.", "Predict what will happen after Alice drinks from the bottle.", "What evidence is there in the text to support your prediction?"], "std": "3.7.C", "src": "Alice’s Adventures in Wonderland, Part I", "paras": ["In 1865, the English author Lewis Carroll introduced the world to a girl named Alice and the strange and funny world of Wonderland.", "Alice was beginning to get very tired of sitting by her sister on the bank of the river with nothing to do. Once or twice, she had peeked into the book her sister was reading. But the book had no pictures or conversations in it.", "“What is the use of a book,” thought Alice, “without pictures or conversations?”", "It was a hot day. The heat made Alice feel sleepy. She was thinking if the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies. Just then, a White Rabbit ran past her."], "n": 20, "page": "11.9"}, {"id": "bb121", "code": "12.1", "title": "Alice’s Adventures in Wonderland, Part II", "lesson": 12, "type": "scr", "qs": ["Describe how Alice changed when she followed these directions: drinking from the bottle labeled ‘DRINK ME’; eating the cake labeled ‘EAT ME’.", "Describe the Caterpillar and how he spoke to Alice.", "Predict what will happen next to Alice as she wanders further into Wonderland.", "What evidence from the text supports this prediction?"], "std": "3.7.C", "src": "Alice’s Adventures in Wonderland, Part II", "paras": ["When last we saw Alice, she had decided to drink from a little bottle. The contents of the bottle tasted rather odd.", "“What a curious feeling!” said Alice. She was shrinking smaller and smaller. Soon, she was only ten inches high. That was just the right size to fit through the little door that led to the garden. But, when she got to the door, she found she had forgotten the little, golden key. She went back to the table for it, but she was too short to reach it.", "Alice sat down and cried, but soon her eye fell on a little, glass box that was under the table. She opened it and found a very small cake. The words ‘EAT ME’ were spelled out on the cake with currants.", "“I’ll eat it,” said Alice enthusiastically."], "n": 32, "page": "12.5"}, {"id": "bb134", "code": "13.4", "title": "Opinion Paragraph, Final Copy", "lesson": 13, "type": "ecr", "wt": "Argumentative", "prompt": "Write the final copy of your opinion paragraph about a character and a theme from The Wind in the Willows. Write your title on the top line.", "readaloud": ["The Wind in the Willows (read-aloud, Lessons 1–13)"], "rubric2": "Bluebonnet Writing Rubric (4 points)", "steps": "Planned on pages 10.4 and 11.8, drafted on 12.4, checked with 12.3 and 13.3."}, {"id": "bb141", "code": "14.1", "title": "Alice’s Adventures in Wonderland, Part III", "lesson": 14, "type": "scr", "qs": ["Why did the March Hare and Mad Hatter tell Alice there wasn’t any room at the large table?", "Do you think Alice is finished meeting strange creatures and finding events or will she continue to meet other characters? Use information from the chapter to help you answer this question."], "std": "3.7.C", "src": "Alice’s Adventures in Wonderland, Part III", "paras": ["Next, Alice wandered until she came upon a Cheshire Cat. The Cat was sitting on the branch of a tree and grinning from ear to ear. Alice was beginning to wish her time in Wonderland would come to an end. Alice said, “would you tell me, please, which way I should walk from here?” said the Cat. said Alice. said the Cat. Alice added.", "said the Cat, “if you only walk long enough.” Alice tried another question, “What sort of people live here?” said the Cat, waving his right paw, “lives a Mad Hatter. In that direction lives a March Hare. Visit either of them if you like: they’re both mad.” Alice remarked."], "n": null, "page": "14.3"}, {"id": "bb151", "code": "15.1", "title": "Alice’s Adventures in Wonderland, Part IV", "lesson": 15, "type": "scr", "qs": ["What was Alice told about what the Mock Turtle and the Gryphon were?", "How did Alice get out of Wonderland?", "Compare and contrast the Queen of Hearts and the Caterpillar."], "std": "3.7.C", "src": "Alice’s Adventures in Wonderland, Part IV", "paras": ["In this final chapter, Alice comes across even more odd things in Wonderland. As Alice wandered further into Wonderland, she found a door in a tree that led into a hallway. The hallway led into the beautiful garden that she had been in earlier. Remarkably, upon entering the garden, she met a huge number of people, including royal courtiers and royal children, as well as the King and Queen of Hearts.", "They were about to begin a game of croquet and they invited Alice to play. The game itself proved to be nothing but chaos, partly because the croquet ground was all ridges and furrows. The croquet balls were live hedgehogs and the mallets were flamingos. Alice found that her biggest problem was managing her flamingo and stopping the balls—or hedgehogs—from walking away.", "In addition, the players all played at the same time without waiting for their turn. The Queen, for her part, began stamping about and shouting, “Off with his head!” or “Off with her head!” But lucky for Alice, she was removed from the game by none other than the Queen who was eager for Alice to meet the Mock Turtle. On their way to meet the Mock Turtle, Alice was introduced to the Gryphon.", "What are a Mock Turtle and a Gryphon?"], "n": null, "page": "15.4"}, {"id": "bbL15", "code": "L1–5", "title": "Lessons 1–5 Writing Prompt", "lesson": 5, "type": "ecr", "wt": "Informational", "prompt": "Mole learns about the River Bank and the Wild Wood, but Rat does not tell him anything about the Wide World. Based on context clues, what do you think the Wide World is like?", "src": "The River Bank, Part I", "paras": ["The Mole had been working very hard all the morning spring-cleaning his little home: first with brooms, then with dusters; then on ladders and steps and chairs, with a brush and a pail of whitewash. He did this until he had dust in his throat and eyes, and splashes of whitewash all over his black fur. Spring was moving in the air above and the earth below, and around him and his dark and lowly little house. Any wonder he suddenly flung down his brush on the floor, said “Bother!” and “O blow!” and also “Hang spring-cleaning!” and bolted out of the house without even waiting to put on his coat.", "Mole immediately made for the steep little tunnel, and without a moment’s hesitation, he began scraping, scratching, and scrabbling. He worked busily with his little paws and muttered to himself, “Up we go! Up we go!” till at last, pop! His snout came out into the sunlight, and he found himself rolling in the warm grass of a great meadow.", "“This is fine!” he said to himself. “This is better than whitewashing!” he added as he jumped with delight at the joy of spring. In this state of happiness, he made his way across the meadow till he reached the hedge on the farther side.", "It all seemed too good to be true, as moving hither and thither he observed everywhere birds building, and leaves and flowers bursting forth."], "n": 48}, {"id": "bbL610", "code": "L6–10", "title": "Lessons 6–10 Writing Prompt", "lesson": 10, "type": "ecr", "wt": "Informational", "prompt": "How does Mole react when things in his home aren’t clean or ready? How does Rat react? What do their reactions say about each character?", "readaloud": ["Dulce Domum, Part I", "Dulce Domum, Part II", "Mr. Toad", "Toad's Adventures", "The Further Adventures of Toad, Part I"]}, {"id": "bbL1115", "code": "L11–15", "title": "Lessons 11–15 Writing Prompt", "lesson": 15, "type": "ecr", "wt": "Informational", "prompt": "How is the trial led by the Queen similar to and different from real trials?", "readaloud": ["Alice’s Adventures in Wonderland, Parts I–IV"]}, {"id": "bbCulminating", "code": "Culminating", "title": "Unit 1 Culminating Activity", "lesson": 15, "type": "ecr", "wt": "Narrative", "prompt": "Imagine you are one of the characters who met Alice during her adventures. Write a journal entry retelling their encounter from that character’s perspective. Do they like Alice? How did they feel during and after their encounter?", "readaloud": ["Alice’s Adventures in Wonderland, Parts I–IV"], "rubric": "Narrative rubric"}]};
+  const UNIT = { n: 1, name: 'Classic Tales: The Wind in the Willows' };
+  const LES = DATA.lessons, ITEMS = DATA.items;
+  const KIND = { scr: 'Short Response (SCR)', ecrq: 'ECR with questions', ecr: 'Extended Response (ECR)' };
+  const isScr = (it) => it.type === 'scr';
+  const codeBadge = (it) => it.code === 'Culminating' ? ['U1', 'Final task'] : it.code.startsWith('L') ? [it.code, 'Unit prompt'] : [it.code, 'Activity page'];
+  let q = '', lesson = '', ty = '', cur = [], keyOn = true;
+  const sel = new Set(), assigned = {};
+  const fmt = (iso) => new Date(iso + 'T12:00').toLocaleDateString([], { month: 'short', day: 'numeric' });
+  const toast = (m) => { const t = $('tToast'); t.textContent = m; t.classList.add('t-show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('t-show'), 3400); };
+  const norm = (s) => String(s).toLowerCase().replace(/[‘’]/g, "'").replace(/[–—]/g, '-');
+  const hay = (it) => norm([it.code, it.title, it.src || '', `lesson ${it.lesson}`, `l${it.lesson}`, LES[it.lesson], `unit ${UNIT.n}`, `u${UNIT.n}`, UNIT.name, KIND[it.type], it.wt || '', isScr(it) ? 'scr short response' : 'ecr extended response', it.std ? 'teks ' + it.std : '', ...(it.qs || []), ...(it.mc || []).map((m) => m.q), it.prompt || '', ...(it.readaloud || [])].join(' | '));
+  const words = () => norm(q).split(/\s+/).filter(Boolean);
+  // "Lesson 4", "L4" or "lesson4" means that lesson only; "Unit 1" means the unit. Anything else matches words anywhere.
+  const lessonQ = () => { const m = norm(q).match(/^(?:lesson|les|l)\s*(\d{1,2})$/); return m ? +m[1] : null; };
+  const match = (it) => { const ln = lessonQ(); if (ln != null) return it.lesson === ln; if (/^(?:unit|u)\s*1$/.test(norm(q))) return true; const h = hay(it); return words().every((w) => h.includes(w)) || h.includes(norm(q)); };
+  const hl = (s) => { let out = esc(s); if (!q) return out; const ws = [norm(q), ...words()].filter((w) => w.length > 1).sort((a, b) => b.length - a.length); for (const w of ws) { const re = new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/'/g, "['‘’]").replace(/-/g, '[-–—]') + ')', 'gi'); if (re.test(out)) { out = out.replace(re, '<mark>$1</mark>'); break; } } return out; };
+  // When the search matched inside a question or prompt (not the title), show that line so the teacher sees why it came up.
+  const hit = (it) => {
+    if (!q || lessonQ() != null) return '';
+    const top = norm([it.code, it.title, `lesson ${it.lesson}`, LES[it.lesson], it.src || ''].join(' '));
+    if (words().every((w) => top.includes(w))) return '';
+    const lines = [...(it.qs || []).map((x) => ['Question', x]), ...(it.mc || []).map((m) => ['Question', m.q]), ...(it.prompt ? [['Prompt', it.prompt]] : [])];
+    const f = lines.find(([, x]) => words().some((w) => norm(x).includes(w)));
+    return f ? `<div class="cc-hit"><em>${f[0]}:</em> ${hl(f[1])}</div>` : '';
+  };
+  const typeCell = (it) => `<div class="cc-ty"><span class="cc-badge ${isScr(it) ? 'k-scr' : 'k-ecr'}">${isScr(it) ? 'Short Response' : 'Extended Response'}</span><small>${isScr(it) ? `${it.qs.length} ${it.qs.length === 1 ? 'question' : 'questions'} · TEKS ${it.std}` : it.type === 'ecrq' ? `${it.mc.length} questions, then a prompt · ${it.wt}` : it.wt}</small></div>`;
+  function list() {
+    return ITEMS.filter((it) => (!lesson || it.lesson === +lesson) && (!ty || (ty === 'ecr' ? !isScr(it) : it.type === ty)) && (!q || match(it)));
+  }
+  function render() {
+    $('ccLesson').innerHTML = '<option value="">All lessons</option>' + Object.entries(LES).map(([n, nm]) => `<option value="${n}" ${String(lesson) === n ? 'selected' : ''}>Lesson ${n} · ${esc(nm)}</option>`).join('');
+    $('ccTypes').innerHTML = [['', 'All'], ['scr', 'Short Response'], ['ecr', 'Extended Response'], ['ecrq', 'ECR with questions']].map(([v, l]) => `<button type="button" data-cctype="${v}" aria-pressed="${ty === v}">${l}</button>`).join('');
+    const r = list(), filtered = !!(q || lesson || ty);
+    $('ccCount').innerHTML = `<b>${r.length}</b> of ${ITEMS.length} writing assignments`;
+    $('ccClear').hidden = !filtered;
+    const unit = `<div class="cc-unit"><span class="cc-ub">U${UNIT.n}</span><div><b>Unit ${UNIT.n} · ${esc(UNIT.name)}</b><small>15 lessons · ${ITEMS.filter(isScr).length} short responses · ${ITEMS.filter((x) => !isScr(x)).length} extended responses</small></div><span class="t2-grow"></span><span class="cc-ucount">${Object.keys(assigned).length ? `${Object.keys(assigned).length} assigned` : 'None assigned yet'}</span></div>`;
+    if (!r.length && lessonQ() != null && LES[lessonQ()]) { $('ccList').innerHTML = unit + `<div class="ma-empty"><b>Lesson ${lessonQ()} · ${esc(LES[lessonQ()])} has no writing assignment.</b>Its activity pages are skills practice or assessments.</div>`; paintBar(); return; }
+    if (!r.length) { $('ccList').innerHTML = unit + `<div class="ma-empty"><b>Nothing matches "${esc(q || 'these filters')}".</b>Try a lesson number (Lesson 7), an activity page (7.8), a story title, or words from a question.</div>`; paintBar(); return; }
+    let html = unit;
+    const lessons = lesson ? [+lesson] : Object.keys(LES).map(Number);
+    for (const n of lessons) {
+      const rows = r.filter((it) => it.lesson === n);
+      if (!rows.length && filtered) continue;
+      const allSel = rows.length && rows.every((it) => sel.has(it.id));
+      html += `<div class="cc-les"><span>Lesson ${n}</span><b>${hl(LES[n])}</b><span class="t2-grow"></span>${rows.length > 1 ? `<button class="t2-link" type="button" data-ccles="${n}">${allSel ? 'Untick lesson' : 'Tick whole lesson'}</button>` : ''}</div>`;
+      if (!rows.length) { html += '<div class="cc-none">No writing assignment in this lesson.</div>'; continue; }
+      html += rows.map((it) => { const [c, l] = codeBadge(it), a = assigned[it.id];
+        return `<div class="cc-row ${sel.has(it.id) ? 'cc-sel' : ''}">
+        <input type="checkbox" data-ccpick="${it.id}" ${sel.has(it.id) ? 'checked' : ''} aria-label="Select ${esc(it.code)} ${esc(it.title)}">
+        <span class="cc-code"><b>${hl(c)}</b><small>${l}</small></span>
+        <div class="cc-t"><b>${hl(it.title)}</b><small>${it.readaloud ? '<span>Answered from the read-aloud</span>' : `<span>${it.src && it.src !== it.title ? `Passage: ${hl(it.src)}` : 'Passage'}${it.n ? ` · ${it.n} paragraphs` : ''}</span>`}${a ? `<span class="cc-done">Assigned · ${esc(a)}</span>` : ''}</small>${hit(it)}</div>
+        ${typeCell(it)}
+        <div class="cc-act"><button class="t-btn" type="button" data-ccprev="${it.id}">Preview</button><button class="t-btn t-primary" type="button" data-ccassign="${it.id}">Assign</button></div></div>`; }).join('');
+    }
+    $('ccList').innerHTML = html; paintBar();
+  }
+  function paintBar() { $('ccBar').hidden = !sel.size; $('ccBarN').textContent = `${sel.size} selected`; $('ccBarGo').textContent = `Assign ${sel.size}`; }
+  const byId = (id) => ITEMS.find((x) => x.id === id);
+  const dlg = (its, title, sub, body, foot, flush) => {
+    cur = its; const one = its.length === 1 ? its[0] : null;
+    $('ccDlgK').textContent = one ? (isScr(one) ? 'SCR' : 'ECR') : its.length; $('ccDlgK').style.background = one && isScr(one) ? '#0a7ea4' : one ? '#7a3bd0' : 'var(--navy)';
+    $('ccDlgT').textContent = title; $('ccDlgS').textContent = sub; $('ccDlgB').innerHTML = body; $('ccDlgB').classList.toggle('cc-flush', !!flush); $('ccDlgFoot').innerHTML = foot;
+    if (!$('ccDlg').open) $('ccDlg').showModal(); $('ccDlgB').scrollTop = 0;
+  };
+  const where = (it) => `Unit ${UNIT.n} · Lesson ${it.lesson} · ${it.code.startsWith('L') || it.code === 'Culminating' ? 'Unit writing' : 'Activity Page ' + it.code}`;
+  function readPane(it) {
+    if (it.paras) {
+      const n = it.n || it.paras.length;
+      return `<div class="cc-read" tabindex="0" aria-label="Passage"><h4>${esc(it.src)}</h4>${it.paras.map((p, i) => `<p><i>${i + 1}</i>${esc(p)}</p>`).join('')}<div class="cc-more">${it.n && it.n > it.paras.length ? `Preview shows the first ${it.paras.length} of ${n} paragraphs. Students read the whole passage.` : 'Preview shows the start of the passage. Students read the whole passage.'}</div></div>`;
+    }
+    return `<div class="cc-ra"><b>Students answer from the read-aloud.</b><span>Read these aloud in class before assigning:</span><ul>${it.readaloud.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  }
+  function askPane(it) {
+    if (isScr(it)) return `<ol class="cc-qs">${it.qs.map((x) => `<li><b>${esc(x)}</b><div class="cc-box" aria-hidden="true"></div></li>`).join('')}</ol>`;
+    let h = '';
+    if (it.mc) h += `<div class="cc-part">Part 1 · Questions<label><input type="checkbox" id="ccKey" ${keyOn ? 'checked' : ''}> Show answers</label></div><ol class="cc-qs ${keyOn ? 'cc-key' : ''}" id="ccMc">${it.mc.map((m) => `<li><b>${esc(m.q)}</b><ul class="cc-ch">${m.ch.map((c) => `<li class="${c === m.a ? 'ok' : ''}">${esc(c)}</li>`).join('')}</ul></li>`).join('')}</ol><div class="cc-part">Part 2 · Writing prompt</div>`;
+    return h + `<div class="cc-prompt">${esc(it.prompt)}</div>${it.steps ? `<p class="cc-more" style="margin-top:10px">${esc(it.steps)}</p>` : ''}`;
+  }
+  const supports = (it) => isScr(it)
+    ? '<ul><li>Your district\'s strategy anchor (for example RACE), with its checklist</li><li>Writing progress meter</li></ul>'
+    : `<ul><li>Graphic organizer for ${esc(it.wt.toLowerCase())} writing</li><li>Sentence starters</li><li>Step-by-step writing steps</li><li>Revision and editing tips</li></ul>`;
+  const scoring = (it) => isScr(it) ? `<p>SCR rubric, 0–2 points per answer (${it.qs.length * 2} points in all).</p>`
+    : it.rubric2 ? `<p>Two scores: STAAR ECR rubric (5 points) and ${esc(it.rubric2)}.</p>` : it.rubric ? `<p>${esc(it.rubric)}.</p>` : '<p>STAAR ECR rubric, 5 points.</p>';
+  function preview(it) {
+    dlg([it], `${it.code.startsWith('L') || it.code === 'Culminating' ? '' : it.code + ' '}${it.title}`, `${isScr(it) ? 'Short Response' : it.type === 'ecrq' ? 'Extended Response with questions · ' + it.wt : 'Extended Response · ' + it.wt} · ${where(it)}`,
+      `<div class="cc-pv"><section><h3>What students read</h3>${readPane(it)}</section><section><h3>What students answer</h3>${askPane(it)}</section></div>
+       <div class="cc-facts"><div><h3>Supports students get</h3>${supports(it)}</div><div><h3>Scoring</h3>${scoring(it)}</div><div><h3>From the curriculum</h3><p>Bluebonnet Learning Grade 3<br>${esc(where(it))}${it.std ? `<br>TEKS ${esc(it.std)}` : ''}</p></div></div>`,
+      `<button class="t-btn tp-soft" type="button" data-ccclose>Close</button><button class="t-btn t-primary" type="button" data-ccgo>Assign</button>`, true);
+  }
+  function assign(its) {
+    const one = its.length === 1;
+    dlg(its, one ? `Assign ${its[0].code.startsWith('L') || its[0].code === 'Culminating' ? '' : its[0].code + ' '}${its[0].title}` : `Assign ${its.length} writing assignments`, one ? where(its[0]) : `Unit ${UNIT.n} · ${[...new Set(its.map((x) => 'Lesson ' + x.lesson))].join(', ')}`,
+      `${one ? '' : `<div class="ds-sec"><h3>Assigning</h3><ul class="cc-alist">${its.map((x) => `<li><b>${esc(x.code.startsWith('L') || x.code === 'Culminating' ? 'Unit' : x.code)}</b>${esc(x.title)}<span class="cc-badge ${isScr(x) ? 'k-scr' : 'k-ecr'}">${isScr(x) ? 'SCR' : 'ECR'}</span></li>`).join('')}</ul></div>`}
+      <div class="ds-sec"><h3>Classes</h3><div class="tp-chips" style="margin-top:0">${[['p1', '3rd Grade ELA · Period 1'], ['p3', '4th Grade ELA · Period 3']].map(([v, l]) => `<label><input type="checkbox" name="ccCls" value="${v}" ${v === 'p1' ? 'checked' : ''}>${l}</label>`).join('')}</div></div>
+      <div class="tp-row2" style="padding:0;border:0;gap:14px"><div class="tp-field"><label for="ccOpen">Opens</label><input class="tp-in" type="date" id="ccOpen" value="2026-12-07"></div><div class="tp-field"><label for="ccDue">Due</label><input class="tp-in" type="date" id="ccDue" value="2026-12-09"></div></div>
+      ${its.some(isScr) ? '<p class="cc-note">Short responses use the strategy anchor your district or school has set, so students see the same anchor they use in class.</p>' : ''}
+      <p class="tp-err" id="ccErr" role="alert"></p>`,
+      `<button class="t-btn tp-soft" type="button" data-ccclose>Cancel</button><button class="t-btn t-primary" type="submit">${one ? 'Assign' : `Assign ${its.length}`}</button>`);
+  }
+  $('ccDlgF').addEventListener('submit', (e) => {
+    e.preventDefault(); if (!$('ccOpen')) return;
+    const cls = [...document.querySelectorAll('input[name="ccCls"]:checked')].map((x) => x.value), o = $('ccOpen').value, d = $('ccDue').value;
+    if (!cls.length) { $('ccErr').textContent = 'Choose at least one class.'; return; }
+    if (!o || !d) { $('ccErr').textContent = 'Choose when it opens and when it is due.'; return; }
+    if (d < o) { $('ccErr').textContent = 'The due date must be on or after the day it opens.'; return; }
+    const clsName = cls.length > 1 ? 'Periods 1 and 3' : cls[0] === 'p1' ? 'Period 1' : 'Period 3';
+    cur.forEach((it, i) => {
+      window.maAddAssignment({ id: 'cc' + Date.now() + i, k: isScr(it) ? 'scr' : 'ecr', title: `${it.code.startsWith('L') || it.code === 'Culminating' ? '' : it.code + ' '}${it.title}`, sub: isScr(it) ? 'Short constructed response · Bluebonnet' : it.wt, cls: cls.length > 1 ? 'both' : cls[0], assigned: o, due: d, of: cls.length > 1 ? 12 : cls[0] === 'p1' ? 7 : 5, done: 0, avg: null, max: isScr(it) ? it.qs.length * 2 : 5 });
+      assigned[it.id] = `${clsName} · due ${fmt(d)}`; sel.delete(it.id);
+    });
+    $('ccDlg').close(); render();
+    toast(`${cur.length === 1 ? 'Assigned it' : `Assigned ${cur.length}`}. ${cur.length === 1 ? "It's" : "They're"} in My Assignments. (Prototype: nothing was saved.)`);
+  });
+  $('ccDlg').addEventListener('click', (e) => {
+    if (e.target.closest('[data-ccclose]')) $('ccDlg').close();
+    if (e.target.closest('[data-ccgo]')) assign(cur);
+  });
+  $('ccDlg').addEventListener('change', (e) => { if (e.target.id === 'ccKey') { keyOn = e.target.checked; $('ccMc').classList.toggle('cc-key', keyOn); } });
+  $('ccDlgX').addEventListener('click', () => $('ccDlg').close());
+  $('tpCurriculum').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-cctype]'); if (t) { ty = t.dataset.cctype; render(); return; }
+    const p = e.target.closest('[data-ccprev]'); if (p) { preview(byId(p.dataset.ccprev)); return; }
+    const a = e.target.closest('[data-ccassign]'); if (a) { assign([byId(a.dataset.ccassign)]); return; }
+    const l = e.target.closest('[data-ccles]'); if (l) { const rows = list().filter((x) => x.lesson === +l.dataset.ccles), all = rows.every((x) => sel.has(x.id)); rows.forEach((x) => (all ? sel.delete(x.id) : sel.add(x.id))); render(); return; }
+    const k = e.target.closest('[data-ccq]'); if (k) { q = k.dataset.ccq; $('ccSearch').value = q; render(); }
+  });
+  $('tpCurriculum').addEventListener('change', (e) => { const c = e.target.closest('[data-ccpick]'); if (c) { if (c.checked) sel.add(c.dataset.ccpick); else sel.delete(c.dataset.ccpick); render(); } });
+  $('ccSearch').addEventListener('input', (e) => { q = e.target.value.trim(); render(); });
+  $('ccLesson').addEventListener('change', (e) => { lesson = e.target.value; render(); });
+  $('ccClear').addEventListener('click', () => { q = lesson = ty = ''; $('ccSearch').value = ''; render(); $('ccSearch').focus(); });
+  $('ccBarClear').addEventListener('click', () => { sel.clear(); render(); });
+  $('ccBarGo').addEventListener('click', () => assign(ITEMS.filter((x) => sel.has(x.id))));
+  window.renderTpCurriculum = render;
+})();
+
 // ================= Teacher: Create ECR flow (Dec 4; live-site layout: summary bar, student preview, Passage Select / Question Set / Extended Writing Prompt; nothing is saved) =================
 (() => {
   const TYPES = {
@@ -6082,7 +6342,7 @@ function arSummary(a) {
   // ---- Prototype switch: Student / Teacher ----
   let lastStudentHash = '#home';
   // Teacher pages built so far. Others in the menu say they're not built yet.
-  const TPAGES = { home: 'tpHome', students: 'tpStudents', results: 'tpResults', assignments: 'tpAssign', designer: 'tpDesigner', scrdesigner: 'tpScrDesigner', build: 'tpBuild' };
+  const TPAGES = { home: 'tpHome', students: 'tpStudents', results: 'tpResults', assignments: 'tpAssign', designer: 'tpDesigner', scrdesigner: 'tpScrDesigner', build: 'tpBuild', curriculum: 'tpCurriculum' };
   const TPARENT = { students: 'tSubClass', designer: 'tSubStudio', scrdesigner: 'tSubStudio', build: 'tSubStudio' };
   const TNAV = { results: 'assignments', build: 'designer' };   // which menu item lights up
   window.showTeacher = (navigate = true, pg) => {
@@ -6090,13 +6350,13 @@ function arSummary(a) {
     let base = pg.split('-')[0]; const arg = pg.slice(base.length + 1);
     if (!TPAGES[base]) { pg = base = 'home'; }
     hidePop(); closeFeedback();
-    if (base === 'home') renderTeacher(); else if (base === 'students') renderTpStudents(); else if (base === 'results') renderTpResults(arg); else if (base === 'assignments') renderTpAssign(); else if (base === 'designer') renderTpDesigner(); else if (base === 'scrdesigner') renderTpScrDesigner(); else if (base === 'build') { renderTpBuild(); if (!$('tpBuild') || $('bdPick').open) return; }
+    if (base === 'home') renderTeacher(); else if (base === 'students') renderTpStudents(); else if (base === 'results') renderTpResults(arg); else if (base === 'assignments') renderTpAssign(); else if (base === 'designer') renderTpDesigner(); else if (base === 'scrdesigner') renderTpScrDesigner(); else if (base === 'curriculum') renderTpCurriculum(); else if (base === 'build') { renderTpBuild(); if (!$('tpBuild') || $('bdPick').open) return; }
     Object.entries(TPAGES).forEach(([k, id]) => { $(id).hidden = k !== base; });
     const navKey = TNAV[base] || base;
     document.querySelectorAll('#teacherView [data-tpage]').forEach((b) => { if (b.dataset.tpage === navKey) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     if (TPARENT[base]) { $(TPARENT[base]).hidden = false; document.querySelector(`[data-tsub="${TPARENT[base]}"]`).setAttribute('aria-expanded', 'true'); }
     setPageView('teacher'); $('teacherView').classList.remove('t-open');
-    document.title = base === 'students' ? 'LoneStar CR · Manage students' : base === 'results' ? 'LoneStar CR · Assignment Results' : base === 'assignments' ? 'LoneStar CR · My Assignments' : base === 'designer' ? 'LoneStar CR · ECR Designer' : base === 'scrdesigner' ? 'LoneStar CR · SCR Designer' : base === 'build' ? 'LoneStar CR · New ECR' : 'LoneStar CR · Teacher Home';
+    document.title = base === 'students' ? 'LoneStar CR · Manage students' : base === 'results' ? 'LoneStar CR · Assignment Results' : base === 'assignments' ? 'LoneStar CR · My Assignments' : base === 'designer' ? 'LoneStar CR · ECR Designer' : base === 'curriculum' ? 'LoneStar CR · Curriculum Connect' : base === 'scrdesigner' ? 'LoneStar CR · SCR Designer' : base === 'build' ? 'LoneStar CR · New ECR' : 'LoneStar CR · Teacher Home';
     window.scrollTo(0, 0);
     const h = pg === 'home' ? '#teacher' : '#teacher-' + pg;
     if (navigate && location.hash !== h) history.pushState(null, '', h);
