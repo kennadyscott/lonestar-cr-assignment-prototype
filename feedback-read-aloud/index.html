@@ -230,6 +230,15 @@ body:not([data-design=c]) .c-only{display:none!important}
 .cx .say[aria-pressed=true]{background:linear-gradient(180deg,#1fb5d8,#0b4a62);color:#fff;border-color:transparent;animation:ping 1.4s ease-out infinite}
 .cx-hero .say{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#fff;box-shadow:none}
 .cx .reading{outline:2px solid var(--cy);outline-offset:4px;box-shadow:0 0 0 8px rgba(79,216,245,.16)}
+/* Many skills: tabs wrap into a grid; status dots per skill; the next-step card takes the skill's status colour. */
+body:not([data-design=c]) .c-ctl,[data-task=scr] .c-ctl{display:none}
+.tabs.many{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.tabs.many .tab{height:36px;font-size:13px;padding:0 8px}
+.tab.g i{background:var(--green)}.tab.a i{background:var(--amber)}
+.tab[aria-pressed=true].g i{background:#5be39a;box-shadow:0 0 8px #5be39a}.tab[aria-pressed=true].a i{background:#ffc35a;box-shadow:0 0 8px #ffc35a}
+.next.g{background:linear-gradient(180deg,#effaf3,#fff);border-color:#c5ead3}.next.g .bulb{background:linear-gradient(180deg,#3cb371,#258a52);box-shadow:0 6px 12px rgba(42,154,90,.3)}.next.g small{color:#22804b}
+.next.a{background:linear-gradient(180deg,#fff8ec,#fff);border-color:#f3dcb0}.next.a .bulb{background:linear-gradient(180deg,#f0ad3c,#d48a12);box-shadow:0 6px 12px rgba(227,154,32,.3)}.next.a small{color:#a8680a}
+.mod-sum{display:block;margin-top:5px;font-size:12px;font-weight:700;color:#5f7684}
 /* Design C, SCR */
 .cs-hero{grid-template-columns:auto auto minmax(0,1fr) auto;gap:34px}
 .cs-hero .gauge{width:150px;height:150px}.cs-hero .gauge b{font-size:42px}
@@ -278,6 +287,7 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
   <strong>Prototype controls</strong>
   <div class="seg" role="group" aria-label="Task"><span>TASK</span><button type="button" data-task="ecr" aria-pressed="true">ECR</button><button type="button" data-task="scr" aria-pressed="false">SCR</button></div>
   <div class="seg" role="group" aria-label="Design"><span>DESIGN</span><button type="button" data-design="a" aria-pressed="false">A · today</button><button type="button" data-design="b" aria-pressed="true">B · refined</button><button type="button" data-design="c" aria-pressed="false">C · new idea</button></div>
+  <div class="seg c-ctl" role="group" aria-label="Skills per area (Design C)"><span>SKILLS (C)</span><button type="button" data-set="two" aria-pressed="true">2 per area</button><button type="button" data-set="five" aria-pressed="false">Up to 5</button></div>
   <label class="voice">Voice <select id="voice" aria-label="Voice"><option>Loading voices…</option></select></label>
   <span>Click any speaker to hear just that part.</span>
   <button class="notes-btn" type="button" id="notesBtn" aria-expanded="false" aria-controls="drawer">Notes for dev</button>
@@ -429,6 +439,7 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
   <ul>
     <li><b>Same content and speakers, new layout.</b> Nothing is added or removed: every score, piece of feedback and speaker from today is still there.</li>
     <li><b>ECR:</b> a dark "console" band at the top holds an 8-segment score gauge, the question and the result. The three skill areas sit side by side as cards, each with a points bar, a tab per skill and one "Next step" card.</li>
+    <li><b>Up to 5 skills in an area:</b> with more than 3 skills the tabs wrap into a grid (2–3 per row) and the card adds "2 of 5 skills got it". Each tab carries its status dot (green got it, amber almost, red not yet), and the card under it takes that colour: "Nice work", "Almost there" or "Next step". The card opens on the first skill that isn't got it. Try SKILLS (C) → Up to 5 in the yellow bar.</li>
     <li><b>SCR:</b> the rubric score as a 2-segment gauge and TIDE as four letter tiles in the top band; "Our feedback to you" as a coach card; the four toggles as tabs with icons; the Writing Strategy rows as a T → I → D → E path.</li>
     <li>Same red, amber and green status colours; motion off for reduced motion; cards stack on small screens.</li>
   </ul>
@@ -469,15 +480,35 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
   const gauge = (n, of, label) => { const st = Math.PI * 0.75, sp = Math.PI * 1.5, gap = of > 4 ? 0.07 : 0.1; let d = '';
     for (let i = 0; i < of; i++) d += `<path class="${i < n ? 'seg-on' : 'seg-off'}" d="${arc(50, st + sp * i / of + gap / 2, st + sp * (i + 1) / of - gap / 2)}"/>`;
     return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="cxg" x1="0" x2="1"><stop offset="0" stop-color="#1fb5d8"/><stop offset="1" stop-color="#6ee7c8"/></linearGradient></defs><g fill="none" stroke-width="10">${d}</g></svg><div class="rd"><b>${n}<small>/${of}</small></b><span>${label}</span></div>`; };
-  $('cGauge').innerHTML = gauge(0, 8, 'Your score');
   $('cRubric').innerHTML = gauge(0, 2, 'Rubric score');
   const MOD_IC = ['<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>', '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'];
   const BULB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>';
-  $('cMods').innerHTML = CATS.map((c, ci) => { const [got, of] = c.pts.split(' / ').map(Number); return `<article class="mod">
-    <div class="mod-h" data-read="${esc(c.name)}. ${got} out of ${of}. ${c.traits.map(([t]) => t + ': not yet').join('. ')}."><span class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MOD_IC[ci]}</svg></span><div><h4>${esc(c.name)}</h4><div class="segs" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i class="${i < got ? 'on' : ''}"></i>`).join('')}<b>${got} of ${of}</b></div></div><span data-say></span></div>
-    <div class="tabs" role="group" aria-label="${esc(c.name)} skills">${c.traits.map(([t], ti) => `<button class="tab" type="button" data-cat="${ci}" data-trait="${ti}" aria-pressed="${ti === 0}"><i></i>${esc(t)}</button>`).join('')}</div>
+  const WORD = { g: 'got it', a: 'almost', n: 'not yet' }, LABEL = { g: 'Nice work', a: 'Almost there', n: 'Next step' };
+  const SETS = {
+    two: CATS.map((c) => { const [got, of] = c.pts.split(' / ').map(Number); return { name: c.name, got, of, traits: c.traits.map(([t, f]) => [t, 'n', f]) }; }),
+    five: [
+      { name: 'Purpose and Organization', got: 1, of: 4, traits: [['Claim', 'g', 'You stated a clear claim about how geography shaped work in both regions.'], ['Focus', 'a', 'Most of your writing stays on topic. Cut the sentence about colonial clothing so every part supports your claim.'], ['Organization', 'n', 'Group your ideas: one part about New England, one about the Southern colonies, then a conclusion.'], ['Transitions', 'n', 'Use words like “in contrast” and “as a result” to connect your ideas.'], ['Conclusion', 'n', 'End by restating how the land and climate shaped the work in each region.']] },
+      { name: 'Evidence and Elaboration', got: 0, of: 2, traits: [['Evidence', 'n', 'Add facts or examples from the passage to show how geography shaped jobs in New England and the Southern colonies.'], ['Elaboration', 'n', 'After each fact, explain how it shows the land shaped the work people did.'], ['Vocabulary', 'a', 'You used “harbor” well. Add one or two more words from the passages, like timber or plantation.']] },
+      { name: 'Language Usage and Conventions', got: 1, of: 2, traits: [['Capitalization', 'g', 'Your sentences and proper nouns start with capital letters.'], ['Punctuation', 'a', 'Add a comma after introductory words like “In New England,”.'], ['Spelling', 'g', 'Your spelling is correct throughout.'], ['Grammar', 'n', 'Check that each verb matches its subject, like “the colonies were,” not “the colonies was.”'], ['Sentences', 'a', 'Two of your sentences run on. Split them where a new idea starts.']] },
+    ],
+  };
+  let cSet = SETS.two;
+  const showNext = (ci, ti) => { const [t, st, f] = cSet[ci].traits[ti]; const box = $('nx' + ci); box.className = 'next ' + st; box.dataset.read = `${t}. ${LABEL[st]}. ${f}`; box.dataset.name = t + ' feedback'; box.innerHTML = `<span class="bulb">${st === 'g' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : BULB}</span><div><small>${LABEL[st]} · ${esc(t)}</small><p>${esc(f)}</p></div><span data-say></span>`; decorate(box); };
+  const renderMods = (key) => {
+    cSet = SETS[key]; const total = cSet.reduce((n, c) => n + c.got, 0);
+    $('cGauge').innerHTML = gauge(total, 8, 'Your score');
+    const pill = document.querySelector('.cx-pill'); pill.dataset.read = `Your score is ${total} out of 8. Not met expectations.`;
+    $('cMods').innerHTML = cSet.map((c, ci) => { const met = c.traits.filter((t) => t[1] === 'g').length; return `<article class="mod">
+    <div class="mod-h" data-read="${esc(c.name)}. ${c.got} out of ${c.of}. ${c.traits.map(([t, st]) => t + ': ' + WORD[st]).join('. ')}."><span class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MOD_IC[ci]}</svg></span><div><h4>${esc(c.name)}</h4><div class="segs" aria-hidden="true">${Array.from({ length: c.of }, (_, i) => `<i class="${i < c.got ? 'on' : ''}"></i>`).join('')}<b>${c.got} of ${c.of}</b></div>${c.traits.length > 3 ? `<span class="mod-sum">${met} of ${c.traits.length} skills got it</span>` : ''}</div><span data-say></span></div>
+    <div class="tabs${c.traits.length > 3 ? ' many' : ''}" role="group" aria-label="${esc(c.name)} skills">${c.traits.map(([t, st], ti) => `<button class="tab ${st}" type="button" data-cat="${ci}" data-trait="${ti}" aria-pressed="${ti === 0}" aria-label="${esc(t)}: ${WORD[st]}"><i></i>${esc(t)}</button>`).join('')}</div>
     <div class="next" id="nx${ci}"></div></article>`; }).join('');
-  const showNext = (ci, ti) => { const [t, f] = CATS[ci].traits[ti]; const box = $('nx' + ci); box.dataset.read = `${t}. Next step. ${f}`; box.dataset.name = t + ' next step'; box.innerHTML = `<span class="bulb">${BULB}</span><div><small>Next step · ${esc(t)}</small><p>${esc(f)}</p></div><span data-say></span>`; decorate(box); };
+    decorate($('cMods'));
+    cSet.forEach((c, ci) => showNext(ci, Math.max(0, c.traits.findIndex((t) => t[1] !== 'g'))));
+    document.querySelectorAll('#cMods .tab').forEach((t) => t.setAttribute('aria-pressed', 'false'));
+    cSet.forEach((c, ci) => { const ti = Math.max(0, c.traits.findIndex((t) => t[1] !== 'g')); document.querySelector(`#cMods .tab[data-cat="${ci}"][data-trait="${ti}"]`).setAttribute('aria-pressed', 'true'); });
+  };
+  $('cMods').addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (!t) return; stop(); const ci = +t.dataset.cat; document.querySelectorAll(`#cMods .tab[data-cat="${ci}"]`).forEach((x) => x.setAttribute('aria-pressed', x === t)); showNext(ci, +t.dataset.trait); });
+  document.querySelectorAll('button[data-set]').forEach((b) => b.onclick = () => { stop(); document.querySelectorAll('button[data-set]').forEach((x) => x.setAttribute('aria-pressed', x === b)); renderMods(b.dataset.set); });
   $('cSteps').innerHTML = ANCH.map(([k, h, c, f]) => `<div class="step" data-read="${esc(h)}. Not met yet. ${esc(f)}"><span class="k" style="background:${c}">${k}</span><div><b style="color:${c}">${esc(h)}</b><p>${esc(f)}</p></div><span class="nt"><i></i>Not yet</span><span data-say></span></div>`).join('');
 
   // ---- Read aloud: one part at a time, with word highlighting.
@@ -512,8 +543,9 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
     });
   }
   decorate(document);
-  CATS.forEach((_, ci) => { showTrait(ci, 0); showNext(ci, 0); });
-  document.querySelectorAll('.tab').forEach((t) => t.onclick = () => { stop(); const ci = +t.dataset.cat; document.querySelectorAll(`.tab[data-cat="${ci}"]`).forEach((x) => x.setAttribute('aria-pressed', x === t)); showNext(ci, +t.dataset.trait); });
+  CATS.forEach((_, ci) => showTrait(ci, 0));
+  renderMods(new URLSearchParams(location.search).get('skills') === '5' ? 'five' : 'two');
+  if (cSet === SETS.five) document.querySelectorAll('button[data-set]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.set === 'five'));
   document.querySelectorAll('.trait').forEach((t) => t.onclick = () => { stop(); const ci = +t.dataset.cat; document.querySelectorAll(`.trait[data-cat="${ci}"]`).forEach((x) => x.setAttribute('aria-pressed', x === t)); showTrait(ci, +t.dataset.trait); });
   document.querySelectorAll('.toggles button').forEach((b) => b.onclick = () => { const p = $(b.dataset.panel), open = p.hidden; p.hidden = !open; b.setAttribute('aria-expanded', open); if (!open && now && p.contains(now.el)) stop(); });
   document.querySelectorAll('.x, .done, .cx-done').forEach((b) => b.onclick = stop);
