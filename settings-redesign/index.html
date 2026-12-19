@@ -4,54 +4,78 @@
 <style>
 html,body{margin:0;background:#0b3e55;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",sans-serif}
 #stage{position:relative;width:2000px;height:830px;background:url(settings-base.png) 0 0/2000px 830px no-repeat;transform-origin:0 0;overflow:hidden}
-/* new content area (sidebar + top bar above stay real) */
-.page{position:absolute;left:279px;top:117px;right:0;bottom:0;background:linear-gradient(135deg,#e4f3f5 0%,#eef7fa 60%,#f2f8fb 100%);padding:18px 26px 0 26px;box-sizing:border-box;color:#1d2a31}
+.page{position:absolute;left:279px;top:117px;right:0;bottom:0;background:linear-gradient(135deg,#e4f3f5 0%,#eef7fa 60%,#f2f8fb 100%);padding:16px 26px 0 26px;box-sizing:border-box;color:#1d2a31}
 h1{margin:0;font-size:28px;font-weight:500}
-.sub{margin:4px 0 16px;color:#5f6f78;font-size:14.5px}
+.sub{margin:4px 0 14px;color:#5f6f78;font-size:14.5px}
 .grid{display:grid;grid-template-columns:560px 1fr;gap:20px}
-.col{display:flex;flex-direction:column;gap:20px}
-.card{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(10,40,60,.08),0 6px 18px rgba(10,40,60,.05);padding:20px 22px;position:relative}
-.ch{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.col{display:flex;flex-direction:column;gap:18px}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(10,40,60,.08),0 6px 18px rgba(10,40,60,.05);padding:18px 22px;position:relative}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .ch h2{margin:0;font-size:17px;font-weight:700}
 .ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:16px;flex:none}
 .ch .right{margin-left:auto}
 .ghost{background:#fff;border:1.5px solid #cfd8de;border-radius:9px;padding:7px 14px;font-weight:600;font-size:13.5px;color:#02354f;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .ghost:hover{border-color:#3fb6dc}
+.outline{background:#fff;border:2px solid #0b4f6c;border-radius:9px;padding:9px 16px;font-weight:700;font-size:14px;color:#0b4f6c;cursor:pointer}
 /* profile */
 .prof{display:flex;gap:18px;align-items:center}
-.av{width:72px;height:72px;border-radius:50%;background:#1c7cf2;color:#fff;font-size:30px;font-weight:600;display:grid;place-items:center;flex:none;position:relative}
-.av span{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);display:grid;place-items:center;font-size:12px;color:#02354f}
+.av{width:68px;height:68px;border-radius:50%;background:#1c7cf2;color:#fff;font-size:28px;font-weight:600;display:grid;place-items:center;flex:none;position:relative}
+.av span{position:absolute;right:-2px;bottom:-2px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);display:grid;place-items:center;font-size:12px;color:#02354f}
 .pname{font-size:20px;font-weight:700}
-.prow{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;margin:8px 0 0;font-size:14px}.prow dt{color:#6b7a82}.prow dd{margin:0;font-weight:600}
-.school{display:inline-flex;margin-top:10px;background:#eef8fc;color:#0b4f6c;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600}
+.prow{display:grid;grid-template-columns:90px 1fr;gap:3px 10px;margin:6px 0 0;font-size:14px}.prow dt{color:#6b7a82}.prow dd{margin:0;font-weight:600}
+.school{display:inline-flex;margin-top:8px;background:#eef8fc;color:#0b4f6c;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600}
 /* subscription */
-.subrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #edf1f4;font-size:14px}.subrow:first-of-type{border-top:0}
-.subrow span{color:#6b7a82}.pill{border-radius:999px;padding:3px 10px;font-weight:700;font-size:12.5px;background:#e5f6ee;color:#1f8a57!important}
-.ph{color:#9aa6ae;font-style:italic;font-size:12.5px;margin-top:6px}
+.plan{display:flex;align-items:center;gap:12px;border:1px solid #e6ecf0;border-radius:12px;padding:12px 14px}
+.plan .nm{font-weight:700;font-size:15px}.plan .ds{font-size:13px;color:#5f6f78;margin-top:2px}
+.price{font-size:26px;font-weight:800;color:#2fae4a;min-width:52px}
+.badge{margin-left:auto;border-radius:999px;padding:4px 11px;font-weight:700;font-size:12.5px;background:#e5f6ee;color:#1f8a57;white-space:nowrap}
+.up{margin-top:10px;border:2px solid #34b55a;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:14px;background:#f6fdf8}
+.up .nm{font-weight:700;font-size:15px}.up .ds{font-size:13px;color:#4d5d66;margin-top:2px}
+.up .outline{margin-left:auto;white-space:nowrap}
+.cmp{margin-top:10px;font-size:13.5px;font-weight:600;color:#0b6f93;cursor:pointer;background:none;border:0;padding:0}
+.cmp:hover{text-decoration:underline}
 /* quick write */
-.q{font-size:14.5px;color:#3b4a52;margin:-6px 0 12px}
+.q{font-size:14.5px;color:#3b4a52;margin:-4px 0 12px}
 .opts{display:flex;gap:8px}
 .opt{flex:1;border:1.5px solid #cfd8de;background:#fff;color:#1d2a31;border-radius:10px;padding:10px 0;text-align:center;font-size:15px;font-weight:600;cursor:pointer}
 .opt:hover{border-color:#3fb6dc}.opt.sel{background:#02354f;border-color:#02354f;color:#fff}.opt.none{flex:1.4}
 .opt small{display:block;font-size:10.5px;color:#7d8b93;margin-top:1px}.opt.sel small{color:#9fd8ec}
-.foot{display:flex;align-items:center;gap:12px;margin-top:14px}
+.foot{display:flex;align-items:center;gap:12px;margin-top:12px}
 .preview{flex:1;display:flex;align-items:center;gap:12px;background:#eef8fc;border:1px solid #cdeaf5;border-radius:10px;padding:10px 14px;font-size:14px;color:#0b4f6c}
 .clock{width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid #4fc3e6;display:grid;place-items:center;font-size:10.5px;font-weight:800;flex:none}
 .preview.off .clock{border-color:#b9c3c9;color:#8a979e}
 .btn{background:#02354f;color:#fff;border:0;border-radius:9px;padding:11px 28px;font-size:15px;font-weight:600;cursor:pointer}.btn:disabled{background:#b9c3c9;cursor:default}
 .saved{font-size:13px;color:#2f8a57;font-weight:600}
+.locked{display:flex;align-items:center;gap:16px;background:#f6f8fa;border:1px dashed #c9d3da;border-radius:12px;padding:16px 18px}
+.locked .lk{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #dde4e9;display:grid;place-items:center;font-size:18px;flex:none}
+.locked b{display:block;font-size:15px}.locked span{font-size:13.5px;color:#5f6f78}
+.locked .outline{margin-left:auto;white-space:nowrap}
 /* strategy anchor */
 .lock{display:inline-flex;align-items:center;gap:6px;background:#f3f5f7;color:#5f6f78;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600}
 .race{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.step{display:flex;gap:12px;align-items:flex-start;border:1px solid #e6ecf0;border-radius:12px;padding:11px 12px}
-.L{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;flex:none}
+.step{display:flex;gap:12px;align-items:flex-start;border:1px solid #e6ecf0;border-radius:12px;padding:10px 12px}
+.L{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;flex:none}
 .step b{display:block;font-size:14px}.step p{margin:2px 0 0;font-size:12.8px;color:#4d5d66;line-height:1.35}
-.anote{font-size:12.5px;color:#6b7a82;margin-top:12px}
-.note{position:fixed;left:12px;bottom:12px;width:232px;background:#fff8e6;border:1px solid #f0dca8;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#5e4510;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:5}
+.anote{font-size:12.5px;color:#6b7a82;margin-top:10px}
+/* compare modal */
+.modal{position:absolute;inset:0;background:rgba(9,35,48,.45);display:none;place-items:center;z-index:20}.modal.on{display:grid}
+.dlg{background:#fff;border-radius:18px;width:1040px;max-height:760px;overflow:auto;padding:22px 26px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.dlg h3{margin:0;font-size:20px}.dlg .dsub{color:#5f6f78;font-size:14px;margin:4px 0 14px}
+.x{float:right;width:34px;height:34px;border-radius:9px;border:1px solid #d6dee3;display:grid;place-items:center;cursor:pointer;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:10px 12px;font-size:14px;border-bottom:2px solid #e3ebf0}
+th.pro,td.pro{background:#f3fbf6}
+td{padding:9px 12px;border-bottom:1px solid #eef2f5}td:first-child{font-weight:600}
+.y{color:#1f8a57;font-weight:600}.n{color:#c9443b;font-weight:600}
+.cur{display:inline-block;margin-left:6px;font-size:11px;background:#e5f6ee;color:#1f8a57;border-radius:999px;padding:1px 8px;vertical-align:middle}
+.dfoot{display:flex;justify-content:flex-end;margin-top:14px}
+/* note */
+.note{position:fixed;left:12px;bottom:12px;width:232px;background:#fff8e6;border:1px solid #f0dca8;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#5e4510;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:30}
 .note>b{display:block;margin-bottom:4px}.note ul{margin:4px 0 0;padding-left:16px}.note li{margin:3px 0}
+.seg{display:flex;margin-top:8px;border:1px solid #e2c98a;border-radius:8px;overflow:hidden}.seg button{flex:1;border:0;background:#fff;padding:5px 4px;font-weight:700;font-size:12px;color:#5e4510;cursor:pointer}.seg button.on{background:#5e4510;color:#fff}
 </style></head><body>
 <div id="stage"><div class="page">
- <h1>Settings</h1><p class="sub">Your profile, your class settings, and your school's writing strategy.</p>
+ <h1>Settings</h1><p class="sub">Your profile, your class settings, your plan, and your school's writing strategy.</p>
  <div class="grid">
   <div class="col">
    <section class="card">
@@ -61,21 +85,10 @@ h1{margin:0;font-size:28px;font-weight:500}
       <dl class="prow"><dt>Email</dt><dd>staceyky@stacey.com</dd><dt>Username</dt><dd>Same as email</dd></dl>
       <span class="school">🏫 KY Wildcats · Teacher</span></div></div>
    </section>
-   <section class="card">
-    <div class="ch"><span class="ico" style="background:#e5f6ee;color:#1f8a57">★</span><h2>My Subscription</h2></div>
-    <div class="subrow"><span>Plan</span><b>Crystal Writing</b></div>
-    <div class="subrow"><span>Status</span><span class="pill">Active</span></div>
-    <div class="subrow"><span>Renews</span><b>—</b></div>
-    <div class="ph">Placeholder: show today's My Subscription details here.</div>
-   </section>
+   <section class="card" id="subcard"></section>
   </div>
   <div class="col">
-   <section class="card">
-    <div class="ch"><span class="ico" style="background:#eef8fc;color:#0b4f6c">⏱</span><h2>Daily Quick Write</h2><span class="saved right" id="saved">✓ Saved</span></div>
-    <p class="q">How long do students get? Applies to all your students.</p>
-    <div class="opts" id="opts"></div>
-    <div class="foot"><div class="preview" id="pv"><span class="clock" id="ck"></span><span id="pt"></span></div><button class="btn" id="save" disabled>Save</button></div>
-   </section>
+   <section class="card" id="qwcard"></section>
    <section class="card">
     <div class="ch"><span class="ico" style="background:#fdeef8;color:#c2459c">✦</span><h2>Strategy Anchor · RACE</h2><span class="lock right">🔒 Set by your school</span></div>
     <div class="race">
@@ -88,19 +101,46 @@ h1{margin:0;font-size:28px;font-weight:500}
    </section>
   </div>
  </div>
+</div>
+<div class="modal" id="modal"><div class="dlg">
+ <span class="x" id="mx">✕</span><h3>Compare plans</h3><p class="dsub">Find the subscription that makes the most sense for you or your school.</p>
+ <table><thead><tr><th>Feature</th><th id="thFree">Free</th><th class="pro" id="thPro">CrystalWriting Pro (School License)</th></tr></thead><tbody id="rows"></tbody></table>
+ <div class="dfoot" id="dfoot"><button class="outline">Request Pricing Proposal</button></div>
 </div></div>
+</div>
 <div class="note"><b>Mockup · Settings redesign</b>The sidebar and top bar are the real app; the page content is new.
- <ul><li>Cards with clear titles instead of loose sections.</li><li><b>Daily Quick Write</b>: one tap; adds No timer, 7 and 10 min.</li><li>Strategy Anchor shown on one card, marked <b>Set by your school</b>.</li><li>Subscription is a placeholder.</li></ul></div>
+ <ul><li>Cards instead of loose sections and tabs.</li><li><b>Daily Quick Write</b>: one tap; adds No timer, 7 and 10 min.</li><li>Plan comparison moves into a <b>Compare plans</b> pop-up.</li></ul>
+ <div class="seg"><button data-p="pro" class="on">School License</button><button data-p="free">Free teacher</button></div></div>
 <script>
 const OPTS=[[0,"No timer"],[60,"1 min"],[120,"2 min"],[180,"3 min"],[300,"5 min"],[420,"7 min"],[600,"10 min"]];
-const $=i=>document.getElementById(i);let saved=300,cur=300;
-function draw(){
- $("opts").innerHTML=OPTS.map(([v,l])=>`<button class="opt${v===0?" none":""}${v===cur?" sel":""}" data-v="${v}">${l}${v===300?"<small>default</small>":""}</button>`).join("");
- document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{cur=+b.dataset.v;draw()});
- const off=cur===0;$("pv").classList.toggle("off",off);$("ck").textContent=off?"—":(cur/60)+":00";
- $("pt").innerHTML=off?"Students see <b>no countdown</b>. They write until they're ready and choose <b>Submit</b>.":`Students see a <b>${cur/60}:00</b> countdown while they write.`;
- $("save").disabled=cur===saved;$("saved").style.visibility=cur===saved?"visible":"hidden"}
-$("save").onclick=()=>{saved=cur;draw()};
+const ROWS=[["User Limits","Unlimited Students and Teachers","No Limits - All students, teachers, and admins"],["Assignments Allowed","3 Free Assignments","Unlimited"],["SA Practice Test Created","5 Free","Unlimited"],["RER Practice Test Created","5 Free","Unlimited"],
+ ["Strategy Anchors",1,1],["Instant Feedback",1,1],["Automatic AI Grading",1,1],["Assignment Reports",1,1],["Scaffolding and Accommodations",1,1],["Crystal Reports",1,1],["ClassCade Engagement Features",1,1],["Luna's Writing Nook",0,1],["Daily Quick Writes",0,1]];
+const $=i=>document.getElementById(i);let plan="pro",saved=300,cur=300;
+const cell=v=>v===1?'<span class="y">✓ Included</span>':v===0?'<span class="n">⊘ Not included</span>':v;
+function subcard(){
+ $("subcard").innerHTML=`<div class="ch"><span class="ico" style="background:#e5f6ee;color:#1f8a57">★</span><h2>My Plan</h2></div>`+(plan==="pro"
+ ?`<div class="plan"><span style="font-size:22px">👑</span><div><div class="nm">CrystalWriting Pro (School License)</div><div class="ds">Everything is included for all teachers and students at your school.</div></div><span class="badge">✓ Active</span></div>
+   <button class="cmp" id="cmp">Compare plans ›</button>`
+ :`<div class="plan"><span class="price">$0</span><div><div class="nm">Free (Limited Features)</div><div class="ds">3 free class assignments · No credit card needed</div></div><span class="badge">Current plan</span></div>
+   <div class="up"><span style="font-size:22px">👑</span><div><div class="nm">CrystalWriting Pro (School License)</div><div class="ds">Full featured for all teachers and students. Reach out for pricing for your school.</div></div><button class="outline">Request Pricing Proposal</button></div>
+   <button class="cmp" id="cmp">Compare plans ›</button>`);
+ $("cmp").onclick=()=>$("modal").classList.add("on")}
+function qwcard(){
+ const head=`<div class="ch"><span class="ico" style="background:#eef8fc;color:#0b4f6c">⏱</span><h2>Daily Quick Write</h2>${plan==="pro"?'<span class="saved right" id="saved">✓ Saved</span>':''}</div>`;
+ if(plan==="free"){$("qwcard").innerHTML=head+`<div class="locked"><span class="lk">🔒</span><div><b>Daily Quick Writes come with CrystalWriting Pro.</b><span>A short daily writing prompt for every student, with a timer you choose.</span></div><button class="outline">Request Pricing Proposal</button></div>`;return}
+ $("qwcard").innerHTML=head+`<p class="q">How long do students get? Applies to all your students.</p><div class="opts">${OPTS.map(([v,l])=>`<button class="opt${v===0?" none":""}${v===cur?" sel":""}" data-v="${v}">${l}${v===300?"<small>default</small>":""}</button>`).join("")}</div>
+  <div class="foot"><div class="preview${cur===0?" off":""}"><span class="clock">${cur===0?"—":(cur/60)+":00"}</span><span>${cur===0?"Students see <b>no countdown</b>. They write until they're ready and choose <b>Submit</b>.":`Students see a <b>${cur/60}:00</b> countdown while they write.`}</span></div><button class="btn" id="save"${cur===saved?" disabled":""}>Save</button></div>`;
+ $("saved").style.visibility=cur===saved?"visible":"hidden";
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{cur=+b.dataset.v;qwcard()});
+ $("save").onclick=()=>{saved=cur;qwcard()}}
+function modal(){
+ $("thFree").innerHTML="Free"+(plan==="free"?'<span class="cur">Your plan</span>':"");$("thPro").innerHTML="CrystalWriting Pro (School License)"+(plan==="pro"?'<span class="cur">Your plan</span>':"");
+ $("rows").innerHTML=ROWS.map(([f,a,b])=>`<tr><td>${f}</td><td>${cell(a)}</td><td class="pro">${cell(b)}</td></tr>`).join("");
+ $("dfoot").style.display=plan==="free"?"flex":"none"}
+function draw(){subcard();qwcard();modal();document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.p===plan))}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{plan=b.dataset.p;draw()});
+$("mx").onclick=()=>$("modal").classList.remove("on");$("modal").onclick=e=>{if(e.target.id==="modal")$("modal").classList.remove("on")};
 function fit(){const k=Math.min(1,innerWidth/2000);$("stage").style.transform="scale("+k+")";document.body.style.height=(830*k)+"px"}
-addEventListener("resize",fit);fit();draw();
+addEventListener("resize",fit);fit();
+const qp=new URLSearchParams(location.search);if(qp.get("plan")==="free")plan="free";draw();if(qp.get("compare"))$("modal").classList.add("on");
 </script></body></html>
