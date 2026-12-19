@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy Anchor Check List beside the writing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the shipped SCR student screen, with one behaviour change for dev.
+   IDEA: two independent scroll areas, like a book open beside a worksheet: the passage on the left, the writing on the right.
+   PICTURE: the full SCR assignment screen at real size, filling the browser window.
+   COLOUR and TYPE: the app's navy, teal and pale blue ground; Manrope as in the app.
+   LAYOUT: fixed top bar and title row; two columns that each scroll; notes for dev in a drawer. */
+:root{color-scheme:light;--bg:#eaf2f6;--ink:#14344a;--navy:#0d3a52;--deep:#0b2f45;--muted:#6b7f8c;--line:#e1e9ee;--soft:#e4f4fa;--card:#fff;--hint:#e3f4fa;--starter:#e3e9fb;--starter-ink:#2a4fa8}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+/* The page is exactly the window's height: the top bar and title row stay put; only the two areas below scroll. */
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto auto minmax(0,1fr)}
+.proto{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:7px 16px;background:#fff8e6;border-bottom:1px solid #f0dcb8;font-size:13px}
+.proto strong{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a6a1c}
+.seg{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid #f0dcb8;border-radius:999px;padding:3px}
+.seg span{font-size:10px;font-weight:800;letter-spacing:.07em;color:#6b7f8c;padding:0 6px 0 8px}
+.seg button{height:28px;padding:0 14px;border:0;border-radius:999px;background:none;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+.proto em{font-style:normal;color:#7a6230}
+[data-task=scr] .ecr-only,[data-task=ecr] .scr-only{display:none!important}
+/* Shown behind another mockup (e.g. the feedback pop-ups): no prototype bar or notes button. */
+.embed .proto,.embed .notes-btn{display:none!important}.embed .app{grid-template-rows:auto auto minmax(0,1fr)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.logo{height:46px;border-radius:7px;background:var(--deep);padding:4px 10px}
+.who{display:flex;gap:10px}
+.pill{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 8px;background:#fff}
+.pill small{display:block;font-size:9px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.pill b{display:block;font-size:13.5px;line-height:1.1}
+.pill img{height:22px}
+.av{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e2f1f8;color:var(--navy);font-size:11px;font-weight:800}
+.titlebar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 12px}
+.titlebar h1{margin:0;font-size:24px;font-weight:600;color:var(--navy)}
+.save{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:8px;background:var(--deep);color:#fff;font-weight:700;cursor:pointer}
+.save svg{width:16px;height:16px}
+.work{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:20px;padding:0 16px 16px;min-height:0}
+/* Left: the passage card fills its column; its header stays and only the text scrolls. */
+.passage{display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(15,42,58,.06);min-height:0;overflow:hidden}
+.p-head{padding:16px 20px 14px;border-bottom:1px solid var(--line)}
+.p-title{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}
+.p-title small{font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--muted)}
+.p-title h2{margin:0;font-size:18px;color:var(--navy)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tool{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border:1px solid #d5e3ea;border-radius:8px;background:#fff;color:var(--navy);font-weight:600;font-size:14px;cursor:pointer}
+.tool svg{width:16px;height:16px}
+.tools .end{margin-left:auto;display:flex;gap:8px}
+.zoom{display:flex;border:1px solid #d5e3ea;border-radius:8px;overflow:hidden;background:#eef6fa}
+.zoom button{width:36px;height:34px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--navy)}
+.zoom button+button{border-left:1px solid #d5e3ea}
+.iconbtn{width:36px;padding:0;justify-content:center;background:#eef6fa}
+.p-body{overflow-y:auto;overscroll-behavior:contain;padding:18px 22px 28px;font-size:calc(17px * var(--z,1))}
+.p-body p{margin:0 0 1.85em;line-height:1.55}
+.p-body h3{margin:1.2em 0 1em;font-size:.95em;color:var(--navy)}
+.lr .p-body p{opacity:.35}.lr .p-body p.on{opacity:1;background:#fff8d6;border-radius:6px;box-shadow:0 0 0 6px #fff8d6}
+/* Right: the writing side is its own scroll area. */
+.writing{overflow-y:auto;overscroll-behavior:contain;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto;gap:16px;align-content:start;padding-bottom:4px;scroll-padding-top:12px}
+.qtabs{grid-column:1/-1;display:flex;align-items:center;gap:14px;background:var(--card);border-radius:14px;padding:10px 16px}
+.qtabs b{font-weight:700;color:var(--navy)}
+.qtabs button{width:44px;height:44px;border:0;border-radius:9px;background:var(--deep);color:#fff;font-weight:700}
+.resp{background:var(--card);border-radius:14px;display:grid;grid-template-rows:auto auto auto;align-self:start}
+.r-head{display:flex;justify-content:space-between;align-items:baseline;padding:14px 20px;border-bottom:1px solid var(--line)}
+.r-head h2{margin:0;font-size:17px;color:var(--navy)}
+.r-head span{font-size:12.5px;color:var(--muted)}
+.r-body{padding:18px 20px}
+.instr{margin:0 0 14px;padding-bottom:14px;border-bottom:2px solid #e4ecf0;font-weight:600}
+.q{margin:0 0 16px;font-size:17px;line-height:1.6}
+.editor{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.bar{display:flex;gap:4px;padding:8px 12px;background:#f5f8fa;border-bottom:1px solid var(--line)}
+.bar button{width:30px;height:30px;border:0;background:none;border-radius:6px;cursor:pointer;font-weight:700;color:#23394a}
+.bar button:hover{background:#e7eef2}
+.bar .sep{width:16px}
+.answer{min-height:440px;padding:16px 18px;outline:none;font-size:16px;line-height:1.6}
+.answer:empty::before{content:"Write your answer here....";color:#9aabb6;font-style:italic}
+.count{margin:10px 2px 0;font-size:12.5px;color:var(--muted)}.count b{color:var(--ink)}
+/* The Submit row stays at the bottom of the response card while the student writes. */
+.r-foot{position:sticky;bottom:0;display:flex;justify-content:flex-end;padding:14px 20px;background:#fff;border-top:1px solid var(--line);border-radius:0 0 14px 14px}
+.submit{height:44px;padding:0 20px;border:0;border-radius:9px;background:var(--deep);color:#fff;font-weight:800;cursor:pointer}
+/* Writing Support stays in view while the response scrolls. */
+.support{position:sticky;top:0;align-self:start;background:var(--card);border-radius:14px;padding:20px 18px}
+.support h2{margin:0 0 16px;text-align:center;font-size:20px;font-weight:600;color:var(--navy)}
+.luna{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.luna img{width:62px;height:62px;border-radius:50%;background:var(--deep);flex:none}
+.luna p{margin:0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:13px;line-height:1.5;color:#1c4560}
+.pick{margin:0 0 10px;text-align:center;font-size:12.5px;color:var(--muted)}
+.sup{border-radius:11px;background:var(--hint);margin-bottom:10px;overflow:hidden}
+.sup.blue{background:var(--starter);color:var(--starter-ink)}
+.sup button{display:flex;align-items:center;gap:10px;width:100%;height:50px;padding:0 14px;border:0;background:none;cursor:pointer;font-weight:600;text-align:left}
+.sup button svg{width:20px;height:20px;flex:none}
+.sup button .chev{margin-left:auto;width:16px;height:16px;transition:transform .2s}
+.sup.open button .chev{transform:rotate(180deg)}
+.sup .body{display:none;padding:0 16px 14px;font-size:13.5px;line-height:1.55}
+.sup.open .body{display:block}
+.sup .body ul{margin:6px 0 0;padding-left:18px}
+.sup .starter{display:block;width:100%;height:auto;margin:8px 0 0;padding:9px 12px;border:1px solid #c5d2f2;border-radius:8px;background:#fff;color:var(--starter-ink);font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+.sup .starter:hover{background:#f3f6ff}
+/* Notes for dev, in a drawer so the screen keeps its real size. */
+.notes-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;background:#f2a33a;color:#2b1a02;font-weight:800;cursor:pointer}
+.title-actions{display:flex;align-items:center;gap:12px}
+.drawer{position:fixed;inset:0 0 0 auto;z-index:6;width:min(520px,100%);background:#fff;box-shadow:-12px 0 32px rgba(0,0,0,.18);transform:translateX(100%);transition:transform .25s;overflow-y:auto;padding:24px 26px 40px}
+.drawer.open{transform:none}
+.drawer h2{margin:0 0 6px;font-size:22px;line-height:1.15;color:var(--navy)}
+.drawer h3{margin:20px 0 6px;font-size:15px;color:var(--navy)}
+.drawer p,.drawer li{font-size:14.5px;color:#2c4556}
+.drawer ul{margin:0;padding-left:18px}.drawer li{margin:5px 0}
+.drawer .close{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:#eef4f7;font-size:20px;cursor:pointer}
+code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
+.scrim{position:fixed;inset:0;z-index:5;background:rgba(10,30,45,.25);display:none}.scrim.open{display:block}
+@media (prefers-reduced-motion:reduce){.drawer,.sup button .chev{transition:none}}
+/* Narrow screens: one column and ordinary page scrolling. */
+/* ECR: three areas. The passages column and the writing column each scroll; Writing Support stays put. */
+.ecr{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,37fr) minmax(290px,17fr);gap:20px;padding:0 16px 16px;min-height:0}
+.e-passages{overflow-y:auto;overscroll-behavior:contain;min-height:0;display:grid;gap:16px;align-content:start;font-size:calc(16px * var(--z,1));border-radius:14px}
+.e-card{background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(15,42,58,.06)}
+.e-card .p-head{position:sticky;top:0;z-index:1;background:#fff;border-radius:14px 14px 0 0}
+.e-card .p-title{margin:0;align-items:center}
+.e-card .p-title h2{flex:1}
+.e-card .tools{margin-top:12px}
+.collapse{width:38px;height:38px;border:1px solid #d5e3ea;border-radius:9px;background:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.collapse[aria-expanded=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.collapse svg{width:16px;height:16px;transition:transform .2s}.collapse[aria-expanded=false] svg{transform:rotate(180deg)}
+.e-text{padding:16px 22px 24px}.e-text p{margin:0 0 1.4em;line-height:1.85}
+.e-card.closed .e-text,.e-card.closed .tools{display:none}
+.lr .e-text p{opacity:.35}.lr .e-text p.on{opacity:1;background:#fff8d6;border-radius:6px;box-shadow:0 0 0 6px #fff8d6}
+.e-write{overflow-y:auto;overscroll-behavior:contain;min-height:0;background:var(--card);border-radius:14px;display:flex;flex-direction:column}
+.e-head{display:flex;gap:12px;align-items:baseline;padding:16px 20px;border-bottom:1px solid var(--line)}
+.e-head small{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted)}.e-head span{font-size:13.5px;color:var(--muted)}
+.e-body{padding:18px 20px;flex:1}
+.prompt{background:#eef8fc;border:1px solid #d8eef7;border-radius:12px;padding:16px 18px;margin-bottom:18px}
+.prompt small{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.prompt p{margin:6px 0 0;color:#1c4f6e;font-size:14px;line-height:1.55}
+.prompt .big{font-size:17px;color:var(--navy);font-weight:600;margin-top:8px}
+.prompt a{display:inline-block;margin-top:10px;font-size:14px;color:var(--navy);text-decoration:none}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:16px}
+.steps span{font-size:12.5px;color:var(--muted);padding-top:9px;border-top:4px solid #e2e9ee}
+.steps .done{border-color:var(--deep)}.steps .on{border-color:#2cb7e0;color:var(--ink);font-weight:700}
+.e-body h3{margin:0 0 4px;font-size:19px;color:var(--navy)}
+.e-body .lead{margin:0 0 14px;color:var(--muted)}
+.idea{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 14px;border:1px solid #c9e6d2;border-radius:10px;background:#eef8f1;margin-bottom:16px}
+.idea b{font-size:13px;color:#1f7a3f}.idea p{margin:0;grid-column:1;font-weight:600}
+.idea button{grid-row:1/3;grid-column:2;height:30px;padding:0 12px;border:1px solid #c9e6d2;border-radius:7px;background:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.box{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.box .bh{padding:12px 16px;background:#eaf6fb;font-weight:600;line-height:1.5}
+.box .bh b.g{color:#1f8a4c}.box .bh b.p{color:#7b4bc9}.box .bh b.b{color:#2a66c9}.box .bh b.o{color:#c4721c}
+.box .answer{min-height:110px}
+.e-foot{position:sticky;bottom:0;display:flex;justify-content:space-between;padding:12px 20px;background:#fff;border-top:1px solid var(--line)}
+.ghost{height:42px;padding:0 18px;border:1px solid #d5e3ea;border-radius:9px;background:#fff;font-weight:700;cursor:pointer}
+.e-support{align-self:start;max-height:100%;overflow-y:auto}
+.e-support .sup.purple{background:#eceafd;color:#4a3fae}
+.e-support .body .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.e-support .body .chips span{padding:4px 9px;border-radius:999px;background:#fff;border:1px solid #d5dcf5;font-size:12.5px}
+@media(max-width:900px){body{overflow:auto}.app{height:auto;display:block}.work,.ecr{grid-template-columns:minmax(0,1fr)}.e-passages,.e-write{overflow:visible}.e-card .p-head{position:static}.e-support{max-height:none}.passage{max-height:70vh}.writing{overflow:visible;grid-template-columns:minmax(0,1fr)}.support{position:static}.who .pill:first-child{display:none}}
+
+/* ===== Strategy Anchor Check List ===== */
+.ck-scrim{position:fixed;inset:0;z-index:40;background:rgba(10,24,34,.5);display:none}
+.ck{display:none;flex-direction:column;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}
+.ck.open{display:flex}
+.ck-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#dff4fb;border-bottom:1px solid #c7e6f1}
+.ck-h h2{margin:0;font-size:15px;font-weight:700;color:var(--navy)}
+.ck-h .x{width:30px;height:30px;border:0;border-radius:50%;background:transparent;font-size:18px;cursor:pointer;color:var(--navy)}
+.ck-b{flex:1;overflow-y:auto;padding:16px 22px}
+.ck-intro{margin:0 0 12px;text-align:center;color:#3c5566}
+.ck-cols{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px;gap:8px;align-items:center;margin-bottom:6px}
+.ck-cols b{display:grid;place-items:center;height:26px;border-radius:5px;background:#1d2b36;color:#fff;font-size:12px}
+.ck-row{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #edf1f4}
+.ck-row .lab{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid #e3e9ee;border-radius:8px;font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.ck-row .lab i{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:#1d2b36;color:#fff;font-style:normal;font-size:14px;flex:none}
+.ck-row label{display:grid;place-items:center;height:40px;border:1px solid #cfd8de;border-radius:6px;cursor:pointer}
+.ck-row input{width:18px;height:18px;accent-color:var(--deep);cursor:pointer}
+.ck-f{display:flex;justify-content:flex-end;padding:12px 22px 16px}
+.ck-f button{height:38px;padding:0 16px;border:0;border-radius:8px;background:var(--deep);color:#fff;font-weight:700;cursor:pointer}
+.ck-tip{display:none}
+/* Today: a centred pop-up over a dimmed page, covering the student's writing. */
+[data-view=today] .ck{position:fixed;z-index:41;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,94vw);max-height:80vh;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+[data-view=today] .ck.open ~ .ck-scrim,[data-view=today].ck-on .ck-scrim{display:block}
+/* Proposed: docked over the passage column, no shading, the writing stays in full view beside it. */
+.passage{position:relative}
+[data-view=new] .ck{position:absolute;inset:0;z-index:5;border:2px solid #2cb7e0;border-radius:14px;box-shadow:0 10px 30px rgba(15,42,58,.18);animation:slide .25s ease-out}
+@keyframes slide{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+[data-view=new] .ck-tip{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;border-radius:8px;background:#eef8fc;color:#0b4256;font-weight:600;font-size:13.5px}
+[data-view=new] .ck-tip svg{width:18px;height:18px;flex:none;color:#0f6f86}
+[data-view=new].ck-on .resp{outline:3px solid #2cb7e0;outline-offset:2px}
+/* While the list is open, Writing Support steps aside so the answer gets the whole right side. */
+[data-view=new].ck-on .writing{grid-template-columns:minmax(0,1fr)}
+[data-view=new].ck-on .support{display:none}
+@media (prefers-reduced-motion:reduce){[data-view=new] .ck{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="proto" role="toolbar" aria-label="Prototype controls">
+    <strong>Prototype controls</strong>
+    <div class="seg" role="group" aria-label="View"><span>VIEW</span><button type="button" data-view="today" aria-pressed="false">Today · pop-up</button><button type="button" data-view="new" aria-pressed="true">Proposed · beside the writing</button></div>
+    <em id="viewHint"></em>
+  </div>
+  <header class="top">
+    <img class="logo" src="img/crystal-writing-logo.webp" alt="Crystal Writing">
+    <div class="who">
+      <div class="pill"><span><small>Switch</small><b>Program</b></span><img src="img/classcade.png" alt="ClassCade"></div>
+      <div class="pill"><span class="av">GH</span><span><b>Georgia Hayes</b><small style="text-transform:none;letter-spacing:0">AAA Test School GA</small></span></div>
+    </div>
+  </header>
+  <div class="titlebar">
+    <h1>Assignment</h1>
+    <div class="title-actions"><button class="notes-btn" type="button" id="notesBtn" aria-controls="drawer" aria-expanded="false">Notes for dev</button>
+    <button class="save" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Save And Exit</button></div>
+  </div>
+
+  <div class="work scr-only">
+    <section class="passage" aria-labelledby="pTitle" id="passage">
+      <div class="p-head">
+        <div class="p-title"><small>PASSAGE</small><h2 id="pTitle">Whispers of the Wind</h2></div>
+        <div class="tools">
+          <button class="tool" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg>Dictionary</button>
+          <button class="tool" type="button" id="lineReader" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="5" rx="1.5"/><path d="M3 15h18M3 19h12"/></svg>Line Reader</button>
+          <span class="end">
+            <span class="zoom"><button type="button" id="zin" aria-label="Bigger text"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/></svg></button><button type="button" id="zout" aria-label="Smaller text"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/></svg></button></span>
+            <button class="tool iconbtn" type="button" id="reset" aria-label="Reset passage tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16m0 5v-5h5"/></svg></button>
+          </span>
+        </div>
+      </div>
+      <div class="p-body" id="pBody" tabindex="0" aria-label="Passage text, scrolls on its own"></div>
+      <div class="ck" id="ck" role="dialog" aria-labelledby="ckTitle">
+        <div class="ck-h"><h2 id="ckTitle">Strategy Anchor Check List</h2><button class="x" type="button" id="ckClose" aria-label="Close">×</button></div>
+        <div class="ck-b">
+          <p class="ck-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Your answer is right here beside the list. Read it as you check each step.</p>
+          <p class="ck-intro">Did you remember to follow RACE? Check each one to confirm your answer included the requirements.</p>
+          <div class="ck-cols"><span></span><b>Yes</b><b>No</b></div>
+          <div class="ck-row"><span class="lab" style="color:#d63fa6"><i>R</i>Restate the question</span><label aria-label="Restate the question: yes"><input type="radio" name="ckR" value="y"></label><label aria-label="Restate the question: no"><input type="radio" name="ckR" value="n"></label></div><div class="ck-row"><span class="lab" style="color:#2f8fd0"><i>A</i>Answer the question</span><label aria-label="Answer the question: yes"><input type="radio" name="ckA" value="y"></label><label aria-label="Answer the question: no"><input type="radio" name="ckA" value="n"></label></div><div class="ck-row"><span class="lab" style="color:#3aa657"><i>C</i>Cite evidence from the text</span><label aria-label="Cite evidence from the text: yes"><input type="radio" name="ckC" value="y"></label><label aria-label="Cite evidence from the text: no"><input type="radio" name="ckC" value="n"></label></div><div class="ck-row"><span class="lab" style="color:#e07a2e"><i>E</i>Explain</span><label aria-label="Explain: yes"><input type="radio" name="ckE" value="y"></label><label aria-label="Explain: no"><input type="radio" name="ckE" value="n"></label></div>
+        </div>
+        <div class="ck-f"><button type="button" id="ckBtn">Go back and Edit</button></div>
+      </div>
+    </section>
+
+    <section class="writing" aria-label="Your response, scrolls on its own" tabindex="-1">
+      <div class="qtabs"><b>Question</b><button type="button" aria-current="true">1</button></div>
+      <div class="resp">
+        <div class="r-head"><h2>Your response</h2><span>Question 1 of 1</span></div>
+        <div class="r-body">
+          <p class="instr">Read the question carefully. Then enter your answer in the box provided.</p>
+          <p class="q">Choose one example of figurative language from the poem and explain how it helps create the mood or tone of the passage.</p>
+          <div class="editor">
+            <div class="bar" role="toolbar" aria-label="Formatting"><button type="button">B</button><button type="button"><i>I</i></button><button type="button"><u>U</u></button><span class="sep"></span><button type="button" aria-label="Numbered list">≡</button><button type="button" aria-label="Bulleted list">☰</button></div>
+            <div class="answer" id="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Your answer"></div>
+          </div>
+          <p class="count"><b id="count">0</b> / 700 characters</p>
+        </div>
+        <div class="r-foot"><button class="submit" type="button">Submit Answer</button></div>
+      </div>
+      <aside class="support" aria-labelledby="supTitle">
+        <h2 id="supTitle">Writing Support</h2>
+        <div class="luna"><img src="img/luna.png" alt=""><p>Hi, I'm Luna! I'm here to help you with your writing.</p></div>
+        <p class="pick">Pick a writing support below:</p>
+        <div class="sup"><button type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/></svg>Hint<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="body">Figurative language compares or describes things in a new way. Look for:<ul><li>a <b>simile</b>: a comparison using <i>like</i> or <i>as</i> (line 3)</li><li><b>personification</b>: something that isn't a person acting like one (line 1)</li></ul>Then ask: how does it make the poem feel?</div></div>
+        <div class="sup blue"><button type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/></svg>Sentence Starters<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="body">Choose a starter, then finish the sentence with your own ideas.
+            <button class="starter" type="button">In line ___, the poet writes "…"</button>
+            <button class="starter" type="button">This is an example of ___ because…</button>
+            <button class="starter" type="button">It creates a ___ mood because…</button></div></div>
+      </aside>
+    </section>
+  </div>
+  <div class="ecr ecr-only">
+    <section class="e-passages" id="ePassages" aria-label="Passages, scroll on their own" tabindex="0">
+      <article class="e-card" data-p="1">
+        <div class="p-head">
+          <div class="p-title"><small>PASSAGE 1</small><h2>Passage 1: Life Along the Rocky Coast</h2><button class="collapse" type="button" aria-expanded="true" aria-label="Hide Passage 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 15 6-6 6 6"/></svg></button></div>
+          <div class="tools">
+            <button class="tool" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg>Dictionary</button>
+            <button class="tool" type="button" id="eLineReader" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="5" rx="1.5"/><path d="M3 15h18M3 19h12"/></svg>Line Reader</button>
+            <span class="end"><span class="zoom"><button type="button" id="ezin" aria-label="Bigger text"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/></svg></button><button type="button" id="ezout" aria-label="Smaller text"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/></svg></button></span>
+            <button class="tool iconbtn" type="button" id="ereset" aria-label="Reset passage tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16m0 5v-5h5"/></svg></button></span>
+          </div>
+        </div>
+        <div class="e-text" id="p1"></div>
+      </article>
+      <article class="e-card" data-p="2">
+        <div class="p-head"><div class="p-title"><small>PASSAGE 2</small><h2>Passage 2: Warm Land, Big Farms</h2><button class="collapse" type="button" aria-expanded="true" aria-label="Hide Passage 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 15 6-6 6 6"/></svg></button></div></div>
+        <div class="e-text" id="p2"></div>
+      </article>
+    </section>
+
+    <section class="e-write" aria-label="Your response, scrolls on its own" tabindex="-1">
+      <div class="e-head"><small>YOUR RESPONSE</small><span>Step 3 of 4</span></div>
+      <div class="e-body">
+        <div class="prompt"><small>PROMPT</small>
+          <p>Consider what you have learned by reading the passage(s) <b>Land, Sea, and the Colonial Economy</b>. You will now construct an original text using your own ideas. In your text, answer the question for the specific purpose and audience shown below.</p>
+          <p class="big">Explain how physical geography helped determine the economic activities of the New England colonies and the Southern colonies.</p>
+          <a href="#" onclick="return false">▸ See full directions</a></div>
+        <div class="steps" aria-label="Step 3 of 4"><span class="done">1. Read</span><span class="done">2. Prepare</span><span class="on">3. Write</span><span>4. Revise &amp; Edit</span></div>
+        <h3>Plan your writing</h3>
+        <p class="lead">Use the boxes to plan your answer. Write one or two sentences in each box.</p>
+        <div class="idea"><b>My main idea</b><p>Geography decided how each region made a living.</p><button type="button">Edit</button></div>
+        <div id="boxes"></div>
+      </div>
+      <div class="e-foot"><button class="ghost" type="button">Back</button><button class="submit" type="button">Go to Step 4</button></div>
+    </section>
+
+    <aside class="support e-support" aria-labelledby="eSupTitle">
+      <h2 id="eSupTitle">Writing Support</h2>
+      <div class="luna"><img src="img/luna.png" alt=""><p>Hi, I'm Luna! I'm here to help you with your writing.</p></div>
+      <p class="pick">Pick a writing support below:</p>
+      <div class="sup"><button type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/></svg>Sentence Starters<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="body">Here is a starter for each part of your organizer.<ul><li><b>Introduction:</b> Geography shaped…</li><li><b>Passage 1:</b> In New England, …</li><li><b>Passage 2:</b> In the South, …</li><li><b>Conclusion:</b> Because the land was different, …</li></ul></div></div>
+      <div class="sup blue"><button type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/></svg>Transition Words<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="body">To compare two places:<div class="chips"><span>In contrast</span><span>However</span><span>On the other hand</span><span>Similarly</span><span>Because of this</span></div></div></div>
+      <div class="sup purple"><button type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/></svg>Description Words<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="body">Swap a plain word for a stronger one:<div class="chips"><span>big → vast</span><span>good → fertile</span><span>cold → harsh</span><span>busy → bustling</span></div></div></div>
+    </aside>
+  </div>
+</div>
+
+<div class="ck-scrim" id="ckScrim"></div>
+<div class="scrim" id="scrim">
+</div>
+<aside class="drawer" id="drawer" aria-labelledby="dTitle" aria-hidden="true">
+  <button class="close" type="button" id="closeNotes" aria-label="Close notes">×</button>
+  <h2 id="dTitle">Strategy Anchor Check List beside the writing (SCR)</h2>
+  <p>From Kennady Scott, for the dev team. Requested by a teacher (via James Elnitsky): students should be able to see their own writing while they mark the RACE checklist Yes or No. Today the checklist pops up in the middle of the screen, dims everything and covers the answer. Switch VIEW in the yellow bar to compare, and click Submit Answer to open the checklist again.</p>
+  <h3>1. Where the checklist goes</h3>
+  <ul>
+    <li><b>Docked over the passage column</b> (left), filling that card. The passage isn't needed for this step; the student's answer on the right stays in full view.</li>
+    <li><b>No shading</b> behind it. The page stays bright.</li>
+    <li><b>Writing Support steps aside</b> while the list is open, so the response card gets the whole right side, and the writing side scrolls to the question and the student's answer (students need the question to check "Restate the question"). Both come back when the list closes.</li>
+    <li>The response card gets a light blue outline while the checklist is open, to point students to their answer. A one-line tip at the top of the list says the same.</li>
+  </ul>
+  <h3>2. What stays the same</h3>
+  <ul>
+    <li>The checklist's content, wording, R / A / C / E rows, Yes / No choices and buttons, and what happens when the student answers. Only its position and the shading change. (The mockup's buttons are a stand-in for today's logic.)</li>
+    <li>The student's answer can be scrolled and read while the list is open. Editing still happens through "Go back and Edit", as today.</li>
+    <li>Closing the list (×, Go back and Edit) shows the passage again.</li>
+  </ul>
+  <h3>3. Details</h3>
+  <ul>
+    <li>Keyboard and screen readers: focus moves into the list when it opens and back to Submit Answer when it closes. Because nothing is dimmed, the dialog is not modal: the answer stays reachable.</li>
+    <li>Small screens (one column): show the list above the answer as a card instead.</li>
+    <li>Builds on the "passage and writing scroll separately" layout: <a href="../independent-scrolling/">independent scrolling mockup</a>.</li>
+  </ul>
+  <p style="margin-top:18px;font-size:13px;color:#6b7f8c">Mockup only: the student's answer is sample text.</p>
+</aside>
+
+<script>
+if (window.self !== window.top) document.documentElement.classList.add('embed');
+{
+  const $ = (id) => document.getElementById(id);
+  // The poem from the screenshot (lines 1–10), with more stanzas written for the mockup so the passage scrolls.
+  const LINES = ['The wind whispers secrets, soft and low,', 'Dancing through the trees, where shadows grow.', 'Leaves flutter like butterflies, bright and free,', 'Singing sweet songs, just for you and me.',
+    'The sun paints the sky in colors so bold,', 'A canvas of dreams, in orange and gold.', 'Clouds drift like ships on a sea of blue,', 'Carrying wishes, old and new.', 'The world spins around, a magical place,', 'Where laughter and joy leave a warm trace.',
+    'At noon the wind hums a lazy tune,', 'It tickles the grass and the petals of June.', 'It tugs at a kite with a playful hand,', 'Then rests by the river on warm, soft sand.',
+    'When evening comes, the wind grows still,', 'It tiptoes softly over the hill.', 'The stars blink awake, one by one,', 'To wave goodnight to the setting sun.',
+    'The moon, a lantern, glows so bright,', 'It guides the wind through the quiet night.', 'Owls ask questions, "Who? Who?" they call,', 'And crickets answer, one and all.',
+    'By morning the wind is ready once more,', 'To knock like a friend at every door.', 'So listen closely, wherever you roam,', 'The wind is whispering, "Welcome home."'];
+  $('pBody').innerHTML = LINES.map((l, i) => `<p>${i + 1}. ${l}</p>`).join('');
+  let z = 1; const zoom = (d) => { z = Math.min(1.5, Math.max(0.85, +(z + d).toFixed(2))); $('pBody').style.setProperty('--z', z); };
+  $('zin').onclick = () => zoom(0.1); $('zout').onclick = () => zoom(-0.1);
+  // Line Reader: highlight the line under the pointer, inside the passage's own scroll area.
+  $('lineReader').onclick = () => { const on = $('passage').classList.toggle('lr'); $('lineReader').setAttribute('aria-pressed', on); };
+  $('pBody').addEventListener('mouseover', (e) => { const p = e.target.closest('p'); if (!p || !$('passage').classList.contains('lr')) return; $('pBody').querySelectorAll('p.on').forEach((x) => x.classList.remove('on')); p.classList.add('on'); });
+  $('reset').onclick = () => { z = 1; $('pBody').style.setProperty('--z', 1); $('passage').classList.remove('lr'); $('lineReader').setAttribute('aria-pressed', 'false'); $('pBody').scrollTop = 0; };
+  // Writing supports open and close.
+  document.querySelectorAll('.sup > button').forEach((b) => b.onclick = () => { const s = b.parentElement, open = s.classList.toggle('open'); b.setAttribute('aria-expanded', open); });
+  // Sentence starters go into the answer box.
+  document.querySelectorAll('.starter').forEach((b) => b.onclick = () => { const a = $('answer'); a.textContent = (a.textContent.trim() ? a.textContent.trim() + ' ' : '') + b.textContent.replace(/…$/, ' '); a.dispatchEvent(new Event('input')); a.focus(); });
+  $('answer').addEventListener('input', () => { $('count').textContent = Math.min(700, $('answer').textContent.length); });
+  // ECR passages (Passage 1's first four paragraphs are from the app; the rest was written for the mockup).
+  const P1 = ['New England\u2019s land was not easy to farm. Long winters and rocky, thin soil made it hard for large crops to grow. But the region had other gifts. Thick forests covered the hills, and the cold Atlantic Ocean touched the shore.',
+    'Colonists learned to use what the land and sea offered. Tall trees became lumber for houses and ships. Because good harbors dotted the coast, towns like Boston grew busy with boats. Many families made their living by fishing. Fishermen sailed out to catch cod and other fish, which were dried and sold to far-off places.',
+    'Shipbuilding also became an important job. Skilled workers used nearby timber to build strong vessels. These ships carried goods across the ocean and brought money to the colonies.',
+    'Since farming stayed small, most families grew only enough food for themselves. Trade and the sea shaped daily life instead. In New England, the cold climate and rocky ground did not stop the colonists. They turned to the forests and the ocean to build a strong economy.'];
+  const P2 = ['The Southern colonies had a very different land. The climate was warm, and the growing season was long. Wide, flat fields and rich soil stretched far from the coast.',
+    'These conditions were perfect for large farms called plantations. Planters grew crops such as tobacco, rice, and indigo, which sold for high prices in England. Because the crops needed many workers, plantations relied on enslaved people, who were forced to work without pay.',
+    'Rivers wound deep into the land. Ships could sail right up to the plantations to load crops, so the South needed fewer large port cities than New England.',
+    'In the South, the warm weather and good soil made farming the center of the economy. The land itself decided how people would earn a living.'];
+  $('p1').innerHTML = P1.map((t, i) => `<p>${i + 1}. ${t}</p>`).join('');
+  $('p2').innerHTML = P2.map((t, i) => `<p>${i + 5}. ${t}</p>`).join('');
+  const BOXES = [['g', 'Introduction:', 'Name your <b>topic</b>.', 'What is my <b>topic</b>?'], ['p', 'Passage 1:', 'Give a fact about New England.', 'How did the land and sea shape jobs there?'],
+    ['b', 'Passage 2:', 'Give a fact about the Southern colonies.', 'How did the land and climate shape jobs there?'], ['o', 'Conclusion:', 'Sum up how geography shaped each region.', 'What is the big idea?']];
+  $('boxes').innerHTML = BOXES.map(([c, k, t, a]) => `<div class="box"><div class="bh"><b class="${c}">${k}</b> ${t}<br>Ask yourself: ${a}</div><div class="bar"><button type="button">B</button><button type="button"><i>I</i></button><button type="button"><u>U</u></button><span class="sep"></span><button type="button">≡</button><button type="button">☰</button></div><div class="answer" contenteditable="true" role="textbox" aria-label="${k} your answer"></div></div>`).join('');
+  document.querySelectorAll('.collapse').forEach((b) => b.onclick = () => { const c = b.closest('.e-card'), open = !c.classList.toggle('closed'); b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', (open ? 'Hide ' : 'Show ') + 'Passage ' + c.dataset.p); });
+  let ez = 1; const ezoom = (d) => { ez = Math.min(1.5, Math.max(0.85, +(ez + d).toFixed(2))); $('ePassages').style.setProperty('--z', ez); };
+  $('ezin').onclick = () => ezoom(0.1); $('ezout').onclick = () => ezoom(-0.1);
+  $('eLineReader').onclick = () => { const on = $('ePassages').classList.toggle('lr'); $('eLineReader').setAttribute('aria-pressed', on); };
+  $('ePassages').addEventListener('mouseover', (e) => { const p = e.target.closest('.e-text p'); if (!p || !$('ePassages').classList.contains('lr')) return; $('ePassages').querySelectorAll('p.on').forEach((x) => x.classList.remove('on')); p.classList.add('on'); });
+  $('ereset').onclick = () => { ez = 1; $('ePassages').style.setProperty('--z', 1); $('ePassages').classList.remove('lr'); $('eLineReader').setAttribute('aria-pressed', 'false'); $('ePassages').scrollTop = 0; };
+  // Prototype switch: SCR or ECR.
+  const HINT = { scr: 'Short response: the passage and the writing side scroll separately.', ecr: 'Extended response: passages, writing steps and Writing Support each stay in their own area.' };
+  const setTask = (t) => { document.body.dataset.task = t; document.querySelectorAll('[data-task]').forEach((b) => b.tagName === 'BUTTON' && b.setAttribute('aria-pressed', b.dataset.task === t)); };
+
+  // ---- Strategy Anchor Check List: today's pop-up vs docked beside the writing.
+  const SAMPLE = 'In “Whispers of the Wind,” the poet uses figurative language to create a calm, magical mood. In line 1, the poet writes, “The wind whispers secrets, soft and low.” This is personification, because wind cannot really whisper. It makes the wind seem like a gentle friend sharing secrets, so the poem feels quiet, peaceful and a little magical.';
+  $('answer').textContent = SAMPLE; $('answer').dispatchEvent(new Event('input'));
+  const VHINT = { today: 'Today: the checklist covers the answer and dims the page.', new: 'Proposed: the checklist covers the passage, and the answer stays in full view.' };
+  const ck = $('ck'), submit = document.querySelector('.r-foot .submit');
+  const openCk = () => { ck.classList.add('open'); document.body.classList.add('ck-on'); $('answer').setAttribute('contenteditable', 'false'); $('ckClose').focus({ preventScroll: true }); if (document.body.dataset.view === 'new') requestAnimationFrame(() => { const w = document.querySelector('.writing'), ed = document.querySelector('.r-body .q'); w.scrollTop += ed.getBoundingClientRect().top - w.getBoundingClientRect().top - 12; }); };
+  const closeCk = () => { ck.classList.remove('open'); document.body.classList.remove('ck-on'); $('answer').setAttribute('contenteditable', 'true'); submit.focus(); };
+  const setView = (v) => { document.body.dataset.view = v; ck.setAttribute('aria-modal', v === 'today'); document.querySelectorAll('button[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === v)); $('viewHint').textContent = VHINT[v]; openCk(); };
+  document.querySelectorAll('button[data-view]').forEach((b) => b.onclick = () => setView(b.dataset.view));
+  submit.onclick = openCk; $('ckClose').onclick = closeCk; $('ckBtn').onclick = closeCk;
+  ck.addEventListener('change', () => { const all = ['R', 'A', 'C', 'E'].map((k) => (ck.querySelector(`input[name=ck${k}]:checked`) || {}).value); $('ckBtn').textContent = all.every((x) => x === 'y') ? 'Submit Answer' : 'Go back and Edit'; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ck.classList.contains('open')) closeCk(); });
+  setTask('scr'); setView(location.hash === '#today' ? 'today' : 'new');
+  const notes = (open) => { $('drawer').classList.toggle('open', open); $('scrim').classList.toggle('open', open); $('drawer').setAttribute('aria-hidden', !open); $('notesBtn').setAttribute('aria-expanded', open); if (open) $('closeNotes').focus(); };
+  $('notesBtn').onclick = () => notes(true); $('closeNotes').onclick = () => notes(false); $('scrim').onclick = () => notes(false);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') notes(false); });
+}
+</script>
+</body>
+</html>
