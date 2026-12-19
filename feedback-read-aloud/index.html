@@ -23,6 +23,8 @@ button{font:inherit;color:inherit}
 .seg span{font-size:10px;font-weight:800;letter-spacing:.07em;color:#6b7f8c;padding:0 6px 0 8px}
 .seg button{height:28px;padding:0 14px;border:0;border-radius:999px;background:none;font-weight:700;font-size:12.5px;cursor:pointer}
 .seg button[aria-pressed=true]{background:#0b2f45;color:#fff}
+.voice{display:flex;align-items:center;gap:6px;font-weight:700;color:#5c4510}
+.voice select{height:30px;max-width:260px;border:1px solid #e6cf8a;border-radius:999px;padding:0 10px;background:#fff;font:inherit;font-weight:600;font-size:12.5px}
 .notes-btn{margin-left:auto;height:32px;padding:0 14px;border:0;border-radius:999px;background:#f2a33a;color:#2b1a02;font-weight:800;cursor:pointer}
 .proto{position:fixed;left:0;right:0}
 /* The platform behind the pop-up: the assignment screen (SCR or ECR), dimmed and not clickable. */
@@ -183,6 +185,7 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
   <strong>Prototype controls</strong>
   <div class="seg" role="group" aria-label="Task"><span>TASK</span><button type="button" data-task="ecr" aria-pressed="true">ECR</button><button type="button" data-task="scr" aria-pressed="false">SCR</button></div>
   <div class="seg" role="group" aria-label="Design"><span>DESIGN</span><button type="button" data-design="a" aria-pressed="false">A · today</button><button type="button" data-design="b" aria-pressed="true">B · refined</button></div>
+  <label class="voice">Voice <select id="voice" aria-label="Voice"><option>Loading voices…</option></select></label>
   <span>Click any speaker to hear just that part.</span>
   <button class="notes-btn" type="button" id="notesBtn" aria-expanded="false" aria-controls="drawer">Notes for dev</button>
 </div>
@@ -263,7 +266,8 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
     <li>Click: reads only that part, with the same word highlighting the app uses for read aloud today. The part being read gets a yellow outline and the button turns dark.</li>
     <li>Click again: stops. Clicking another speaker stops the first, so only one part reads at a time.</li>
     <li>Closing the pop-up (×, Done) or moving to another question stops the voice.</li>
-    <li>Same voice and settings as today's feedback audio (en-US, Microsoft Zira where available).</li>
+    <li><b>Voice:</b> please don't use the browser's built-in voice (today's Microsoft Zira sounds robotic). ClearK12 already has an Azure function, <code>ck12-text-speech-function</code>, that uses Microsoft's neural voice <b>en-US-LunaNeural</b>, saves an MP3, and reports each word's timing (WordBoundary) for highlighting. Use it for the feedback speakers (and read aloud generally), and keep each MP3 so the same feedback isn't voiced twice. It only voices our text; nothing analyzes student writing.</li>
+    <li>The mockup can't call that service, so it uses the best voice your browser has; pick another under Voice in the yellow bar.</li>
     <li>Each button has a name for screen readers, e.g. "Read aloud: Purpose feedback".</li>
   </ul>
   <h3>5. Design B (JV's design, high-tech finish)</h3>
@@ -310,13 +314,24 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
 
   // ---- Read aloud: one part at a time, with word highlighting.
   const synth = window.speechSynthesis; let now = null;
+  // The browser's best English voice first: Natural/Neural (Edge), Premium/Enhanced (Mac), then Google's; the robotic defaults last.
+  const score = (v) => (/natural|neural/i.test(v.name) ? 0 : /premium|enhanced/i.test(v.name) ? 1 : /google us english|google uk english female/i.test(v.name) ? 2 : /ava|zoe|samantha|allison|evan|nathan|jenny|aria/i.test(v.name) ? 3 : 6) + (/^en[-_]US/i.test(v.lang) ? 0 : 0.5);
+  // Mac's novelty and old robotic voices are left out.
+  const NOVELTY = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|fred|kathy|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley|deranged|hysterical|pipe organ)\b/i;
+  const englishVoices = () => (synth ? synth.getVoices().filter((v) => /^en[-_]/i.test(v.lang) && !NOVELTY.test(v.name)).sort((a, b) => score(a) - score(b) || a.name.localeCompare(b.name)) : []);
+  const fillVoices = () => { const list = englishVoices(), sel = $('voice'); if (!list.length) return; const keep = sel.value;
+    sel.innerHTML = list.map((v, i) => `<option value="${esc(v.name)}">${esc(v.name.replace(/^Microsoft /, '').replace(/ - English.*$/, '').replace(/ Online \(Natural\)/, ' (Natural)'))}${i === 0 ? ' · best here' : ''}</option>`).join('');
+    if (keep && list.some((v) => v.name === keep)) sel.value = keep; };
+  const chosenVoice = () => englishVoices().find((v) => v.name === $('voice').value) || englishVoices()[0];
+  if (synth) { fillVoices(); synth.addEventListener('voiceschanged', fillVoices); }
+  $('voice').addEventListener('change', () => stop());
   const stop = () => { if (synth) synth.cancel(); if (now) { now.btn.setAttribute('aria-pressed', 'false'); now.el.classList.remove('reading'); now.el.querySelectorAll('mark.word').forEach((m) => m.replaceWith(m.textContent)); now.el.normalize(); } now = null; };
   const textOf = (el) => el.dataset.read || (el.querySelector('p') || el).textContent.replace(/\s+/g, ' ').trim();
   const nameOf = (el) => el.dataset.name || (el.dataset.read || textOf(el)).split('.')[0].slice(0, 60);
   const speak = (btn, el) => {
     const again = now && now.btn === btn; stop(); if (again || !synth) return;
-    const u = new SpeechSynthesisUtterance(textOf(el)); u.lang = 'en-US'; u.rate = 0.9;
-    const v = synth.getVoices().find((x) => x.name === 'Microsoft Zira - English (United States)') || synth.getVoices().find((x) => x.lang === 'en-US'); if (v) u.voice = v;
+    const u = new SpeechSynthesisUtterance(textOf(el)); u.lang = 'en-US'; u.rate = 0.95;
+    const v = chosenVoice(); if (v) u.voice = v;
     u.onend = u.onerror = () => { if (now && now.btn === btn) stop(); };
     now = { btn, el }; btn.setAttribute('aria-pressed', 'true'); el.classList.add('reading'); synth.speak(u);
   };
