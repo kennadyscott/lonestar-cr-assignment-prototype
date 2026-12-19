@@ -166,6 +166,99 @@ mark.word{background:#c4f5ff;color:inherit;border-radius:3px}
 .anchor .k{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;color:#fff;font-weight:800;font-size:18px;flex:none}
 .anchor div{flex:1}.anchor b{display:block;font-size:13px;text-transform:uppercase}.anchor p{margin:2px 0 0;font-size:13.5px;color:#555}
 .anchor .miss{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#c0392b;color:#fff;font-weight:800;flex:none}
+
+/* ===== Design C: a new idea. A "feedback console": dark hero with a score gauge, the three skill areas side by side, one clear next step each. ===== */
+body:not([data-design=c]) .c-only{display:none!important}
+[data-design=c] .modal:not(.c-only){display:none!important}
+.cx{--cy:#4fd8f5;--r:#d4574b;--rd:#ff8f80;background:#f4f8fb;border-radius:24px;box-shadow:0 40px 90px rgba(2,16,26,.6),0 0 0 1px rgba(79,216,245,.25);animation:pop .4s cubic-bezier(.2,.8,.2,1)}
+.cx-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:14px;padding:14px 22px;background:#061b27;color:#fff;border-bottom:1px solid rgba(79,216,245,.2)}
+.cx-logo{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;flex:none;background:linear-gradient(135deg,#1fb5d8,#6a5cff);box-shadow:0 0 18px rgba(79,216,245,.45)}
+.cx-logo svg{width:20px;height:20px;color:#fff}
+.cx-top small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7fd9ee;font-weight:800}
+.cx-top h2{margin:0;font-size:20px;line-height:1.2}
+.cx-top .x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:18px;cursor:pointer}
+.cx-hero{display:grid;grid-template-columns:190px minmax(0,1fr);gap:30px;align-items:center;padding:24px 36px 26px;color:#e8f6fb;background:radial-gradient(520px 220px at 10% 40%,rgba(79,216,245,.2),transparent 70%),radial-gradient(520px 220px at 95% 0%,rgba(106,92,255,.2),transparent 70%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(180deg,#082636,#0c3549)}
+.gauge{position:relative;width:180px;height:180px;justify-self:center}
+.gauge svg{width:100%;height:100%}
+.gauge .seg-off{stroke:rgba(255,255,255,.13)}.gauge .seg-on{stroke:url(#cxg)}
+.gauge .rd{position:absolute;inset:0;display:grid;place-content:center;justify-items:center}
+.gauge b{font-size:50px;line-height:1;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.gauge b small{font-size:22px;color:#8fb3c3}
+.gauge .rd span,.cx-k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7fd9ee;font-weight:800}
+.gauge .rd span{margin-top:6px}
+.cx-k{margin:0 0 6px}
+.cx-q{display:flex;gap:14px;align-items:flex-start;margin:0 0 16px;font-size:18px;font-weight:700;line-height:1.45;color:#fff}
+.cx-q span{flex:1}
+.cx-status{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cx-pill{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;background:rgba(255,143,128,.12);border:1px solid rgba(255,143,128,.5);color:var(--rd);font-weight:800}
+.cx-pill i{width:8px;height:8px;border-radius:50%;background:var(--rd);box-shadow:0 0 10px var(--rd)}
+.cx-ghost{height:36px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);color:#fff;font-weight:700;cursor:pointer}
+.cx-ghost:hover{background:rgba(255,255,255,.14)}
+.cx-body{padding:22px 30px 10px}
+.cx-sh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 14px}
+.cx-sh h3{margin:0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#0b4256}
+.cx-sh span{font-size:14px;color:#5f7684;font-weight:600}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mod{display:flex;flex-direction:column;border-radius:18px;background:#fff;border:1px solid #dfeaf0;box-shadow:0 12px 30px rgba(8,40,56,.08);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.mod:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(8,40,56,.12)}
+.mod-h{display:flex;align-items:center;gap:12px;min-height:78px;padding:14px 14px 12px 16px;border-bottom:1px solid #edf3f6}
+.mod-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;flex:none;color:#fff;background:linear-gradient(135deg,#0f6f86,#1fb5d8);box-shadow:0 6px 14px rgba(15,111,134,.3)}
+.mod-ic svg{width:21px;height:21px}
+.mod-h div{flex:1}
+.mod-h h4{margin:0;font-size:15.5px;line-height:1.25;color:#0d3a52}
+.segs{display:flex;align-items:center;gap:4px;margin-top:7px}
+.segs i{width:24px;height:6px;border-radius:3px;background:#e3edf2}
+.segs i.on{background:linear-gradient(90deg,#1fb5d8,#2fd19c)}
+.segs b{margin-left:6px;font-size:12.5px;color:#5f7684;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:8px;padding:12px 14px 0}
+.tab{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:11px;border:1px solid #dfeaf0;background:#f6fafc;font-weight:700;font-size:14px;color:#2b4a5c;cursor:pointer}
+.tab:hover{border-color:#b9d3de}
+.tab i{width:8px;height:8px;border-radius:50%;background:var(--r)}
+.tab[aria-pressed=true]{background:#0b3346;border-color:#0b3346;color:#fff;box-shadow:0 6px 14px rgba(11,51,70,.25)}
+.tab[aria-pressed=true] i{background:var(--rd);box-shadow:0 0 8px var(--rd)}
+.next{flex:1;display:flex;gap:12px;align-items:flex-start;margin:12px 14px 14px;padding:14px;border-radius:14px;background:linear-gradient(180deg,#fff5f3,#fff);border:1px solid #f4d2cc}
+.bulb{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;flex:none;color:#fff;background:linear-gradient(180deg,#e2695c,#c94a3e);box-shadow:0 6px 12px rgba(212,87,75,.3)}
+.bulb svg{width:18px;height:18px}
+.next div{flex:1}
+.next small,.coach small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#b9463b}
+.next p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:#22404f}
+.cx-foot{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:18px;padding:12px 30px;background:rgba(244,248,251,.92);backdrop-filter:blur(8px);border-top:1px solid #dfeaf0;font-size:13.5px;font-weight:600;color:#3b5666}
+.cx-foot .lg{display:flex;gap:18px;flex-wrap:wrap}
+.cx-foot .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.cx-done{margin-left:auto;height:46px;padding:0 36px;border:0;border-radius:12px;color:#fff;font-weight:800;font-size:17px;cursor:pointer;background:linear-gradient(100deg,#0b3346,#0f6f86 55%,#1fb5d8);box-shadow:0 10px 24px rgba(15,111,134,.35)}
+.cx .say{background:#fff;border:1px solid #cfe3ec;color:#0b4256;box-shadow:0 3px 8px rgba(11,66,86,.1)}
+.cx .say[aria-pressed=true]{background:linear-gradient(180deg,#1fb5d8,#0b4a62);color:#fff;border-color:transparent;animation:ping 1.4s ease-out infinite}
+.cx-hero .say{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#fff;box-shadow:none}
+.cx .reading{outline:2px solid var(--cy);outline-offset:4px;box-shadow:0 0 0 8px rgba(79,216,245,.16)}
+/* Design C, SCR */
+.cs-hero{grid-template-columns:auto auto minmax(0,1fr) auto;gap:34px}
+.cs-hero .gauge{width:150px;height:150px}.cs-hero .gauge b{font-size:42px}
+.tide{display:grid;gap:10px}
+.tiles{display:flex;gap:8px}
+.tiles span{display:grid;place-items:center;width:50px;height:50px;border-radius:13px;font-weight:800;font-size:21px;color:rgba(255,255,255,.5);background:rgba(255,255,255,.05);border:1.5px solid var(--c);box-shadow:inset 0 0 14px rgba(255,255,255,.04)}
+.tide b{font-size:30px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.tide em{font-style:normal;font-size:13px;color:#8fb3c3;font-weight:600;margin-left:8px}
+.coach{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;margin:0 0 16px;border-radius:18px;background:linear-gradient(180deg,#fff,#f1f9fc);border:1px solid #cfe6ef;box-shadow:inset 0 3px 0 #2cb7e0,0 12px 28px rgba(8,40,56,.08)}
+.coach small{color:#0f6f86}
+.coach div{flex:1}
+.coach p{margin:4px 0 0;font-size:15.5px;line-height:1.55;color:#1d3c4c}
+.cx .toggles{gap:8px;margin-bottom:12px}
+.cx .toggles button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid #d3e3ea;border-radius:12px;background:#fff;font-weight:700;color:#2b4a5c;box-shadow:0 3px 8px rgba(11,66,86,.06)}
+.cx .toggles button svg{width:16px;height:16px;color:#0f6f86}
+.cx .toggles button[aria-expanded=true]{background:#0b3346;border-color:#0b3346;color:#fff}
+.cx .toggles button[aria-expanded=true] svg{color:#7fd9ee}
+.cx .panel{border:1px solid #dfeaf0;border-radius:14px;background:#fff;box-shadow:0 6px 16px rgba(8,40,56,.05)}
+.steps{position:relative;margin-top:4px}
+.steps::before{content:"";position:absolute;left:21px;top:26px;bottom:26px;width:2px;border-radius:2px;background:linear-gradient(#e055b8,#3aa8dc,#5cc46a,#f08a4b);opacity:.55}
+.step{position:relative;display:flex;gap:14px;align-items:center;margin:0 0 10px 58px;padding:13px 16px;border-radius:14px;background:#fff;border:1px solid #dfeaf0;box-shadow:0 8px 20px rgba(8,40,56,.06)}
+.step .k{position:absolute;left:-58px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;border-radius:13px;color:#fff;font-weight:800;font-size:19px;box-shadow:0 0 0 4px #f4f8fb,0 8px 16px rgba(11,66,86,.2)}
+.step div{flex:1}
+.step b{display:block;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+.step p{margin:3px 0 0;font-size:14px;line-height:1.5;color:#3b5666}
+.nt{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#fdefed;color:#b9463b;font-size:12px;font-weight:800;flex:none}
+.nt i{width:7px;height:7px;border-radius:50%;background:var(--r)}
+@media(max-width:980px){.mods{grid-template-columns:minmax(0,1fr)}.cx-hero,.cs-hero{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px}.cx-body{padding:18px 16px 8px}.cx-foot{padding:12px 16px;flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.cx,.cx .say[aria-pressed=true],.mod{animation:none;transition:none}}
 /* notes */
 .drawer{position:fixed;inset:0 0 0 auto;z-index:30;width:min(540px,100%);background:#fff;box-shadow:-12px 0 32px rgba(0,0,0,.25);transform:translateX(100%);transition:transform .25s;overflow-y:auto;padding:24px 26px 40px}
 .drawer.open{transform:none}
@@ -184,7 +277,7 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
 <div class="proto" role="toolbar" aria-label="Prototype controls">
   <strong>Prototype controls</strong>
   <div class="seg" role="group" aria-label="Task"><span>TASK</span><button type="button" data-task="ecr" aria-pressed="true">ECR</button><button type="button" data-task="scr" aria-pressed="false">SCR</button></div>
-  <div class="seg" role="group" aria-label="Design"><span>DESIGN</span><button type="button" data-design="a" aria-pressed="false">A · today</button><button type="button" data-design="b" aria-pressed="true">B · refined</button></div>
+  <div class="seg" role="group" aria-label="Design"><span>DESIGN</span><button type="button" data-design="a" aria-pressed="false">A · today</button><button type="button" data-design="b" aria-pressed="true">B · refined</button><button type="button" data-design="c" aria-pressed="false">C · new idea</button></div>
   <label class="voice">Voice <select id="voice" aria-label="Voice"><option>Loading voices…</option></select></label>
   <span>Click any speaker to hear just that part.</span>
   <button class="notes-btn" type="button" id="notesBtn" aria-expanded="false" aria-controls="drawer">Notes for dev</button>
@@ -232,6 +325,51 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
       <div class="strat-h">Writing strategy</div>
       <div id="anchors"></div>
     </div>
+  </section>
+
+  <!-- Design C, ECR -->
+  <section class="modal ecr-only c-only cx" aria-labelledby="cETitle">
+    <header class="cx-top"><span class="cx-logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z"/><circle cx="19" cy="19" r="1.6"/><circle cx="5" cy="4.5" r="1.2"/></svg></span><div><small>Extended response · Question 1</small><h2 id="cETitle">Extended Writing Feedback</h2></div><button class="x" type="button" aria-label="Close">×</button></header>
+    <div class="cx-hero">
+      <div class="gauge" id="cGauge"></div>
+      <div>
+        <p class="cx-k">The question</p>
+        <p class="cx-q" data-read="The question. Explain how physical geography helped determine the economic activities of the New England colonies and the Southern colonies."><span>Explain how physical geography helped determine the economic activities of the New England colonies and the Southern colonies.</span><span data-say></span></p>
+        <div class="cx-status"><span class="cx-pill" data-read="Your score is 0 out of 8. Not met expectations."><i></i>Not met expectations</span><span data-say data-for="prev"></span><button class="cx-ghost" type="button">View my answer</button></div>
+      </div>
+    </div>
+    <div class="cx-body">
+      <div class="cx-sh"><h3>Your skill check</h3><span>Tap a skill to see your next step.</span></div>
+      <div class="mods" id="cMods"></div>
+    </div>
+    <footer class="cx-foot"><span class="lg"><span><i style="background:var(--green)"></i>Got it</span><span><i style="background:var(--amber)"></i>Almost</span><span><i style="background:var(--r)"></i>Not yet</span></span><button class="cx-done" type="button">Done</button></footer>
+  </section>
+
+  <!-- Design C, SCR -->
+  <section class="modal scr-only c-only cx" aria-labelledby="cSTitle">
+    <header class="cx-top"><span class="cx-logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z"/><circle cx="19" cy="19" r="1.6"/><circle cx="5" cy="4.5" r="1.2"/></svg></span><div><small>Short response · Question 1</small><h2 id="cSTitle">Your Writing Feedback</h2></div><button class="x" type="button" aria-label="Close">×</button></header>
+    <div class="cx-hero cs-hero" data-read="Your rubric score is 0 out of 2. Your TIDE score is 0 percent.">
+      <div class="gauge" id="cRubric"></div>
+      <div class="tide"><p class="cx-k" style="margin:0">TIDE score</p><div><b>0%</b><em>0 of 4 steps met</em></div><div class="tiles" aria-hidden="true"><span style="--c:#e055b8">T</span><span style="--c:#3aa8dc">I</span><span style="--c:#5cc46a">D</span><span style="--c:#f08a4b">E</span></div></div>
+      <span></span>
+      <span data-say></span>
+    </div>
+    <div class="cx-body">
+      <div class="coach" data-read="Our feedback to you. Your response does not identify figurative language from the poem or explain its effect on the mood or tone. Choose an example, such as “The wind whispers secrets,” and explain how it makes the poem feel calm or magical."><span class="cx-logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z"/><circle cx="19" cy="19" r="1.6"/><circle cx="5" cy="4.5" r="1.2"/></svg></span><div><small>Our feedback to you</small><p>Your response does not identify figurative language from the poem or explain its effect on the mood or tone. Choose an example, such as “The wind whispers secrets,” and explain how it makes the poem feel calm or magical.</p></div><span data-say></span></div>
+      <div class="toggles">
+        <button type="button" aria-expanded="false" data-panel="cpQ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/></svg>Question Prompt</button>
+        <button type="button" aria-expanded="false" data-panel="cpA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>Your Answer</button>
+        <button type="button" aria-expanded="false" data-panel="cpR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Rubric</button>
+        <button type="button" aria-expanded="false" data-panel="cpM"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>Model Example</button>
+      </div>
+      <div class="panel" id="cpQ" data-name="the question prompt" hidden><p>Choose one example of figurative language from the poem and explain how it helps create the mood or tone of the passage.</p><span data-say></span></div>
+      <div class="panel mine" id="cpA" hidden><p><b>Your Answer:</b> the main idea is to eat bananas</p></div>
+      <div class="panel" id="cpR" data-name="the rubric" hidden><p><b>2 points:</b> Identifies figurative language and clearly explains its effect on mood or tone, with evidence. <b>1 point:</b> Identifies figurative language with a partial explanation. <b>0 points:</b> Does not identify figurative language or explain its effect.</p><span data-say></span></div>
+      <div class="panel" id="cpM" data-name="the model example" hidden><p><b>Model Example:</b> In line 1, the poet writes, “The wind whispers secrets, soft and low.” This is personification. It makes the wind sound gentle and friendly, which gives the poem a calm, peaceful mood.</p><span data-say></span></div>
+      <div class="cx-sh" style="margin-top:18px"><h3>Writing strategy</h3><span>Your path through TIDE.</span></div>
+      <div class="steps" id="cSteps"></div>
+    </div>
+    <footer class="cx-foot"><span class="lg"><span><i style="background:var(--green)"></i>Met</span><span><i style="background:var(--r)"></i>Not yet</span></span><button class="cx-done" type="button">Done</button></footer>
   </section>
 </div>
 
@@ -287,6 +425,13 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
     <li><b>Speakers:</b> glassy buttons that pulse while they read; the part being read glows.</li>
     <li><b>Motion:</b> the pop-up eases in; all motion is off when the device asks for reduced motion.</li>
   </ul>
+  <h3>5b. Design C (a new idea, for discussion)</h3>
+  <ul>
+    <li><b>Same content and speakers, new layout.</b> Nothing is added or removed: every score, piece of feedback and speaker from today is still there.</li>
+    <li><b>ECR:</b> a dark "console" band at the top holds an 8-segment score gauge, the question and the result. The three skill areas sit side by side as cards, each with a points bar, a tab per skill and one "Next step" card.</li>
+    <li><b>SCR:</b> the rubric score as a 2-segment gauge and TIDE as four letter tiles in the top band; "Our feedback to you" as a coach card; the four toggles as tabs with icons; the Writing Strategy rows as a T → I → D → E path.</li>
+    <li>Same red, amber and green status colours; motion off for reduced motion; cards stack on small screens.</li>
+  </ul>
   <h3>6. Who gets it</h3>
   <ul>
     <li>Today the ECR feedback speakers show for every student. Keep it that way for SCR and the new ECR speakers, unless Kennady decides to tie them to the Read aloud accommodation.</li>
@@ -318,6 +463,22 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
     ['D', 'Detailed explanation', '#5cc46a', 'Your response does not explain how an example affects the poem’s mood or tone. After choosing evidence from the poem, explain what feeling it creates.'],
     ['E', 'Ending', '#f08a4b', 'Your response does not include a concluding thought about the poem. After explaining the example’s effect, finish by restating the mood or tone it creates.']];
   $('anchors').innerHTML = ANCH.map(([k, h, c, f]) => `<div class="anchor" data-read="${esc(h)}. Not met yet. ${esc(f)}"><span class="k" style="background:${c}">${k}</span><div><b style="color:${c}">${esc(h)}</b><p>${esc(f)}</p></div><span class="miss a-only" aria-label="Not met">×</span><span class="st b-only">Not yet</span><span data-say></span></div>`).join('');
+
+  // ---- Design C: gauges, skill modules, TIDE path.
+  const arc = (r, a0, a1) => { const pt = (a) => `${(60 + r * Math.cos(a)).toFixed(2)} ${(60 + r * Math.sin(a)).toFixed(2)}`; return `M${pt(a0)} A${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${pt(a1)}`; };
+  const gauge = (n, of, label) => { const st = Math.PI * 0.75, sp = Math.PI * 1.5, gap = of > 4 ? 0.07 : 0.1; let d = '';
+    for (let i = 0; i < of; i++) d += `<path class="${i < n ? 'seg-on' : 'seg-off'}" d="${arc(50, st + sp * i / of + gap / 2, st + sp * (i + 1) / of - gap / 2)}"/>`;
+    return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="cxg" x1="0" x2="1"><stop offset="0" stop-color="#1fb5d8"/><stop offset="1" stop-color="#6ee7c8"/></linearGradient></defs><g fill="none" stroke-width="10">${d}</g></svg><div class="rd"><b>${n}<small>/${of}</small></b><span>${label}</span></div>`; };
+  $('cGauge').innerHTML = gauge(0, 8, 'Your score');
+  $('cRubric').innerHTML = gauge(0, 2, 'Rubric score');
+  const MOD_IC = ['<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>', '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'];
+  const BULB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>';
+  $('cMods').innerHTML = CATS.map((c, ci) => { const [got, of] = c.pts.split(' / ').map(Number); return `<article class="mod">
+    <div class="mod-h" data-read="${esc(c.name)}. ${got} out of ${of}. ${c.traits.map(([t]) => t + ': not yet').join('. ')}."><span class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MOD_IC[ci]}</svg></span><div><h4>${esc(c.name)}</h4><div class="segs" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i class="${i < got ? 'on' : ''}"></i>`).join('')}<b>${got} of ${of}</b></div></div><span data-say></span></div>
+    <div class="tabs" role="group" aria-label="${esc(c.name)} skills">${c.traits.map(([t], ti) => `<button class="tab" type="button" data-cat="${ci}" data-trait="${ti}" aria-pressed="${ti === 0}"><i></i>${esc(t)}</button>`).join('')}</div>
+    <div class="next" id="nx${ci}"></div></article>`; }).join('');
+  const showNext = (ci, ti) => { const [t, f] = CATS[ci].traits[ti]; const box = $('nx' + ci); box.dataset.read = `${t}. Next step. ${f}`; box.dataset.name = t + ' next step'; box.innerHTML = `<span class="bulb">${BULB}</span><div><small>Next step · ${esc(t)}</small><p>${esc(f)}</p></div><span data-say></span>`; decorate(box); };
+  $('cSteps').innerHTML = ANCH.map(([k, h, c, f]) => `<div class="step" data-read="${esc(h)}. Not met yet. ${esc(f)}"><span class="k" style="background:${c}">${k}</span><div><b style="color:${c}">${esc(h)}</b><p>${esc(f)}</p></div><span class="nt"><i></i>Not yet</span><span data-say></span></div>`).join('');
 
   // ---- Read aloud: one part at a time, with word highlighting.
   const synth = window.speechSynthesis; let now = null;
@@ -351,14 +512,15 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
     });
   }
   decorate(document);
-  CATS.forEach((_, ci) => showTrait(ci, 0));
+  CATS.forEach((_, ci) => { showTrait(ci, 0); showNext(ci, 0); });
+  document.querySelectorAll('.tab').forEach((t) => t.onclick = () => { stop(); const ci = +t.dataset.cat; document.querySelectorAll(`.tab[data-cat="${ci}"]`).forEach((x) => x.setAttribute('aria-pressed', x === t)); showNext(ci, +t.dataset.trait); });
   document.querySelectorAll('.trait').forEach((t) => t.onclick = () => { stop(); const ci = +t.dataset.cat; document.querySelectorAll(`.trait[data-cat="${ci}"]`).forEach((x) => x.setAttribute('aria-pressed', x === t)); showTrait(ci, +t.dataset.trait); });
   document.querySelectorAll('.toggles button').forEach((b) => b.onclick = () => { const p = $(b.dataset.panel), open = p.hidden; p.hidden = !open; b.setAttribute('aria-expanded', open); if (!open && now && p.contains(now.el)) stop(); });
-  document.querySelectorAll('.x, .done').forEach((b) => b.onclick = stop);
-  // Design A (today) or B (refined).
+  document.querySelectorAll('.x, .done, .cx-done').forEach((b) => b.onclick = stop);
+  // Design A (today), B (refined) or C (new idea); ?d=c opens C.
   const setDesign = (d) => { document.body.dataset.design = d; document.querySelectorAll('button[data-design]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.design === d)); };
   document.querySelectorAll('button[data-design]').forEach((b) => b.onclick = () => setDesign(b.dataset.design));
-  setDesign('b');
+  setDesign(['a', 'b', 'c'].includes(new URLSearchParams(location.search).get('d')) ? new URLSearchParams(location.search).get('d') : 'b');
   // Prototype switch and notes.
   const frame = $('frame');
   const setBar = () => document.body.style.setProperty('--bar', document.querySelector('.proto').offsetHeight + 'px');
