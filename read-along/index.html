@@ -196,7 +196,7 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
   <div class="work scr-only">
     <section class="passage" aria-labelledby="pTitle" id="passage">
       <div class="p-head">
-        <div class="p-title"><small>PASSAGE</small><h2 id="pTitle">Whispers of the Wind</h2></div>
+        <div class="p-title"><small>PASSAGE</small><h2 id="pTitle">What Fossils Tell Us</h2></div>
         <div class="tools">
           <button class="tool" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg>Dictionary</button>
           <button class="tool" type="button" id="lineReader" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="5" rx="1.5"/><path d="M3 15h18M3 19h12"/></svg>Line Reader</button>
@@ -216,7 +216,7 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
         <div class="r-head"><h2>Your response</h2><span>Question 1 of 1</span></div>
         <div class="r-body">
           <p class="instr">Read the question carefully. Then enter your answer in the box provided.</p>
-          <p class="q">Choose one example of figurative language from the poem and explain how it helps create the mood or tone of the passage.</p>
+          <p class="q">Explain how scientists use fossils as clues about living things from long ago. Use details from the passage to support your answer.</p>
           <div class="editor">
             <div class="bar" role="toolbar" aria-label="Formatting"><button type="button">B</button><button type="button"><i>I</i></button><button type="button"><u>U</u></button><span class="sep"></span><button type="button" aria-label="Numbered list">≡</button><button type="button" aria-label="Bulleted list">☰</button></div>
             <div class="answer" id="answer" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Your answer"></div>
@@ -333,14 +333,14 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
 if (window.self !== window.top) document.documentElement.classList.add('embed');
 {
   const $ = (id) => document.getElementById(id);
-  // The poem from the screenshot (lines 1–10), with more stanzas written for the mockup so the passage scrolls.
-  const LINES = ['The wind whispers secrets, soft and low,', 'Dancing through the trees, where shadows grow.', 'Leaves flutter like butterflies, bright and free,', 'Singing sweet songs, just for you and me.',
-    'The sun paints the sky in colors so bold,', 'A canvas of dreams, in orange and gold.', 'Clouds drift like ships on a sea of blue,', 'Carrying wishes, old and new.', 'The world spins around, a magical place,', 'Where laughter and joy leave a warm trace.',
-    'At noon the wind hums a lazy tune,', 'It tickles the grass and the petals of June.', 'It tugs at a kite with a playful hand,', 'Then rests by the river on warm, soft sand.',
-    'When evening comes, the wind grows still,', 'It tiptoes softly over the hill.', 'The stars blink awake, one by one,', 'To wave goodnight to the setting sun.',
-    'The moon, a lantern, glows so bright,', 'It guides the wind through the quiet night.', 'Owls ask questions, "Who? Who?" they call,', 'And crickets answer, one and all.',
-    'By morning the wind is ready once more,', 'To knock like a friend at every door.', 'So listen closely, wherever you roam,', 'The wind is whispering, "Welcome home."'];
-  $('pBody').innerHTML = LINES.map((l, i) => `<p>${i + 1}. ${l}</p>`).join('');
+  // An informational passage written for the mockup, long enough to scroll.
+  const PARAS = ['Long before there were people, Earth was home to plants and animals that no one alive has ever seen. So how do we know they were here at all? Scientists find the answer in rocks. Hidden inside some rocks are fossils, the hardened remains or prints of living things from long ago.',
+    'Most fossils begin when a plant or animal dies and is quickly covered by mud or sand. Over thousands of years, more layers pile on top. The soft parts rot away, but the hard parts, such as bones, shells, and teeth, slowly turn to stone. Sometimes only a print is left behind, like a footprint pressed into mud that later hardened.',
+    'Fossils work like clues in a mystery. The shape of a tooth can tell scientists what an animal ate. Sharp, pointed teeth belonged to meat eaters, while flat, wide teeth were better for grinding plants. The size of a bone can show how big an animal grew, and a trail of footprints can even show how fast it walked.',
+    'Fossils also tell scientists about places. When the fossil of a fish is found high on a dry mountain, it means that land was once under water. Fossils of palm trees found in cold places show that the climate there was once warm. Each fossil helps scientists picture what the world looked like millions of years ago.',
+    'Finding a fossil takes patience. Scientists brush away dirt one tiny bit at a time so they do not break what they find. Then they record exactly where each piece was found, because the layer of rock helps show how old it is. Deeper layers are usually older than the layers above them.',
+    'No single fossil tells the whole story. But by collecting and comparing many fossils, scientists build careful explanations about life in the past. Every fossil is one small piece of a very old puzzle, and new pieces are still being found today.'];
+  $('pBody').innerHTML = PARAS.map((t, i) => `<p>${i + 1}. ${t}</p>`).join('');
   let z = 1; const zoom = (d) => { z = Math.min(1.5, Math.max(0.85, +(z + d).toFixed(2))); $('pBody').style.setProperty('--z', z); };
   $('zin').onclick = () => zoom(0.1); $('zout').onclick = () => zoom(-0.1);
   // Line Reader: highlight the line under the pointer, inside the passage's own scroll area.
