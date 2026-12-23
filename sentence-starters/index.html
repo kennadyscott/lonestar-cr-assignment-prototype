@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentence starters mockup</title>
+<style>
+:root{--ink:#13303f;--muted:#5d7380;--navy:#0f3a4f;--bg:#eaf3f7;--card:#fff;--line:#d9e7ee;--soft:#e8f4f9;--green:#2f8a3b;--purple:#9b3fd1;--blue:#2266c4;--red:#c9443b;--chip:#eef8f0;--chipb:#b9dcc0;--chipt:#1f5130}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.logo{background:var(--navy);color:#fff;border-radius:8px;padding:6px 14px;font-weight:800;line-height:1.05;font-size:20px}.logo small{display:block;color:#7fd3f0;font-size:15px;font-weight:700}
+.who{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:13px}.who b{display:block;font-size:14px}.av{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 6px}.bar h1{margin:0;font-weight:500;font-size:24px}
+.save{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600}
+.note{margin:6px 20px 12px;background:#fff8e6;border:1px solid #f0dca8;border-radius:10px;padding:9px 14px;font-size:13px;color:#6b4b12}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.1fr) minmax(260px,.62fr);gap:16px;padding:0 20px 30px;align-items:start}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.pass{padding:18px 22px}.kick{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:700}.pass h2{display:inline;margin:0 0 0 8px;font-size:19px}
+.tools{display:flex;gap:8px;margin:14px 0 6px}.tools span{border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-size:14px;font-weight:600}
+.pass p{font-size:16.5px;line-height:1.85;margin:16px 0}
+.resp{padding:18px 22px}.prompt{background:var(--soft);border-radius:12px;padding:14px 18px;color:#1d5a73}.prompt small{letter-spacing:.08em;font-weight:700;color:var(--muted)}.prompt p{margin:6px 0 0;font-size:18px;color:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0 4px}.steps div{height:4px;border-radius:2px;background:#d7e2e8}.steps div.on{background:#0f3a4f}.steps div.cur{background:#4fb3dc}
+.stepl{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;color:var(--muted)}.stepl b{color:var(--navy)}
+.resp h3{margin:16px 0 2px;font-size:21px;font-weight:600;color:var(--navy)}.resp .sub{margin:0 0 14px;color:var(--muted)}
+.idea{background:#eef8ef;border:1px solid #cfe7d2;border-radius:10px;padding:10px 14px;margin-bottom:14px}.idea b{color:#2f6b39;font-size:13px}.idea p{margin:2px 0 0}
+.box{border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden;transition:box-shadow .15s,border-color .15s}
+.box.here{border-color:#2b8fbf;box-shadow:0 0 0 2px rgba(43,143,191,.25)}
+.bh{background:var(--soft);padding:12px 16px;font-weight:600}.bh .k{font-weight:700}.bh p{margin:0}
+.tb{display:flex;gap:14px;padding:7px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px}
+textarea{display:block;width:100%;min-height:88px;border:0;padding:12px 16px;font:inherit;font-size:16px;resize:vertical;color:var(--ink)}textarea:focus{outline:none}
+.side{padding:16px 16px 18px}.side h3{text-align:center;margin:2px 0 12px;font-size:21px;font-weight:600;color:var(--navy)}
+.luna{display:flex;gap:10px;align-items:center}.star{width:52px;height:52px;border-radius:50%;background:var(--navy);display:grid;place-items:center;flex:none}.bubble{background:#dff1f9;border-radius:12px;padding:8px 12px;font-size:14px}
+.pick{text-align:center;color:var(--muted);font-size:13px;margin:12px 0 10px}
+.acc{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--soft)}.acc.open{background:#fff;border:2px solid var(--navy)}
+.acc > button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;font:inherit;font-weight:600;color:#1d5a73;padding:12px 14px;cursor:pointer;text-align:left}
+.acc > button .ic{width:20px;height:20px;border-radius:50%;border:1.5px solid #1d5a73;display:grid;place-items:center;font-size:11px;flex:none}.acc > button .chev{margin-left:auto}
+.accb{padding:0 14px 14px}.accb p{margin:0 0 10px;font-size:14px}
+.fill{width:100%;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 12px;font:inherit;font-weight:600;cursor:pointer}
+.or{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin:14px 0 6px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.grp{padding:7px 0;border-top:1px solid #edf3f6}.grp:first-of-type{border-top:0}
+.grp .g{font-size:13px;font-weight:700;margin:0 0 5px}.grp .g em{font-style:normal;color:#2b8fbf;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--chipb);background:var(--chip);color:var(--chipt);border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.chip:hover{background:#dff1e3}
+.tip{font-size:12px;color:var(--muted);margin:10px 0 0}
+.k-green{color:var(--green)}.k-purple{color:var(--purple)}.k-blue{color:var(--blue)}.k-red{color:var(--red)}
+.reset{margin-top:10px;background:none;border:0;color:#1d5a73;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer}
+</style></head><body>
+<header><div class="logo">Crystal<small>Writing</small></div><div class="who"><span class="av">SS</span><span><b>Sample Student</b>Grade 6</span></div></header>
+<div class="bar"><h1>Assignment</h1><button class="save" type="button">Save And Exit</button></div>
+<p class="note">Mockup, November 19, 2026. Try it: <b>Add starters to my organizer</b> fills every empty box with its first starter. Or tap an option: it goes into <b>its own box</b> (at your cursor if you're in that box). If a box still holds only a starter you haven't changed, tapping another option <b>swaps</b> it. The passage is a placeholder.</p>
+<main>
+<section class="card pass" aria-label="Passage">
+  <span class="kick">PASSAGE 1</span><h2>The Lantern Bus</h2>
+  <div class="tools"><span>Dictionary</span><span>Line Reader</span></div>
+  <p>1. Every Thursday evening, a blue bus with paper lanterns strung along its roof rolled into the parking lot behind the library.</p>
+  <p>2. Inside, there were no seats. There were shelves of books, a reading rug, and a small table where Ms. Ortiz stamped library cards with a stamp shaped like a moon.</p>
+  <p>3. Theo had never borrowed a book. He told everyone he didn't like reading, but really he didn't know where to start.</p>
+  <p>4. One Thursday, the bus was late. Rain had flooded the road by the river, and a crowd of kids waited under the library's narrow roof.</p>
+  <p>5. When the lanterns finally appeared through the rain, everyone cheered. Ms. Ortiz leaned out the door and waved. "Who wants to help me carry the new books in?"</p>
+</section>
+<section class="card resp" aria-label="Your response">
+  <span class="kick">YOUR RESPONSE</span> <span style="color:var(--muted);font-size:14px">Step 3 of 4</span>
+  <div class="prompt" style="margin-top:12px"><small>PROMPT</small><p>Write a narrative about the night Theo helps carry the new books onto the Lantern Bus.</p></div>
+  <div class="steps"><div class="on"></div><div class="on"></div><div class="cur"></div><div></div></div>
+  <div class="stepl"><span>1. Read</span><span>2. Prepare</span><b>3. Write</b><span>4. Revise &amp; Edit</span></div>
+  <h3>Write your story</h3><p class="sub">Use the boxes to write your story. Write one or two sentences in each box.</p>
+  <div class="idea"><b>Narrative · My story idea</b><p>Theo finds the book that changes his mind about reading.</p></div>
+  <div id="boxes"></div>
+</section>
+<aside class="card side" aria-label="Writing Support">
+  <h3>Writing Support</h3>
+  <div class="luna"><div class="star" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path fill="#6fd0f2" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg></div><div class="bubble">Hi, I'm Luna! I'm here to help you with your writing.</div></div>
+  <p class="pick">Pick a writing support below:</p>
+  <div class="acc open" id="ss"><button type="button" aria-expanded="true"><span class="ic">?</span>Sentence Starters<span class="chev">▴</span></button>
+    <div class="accb">
+      <p>Use these to get going, then revise them into your own words.</p>
+      <button type="button" class="fill" id="fill">Add starters to my organizer</button>
+      <div class="or">or pick your own</div>
+      <div id="groups"></div>
+      <p class="tip">Tap a starter to add it to that box.</p>
+      <button type="button" class="reset" id="reset">Clear the boxes (mockup only)</button>
+    </div></div>
+  <div class="acc"><button type="button"><span class="ic">?</span>Example Transition Words<span class="chev">▾</span></button></div>
+  <div class="acc"><button type="button"><span class="ic">?</span>Example Description Words<span class="chev">▾</span></button></div>
+</aside>
+</main>
+<script>
+const BOXES=[
+ {kw:"Exposition",c:"green",dir:"Hook the reader, set the point of view, and introduce the conflict.",ask:"Who is telling the story, and what problem starts it?",st:["One rainy Thursday,","It all started when","My name is"]},
+ {kw:"Rising action",c:"purple",dir:"Build the conflict through 2–3 vivid events.",ask:"What events make the problem grow?",st:["Things got harder when","Then,","Just as I"]},
+ {kw:"Climax",c:"blue",dir:"Show the most exciting moment, when the problem comes to a head.",ask:"What is the turning point?",st:["Suddenly,","All at once,","That's when"]},
+ {kw:"Resolution",c:"red",dir:"Tell how the problem is solved and how the character has changed.",ask:"How does it end? What did the character learn?",st:["After that,","In the end,","From that day on,"]}];
+let here=0;const untouched=BOXES.map(()=>null);
+const bx=document.getElementById("boxes"),gp=document.getElementById("groups");
+bx.innerHTML=BOXES.map((b,i)=>`<div class="box" id="box${i}"><div class="bh"><p><span class="k k-${b.c}">${b.kw}:</span> ${b.dir}</p><p>Ask yourself: ${b.ask}</p></div><div class="tb" aria-hidden="true"><b>B</b><i>I</i><u>U</u><span>≡</span><span>☰</span></div><textarea id="ta${i}" placeholder="Write your answer here...." aria-label="${b.kw}"></textarea></div>`).join("");
+const ta=i=>document.getElementById("ta"+i);
+function drawGroups(){gp.innerHTML=BOXES.map((b,i)=>`<div class="grp"><p class="g"><span class="k-${b.c}">${b.kw}</span>${i===here?' <em>· you\'re here</em>':''}</p><div class="chips">${b.st.map((s,j)=>`<button type="button" class="chip" data-b="${i}" data-s="${j}">${s}</button>`).join("")}</div></div>`).join("");
+ gp.querySelectorAll(".chip").forEach(c=>{c.onmousedown=e=>e.preventDefault();c.onclick=()=>add(+c.dataset.b,BOXES[+c.dataset.b].st[+c.dataset.s])});
+ BOXES.forEach((_,i)=>document.getElementById("box"+i).classList.toggle("here",i===here));}
+function selectBlankOrEnd(t,from,piece){t.focus();t.setSelectionRange(from+piece.length,from+piece.length)}
+function add(i,starter){
+ const t=ta(i),v=t.value;here=i;
+ const piece=starter+" ";
+ if(untouched[i]!==null&&v===untouched[i]){t.value=piece;untouched[i]=piece;drawGroups();selectBlankOrEnd(t,0,piece);return}
+ const inBox=document.activeElement===t,at=inBox?t.selectionStart:v.length,end=inBox?t.selectionEnd:v.length;
+ const before=v.slice(0,at),lead=before&&!/\s$/.test(before)?" ":"",ins=lead+piece;
+ t.value=before+ins+v.slice(end);untouched[i]=null;drawGroups();selectBlankOrEnd(t,before.length+lead.length,piece);
+}
+document.getElementById("fill").onclick=()=>{BOXES.forEach((b,i)=>{const t=ta(i);if(!t.value.trim()){const p=b.st[0]+" ";t.value=p;untouched[i]=p}});const first=BOXES.findIndex((_,i)=>untouched[i]!==null&&ta(i).value===untouched[i]);if(first>=0){here=first;drawGroups();selectBlankOrEnd(ta(first),0,ta(first).value)}};
+document.getElementById("reset").onclick=()=>{BOXES.forEach((_,i)=>{ta(i).value="";untouched[i]=null});here=0;drawGroups()};
+BOXES.forEach((_,i)=>{ta(i).addEventListener("focus",()=>{here=i;drawGroups()});ta(i).addEventListener("input",()=>{untouched[i]=null})});
+drawGroups();
+</script></body></html>
