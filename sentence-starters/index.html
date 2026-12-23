@@ -319,7 +319,9 @@ code{font-size:13px;background:#eef4f7;border-radius:5px;padding:1px 5px}
   <ul><li>It always goes into its own box.</li><li><b>Empty box, or an unchanged starter:</b> the new starter goes in or replaces the old one (as today).</li><li><b>Box with the student's own words:</b> add it at the cursor, or at the end if the cursor is somewhere else. Never replace or refuse. (Today it is refused.)</li></ul>
   <h3>4. Stays the same</h3>
   <ul><li>The button puts each box's first starter in every empty box and leaves the student's own words alone.</li><li>Starters come from the CMS organizer. Chips, button and read aloud keep their styles.</li><li>A box with no starters gets no row.</li></ul>
-  <h3>5. Accessibility</h3>
+  <h3>5. Colors and names come from the student's organizer</h3>
+  <ul><li>Nothing is hard-coded. The colors in this mockup are samples.</li><li><b>ClearK12 organizer:</b> use the section's <code>color</code> from the CMS, the same value that colors the box's keyword.</li><li><b>School or district organizer:</b> use the names and colors on that school's boxes. Never show ClearK12 names or colors beside a school's boxes.</li><li>A box with no color uses the normal dark text.</li></ul>
+  <h3>6. Accessibility</h3>
   <ul><li>Rows are buttons with <code>aria-expanded</code>, not tabs. The message under the rows is a status region.</li></ul>
 </aside>
 
